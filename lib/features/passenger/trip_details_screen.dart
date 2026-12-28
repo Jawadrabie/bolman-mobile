@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/i18n/l10n.dart';
 import '../../app/theme.dart';
+import '../../core/trip_segment.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../shared/widgets.dart';
@@ -18,7 +19,7 @@ class TripDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => DetailsCubit()..load(trip.id),
+        create: (c) => DetailsCubit(c.read())..load(trip.id),
         child: Scaffold(
           appBar: AppBar(
             title: Text(context.tr('passenger.tripDetails')),
@@ -28,8 +29,7 @@ class TripDetailsScreen extends StatelessWidget {
           bottomNavigationBar: BlocBuilder<DetailsCubit, DetailsState>(
             builder: (c, s) {
               if (s.loading || s.error != null) return const SizedBox.shrink();
-              final repo = TripsRepo();
-              var bookable = repo.resolveSegment(trip, s.stops);
+              var bookable = resolveTripSegment(trip, s.stops);
               if (!bookable.hasSegment && s.stops.isEmpty) {
                 return const SizedBox.shrink();
               }
@@ -49,9 +49,9 @@ class TripDetailsScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     FilledButton(
                       onPressed: () async {
-                        var resolved = repo.resolveSegment(trip, s.stops);
+                        var resolved = resolveTripSegment(trip, s.stops);
                         if (!resolved.hasSegment) {
-                          resolved = await repo.ensureSegment(trip);
+                          resolved = await c.read<TripRepository>().ensureSegment(trip);
                         }
                         if (!c.mounted) return;
                         if (!resolved.hasSegment) {
@@ -214,7 +214,7 @@ class _TripHero extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     FutureBuilder<double?>(
-                      future: BookingRepo().companyAverageRating(trip.companyId),
+                      future: context.read<BookingRepository>().companyAverageRating(trip.companyId),
                       builder: (context, snapshot) {
                         final avg = snapshot.data;
                         final label = avg == null

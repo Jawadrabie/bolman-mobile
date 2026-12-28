@@ -9,6 +9,7 @@ import '../../app/settings_cubit.dart';
 import '../../app/theme.dart';
 import '../../shared/widgets.dart';
 import '../cubits.dart';
+import '../demo/demo_widgets.dart';
 import '../shared/formatters.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -147,6 +148,7 @@ class _LoginState extends State<LoginScreen> {
                         ],
                       ),
                     ),
+                    const DemoLoginPanel(),
                     const AuthPreferencesBar(),
                   ],
                 ),
@@ -489,14 +491,14 @@ class _RegisterState extends State<RegisterScreen> {
 /// Forgot password: email → recovery code → new password, all in-app.
 ///
 /// Uses Supabase's recovery OTP rather than the emailed link, so the flow needs
-/// no deep-link/URL-scheme setup. [AuthRepo.confirmPasswordReset] also accepts a
+/// no deep-link/URL-scheme setup. [AuthRepository.confirmPasswordReset] also accepts a
 /// pasted reset link, which keeps this working with the default email template.
 class ForgotScreen extends StatelessWidget {
   const ForgotScreen({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => PasswordResetCubit(),
+        create: (c) => PasswordResetCubit(c.read()),
         child: const _ForgotView(),
       );
 }
@@ -806,6 +808,7 @@ class SettingsScreen extends StatelessWidget {
                     title: Text(context.tr('passenger.theme')),
                     onTap: () => context.read<SettingsCubit>().toggleTheme(),
                   ),
+                  const DemoNetworkTile(),
                   ListTile(
                     leading: const Icon(Icons.logout),
                     title: Text(context.tr('passenger.logout')),

@@ -189,7 +189,7 @@ class _DriverPastTripsSection extends StatefulWidget {
 }
 
 class _DriverPastTripsSectionState extends State<_DriverPastTripsSection> {
-  final _repo = DriverRepo();
+  late final DriverRepository _repo = context.read();
   _PastTripsFilter _filter = _PastTripsFilter.all;
   bool _loading = true;
   String? _error;

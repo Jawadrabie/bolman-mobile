@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../app/i18n/l10n.dart';
 import '../../app/theme.dart';
@@ -49,7 +50,7 @@ class _PayPendingDialog extends StatelessWidget {
         ],
       ),
       content: FutureBuilder<Wallet?>(
-        future: WalletRepo().wallet(),
+        future: context.read<WalletRepository>().wallet(),
         builder: (c, snap) {
           final loading = snap.connectionState == ConnectionState.waiting;
           final balance = snap.data?.balance;

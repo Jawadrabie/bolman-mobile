@@ -15,7 +15,7 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => ChangePasswordCubit(),
+        create: (c) => ChangePasswordCubit(c.read()),
         child: const _ChangePasswordView(),
       );
 }

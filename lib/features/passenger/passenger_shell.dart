@@ -14,9 +14,9 @@ class PassengerScope extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => SearchCubit()..init()),
-          BlocProvider(create: (_) => BookingsCubit()..load()),
-          BlocProvider(create: (_) => WalletCubit()..load()),
+          BlocProvider(create: (c) => SearchCubit(c.read(), c.read())..init()),
+          BlocProvider(create: (c) => BookingsCubit(c.read())..load()),
+          BlocProvider(create: (c) => WalletCubit(c.read())..load()),
         ],
         child: PassengerShell(child: child),
       );
@@ -104,7 +104,7 @@ class DriverShell extends StatelessWidget {
             : 0;
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => DriverTripsCubit()..loadTrips()),
+        BlocProvider(create: (c) => DriverTripsCubit(c.read())..loadTrips()),
       ],
       child: Scaffold(
         body: child,

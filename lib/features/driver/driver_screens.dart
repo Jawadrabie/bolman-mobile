@@ -14,6 +14,7 @@ import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../shared/widgets.dart';
 import '../cubits.dart';
+import '../demo/demo_widgets.dart';
 import '../shared/formatters.dart';
 import '../shared/trip_tile.dart';
 
@@ -205,8 +206,8 @@ class DriverTripDetailsScreen extends StatefulWidget {
 }
 
 class _DriverTripDetailsScreenState extends State<DriverTripDetailsScreen> {
-  final repo = DriverRepo();
-  final tripsRepo = TripsRepo();
+  late final DriverRepository repo = context.read();
+  late final TripRepository tripsRepo = context.read();
   final _searchController = TextEditingController();
   final _searchFocusNode = FocusNode();
   bool completing = false;
@@ -874,7 +875,7 @@ class _ScanScreenState extends State<ScanScreen> {
     detectionSpeed: DetectionSpeed.normal,
     formats: const [BarcodeFormat.qrCode],
   );
-  final _qrCubit = QrCubit();
+  late final QrCubit _qrCubit = QrCubit(context.read());
   bool _scanLocked = false;
   Trip? _scanContextTrip;
 
@@ -982,6 +983,7 @@ class _ScanScreenState extends State<ScanScreen> {
             body: Column(
               children: [
                 if (scanTrip != null) _ScanTripBanner(trip: scanTrip),
+                DemoScanBar(onCode: (code) => _handleCode(code, scanTrip)),
                 Expanded(
                   child: Stack(
                     alignment: Alignment.center,

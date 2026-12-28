@@ -39,7 +39,7 @@ class _SeatsScreenState extends State<SeatsScreen> {
   }
 
   Future<void> _resolve() async {
-    final t = await TripsRepo().ensureSegment(widget.args.trip);
+    final t = await context.read<TripRepository>().ensureSegment(widget.args.trip);
     if (!mounted) return;
     if (!t.hasSegment) {
       setState(() => _error = 'segment');
@@ -92,7 +92,7 @@ class _SeatsScreenState extends State<SeatsScreen> {
     final f = trip.fromStopId!;
     final t = trip.toStopId!;
     return BlocProvider(
-      create: (_) => SeatCubit()..load(trip.id, f, t),
+      create: (c) => SeatCubit(c.read())..load(trip.id, f, t),
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.tr('passenger.selectSeats')),
@@ -424,8 +424,8 @@ class PaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => WalletCubit()..load()),
-          BlocProvider(create: (_) => BookingCubit()),
+          BlocProvider(create: (c) => WalletCubit(c.read())..load()),
+          BlocProvider(create: (c) => BookingCubit(c.read())),
         ],
         child: BlocConsumer<BookingCubit, BookingState>(
           listener: (c, s) {
@@ -524,9 +524,9 @@ class TicketScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<BookingDetails>(
-        future: BookingRepo().details(bookingId),
+        future: context.read<BookingRepository>().details(bookingId),
         builder: (c, bookingSnap) => FutureBuilder<List<Ticket>>(
-          future: BookingRepo().tickets(bookingId),
+          future: context.read<BookingRepository>().tickets(bookingId),
           builder: (c, s) => Scaffold(
             appBar: AppBar(
               leading: IconButton(

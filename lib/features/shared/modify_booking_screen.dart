@@ -21,7 +21,7 @@ class ModifyBookingScreen extends StatefulWidget {
 }
 
 class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
-  final bookingRepo = BookingRepo();
+  late final BookingRepository bookingRepo = context.read();
   final _formKey = GlobalKey<FormState>();
 
   late final String fromStopId;
@@ -233,7 +233,7 @@ class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
 
     return BlocProvider(
       create: (_) {
-        final cubit = SeatCubit();
+        final cubit = SeatCubit(context.read());
         final currentSeatIds = widget.booking.seats.map((e) => e.busSeatId).toList();
         cubit.load(trip.id, fromStopId, toStopId, currentSeatIds: currentSeatIds);
         return cubit;

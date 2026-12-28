@@ -16,7 +16,7 @@ class BookingDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => BookingDetailsCubit()..load(bookingId),
+        create: (c) => BookingDetailsCubit(c.read())..load(bookingId),
         child: BlocConsumer<BookingDetailsCubit, BookingDetailsState>(
           listener: (c, s) {
             if (s.error != null) showAppSnack(c, mapError(s.error!, L10n.of(c)), type: AppSnackType.error);
@@ -407,7 +407,7 @@ class BookingDetailsScreen extends StatelessWidget {
                                   final stars = await pickRating(c);
                                   if (!c.mounted) return;
                                   if (stars != null) {
-                                    await BookingRepo().rate(b.id, stars);
+                                    await context.read<BookingRepository>().rate(b.id, stars);
                                     if (c.mounted) c.read<BookingDetailsCubit>().load(b.id);
                                   }
                                 },

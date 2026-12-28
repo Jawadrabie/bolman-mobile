@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../data/repositories.dart';
 import 'config.dart';
 import 'firebase_options.dart';
+import 'push_service.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -19,9 +19,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 /// Handles FCM token registration, push notifications, and real-time alerts.
-class FcmService {
-  FcmService._();
-  static final FcmService instance = FcmService._();
+class FcmService extends PushService {
 
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
   final AndroidNotificationChannel _channel = const AndroidNotificationChannel(
@@ -37,6 +35,7 @@ class FcmService {
   /// Broadcasts an event whenever a new notification arrives (FCM or Supabase realtime).
   /// Subscribe to this stream to refresh UI without polling.
   final _notificationStreamController = StreamController<void>.broadcast();
+  @override
   Stream<void> get onNewNotification => _notificationStreamController.stream;
 
   bool _initialized = false;
@@ -50,9 +49,6 @@ class FcmService {
   final Map<String, DateTime> _recentAlerts = {};
   static const _dedupeWindow = Duration(seconds: 15);
 
-  /// Set by the app so a notification tap can open the notifications screen.
-  void Function()? onNotificationTap;
-
   bool _isDuplicate(String title, String body) {
     final now = DateTime.now();
     _recentAlerts.removeWhere((_, at) => now.difference(at) > _dedupeWindow);
@@ -63,6 +59,7 @@ class FcmService {
   }
 
 
+  @override
   Future<void> ensureInitialized() async {
     if (_initialized) return;
 
@@ -266,6 +263,7 @@ class FcmService {
 
 
 
+  @override
   Future<void> registerForCurrentUser() async {
     await ensureInitialized();
     _listenToSupabaseNotifications();
@@ -289,7 +287,7 @@ class FcmService {
       // for them to sign out and back in.
       final token = await messaging.getToken();
       if (token != null && token.isNotEmpty) {
-        await NotificationsRepo().registerFcm(token, _platform(), null);
+        await _registerToken(token);
         debugPrint('FCM token registered: ${token.substring(0, 12)}…');
       } else {
         debugPrint('FCM getToken returned null — check google-services.json / Firebase setup');
@@ -297,7 +295,7 @@ class FcmService {
 
       _tokenRefreshSub ??= FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
         try {
-          await NotificationsRepo().registerFcm(newToken, _platform(), null);
+          await _registerToken(newToken);
         } catch (e) {
           debugPrint('FCM token refresh registration failed: $e');
         }
@@ -306,6 +304,11 @@ class FcmService {
       debugPrint('FCM registration error: $e');
     }
   }
+
+  Future<void> _registerToken(String token) => sb.rpc(
+        'register_fcm_token',
+        params: {'p_token': token, 'p_platform': _platform(), 'p_device_id': null},
+      );
 
   String _platform() {
     if (kIsWeb) return 'web';

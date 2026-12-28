@@ -18,7 +18,7 @@ class EditProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => ProfileEditCubit(context.read<AuthCubit>()),
+        create: (c) => ProfileEditCubit(c.read(), c.read()),
         child: const _EditProfileView(),
       );
 }

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/fcm_service.dart';
+import '../core/push_service.dart';
 import '../features/cubits.dart';
 import 'i18n/l10n.dart';
 import 'router.dart';
@@ -21,6 +21,7 @@ class BolmanApp extends StatefulWidget {
 class _BolmanAppState extends State<BolmanApp> {
   GoRouter? _router;
   AuthRouterRefresh? _refresh;
+  PushService? _push;
 
   @override
   void didChangeDependencies() {
@@ -33,7 +34,7 @@ class _BolmanAppState extends State<BolmanApp> {
 
     // Tapping a push notification opens the notifications screen. Pushed, not
     // go()'d, so the back arrow returns to the screen underneath.
-    FcmService.instance.onNotificationTap = () {
+    _push = context.read<PushService>()..onNotificationTap = () {
       if (!auth.state.authed) return;
       final location = router.routerDelegate.currentConfiguration.uri.path;
       if (location == '/notifications') return;
@@ -43,7 +44,7 @@ class _BolmanAppState extends State<BolmanApp> {
 
   @override
   void dispose() {
-    FcmService.instance.onNotificationTap = null;
+    _push?.onNotificationTap = null;
     _refresh?.dispose();
     super.dispose();
   }
