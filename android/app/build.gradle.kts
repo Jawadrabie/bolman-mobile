@@ -3,7 +3,12 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
+}
+
+// google-services.json is private, so push is optional: without the file the app
+// still builds, which is what demo mode and CI rely on.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 android {
@@ -30,18 +35,17 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-
-        // Real Android devices are arm64-v8a (modern) or armeabi-v7a (older/32-bit).
-        // x86/x86_64 are emulator-only architectures — dropping them from the
-        // release APK removes a large chunk of duplicated native libraries
-        // (Flutter engine, Firebase, CameraX/MLKit) without affecting any real device.
-        ndk {
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a")
-        }
     }
 
     buildTypes {
         release {
+            // Real Android devices are arm64-v8a (modern) or armeabi-v7a (older/32-bit).
+            // x86/x86_64 are emulator-only architectures — dropping them from the
+            // release APK removes a large chunk of duplicated native libraries
+            // (Flutter engine, Firebase, CameraX/MLKit) without affecting any real device.
+            ndk {
+                abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            }
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
