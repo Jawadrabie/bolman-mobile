@@ -76,11 +76,12 @@ class AnimatedSegmentBar<T> extends StatelessWidget {
                         child: Center(
                           child: AnimatedDefaultTextStyle(
                             duration: const Duration(milliseconds: 220),
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                              color: isSelected ? Colors.white : scheme.onSurface.withValues(alpha: .72),
-                            ),
+                            // From the theme, so the app font is used here too.
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                                  color: isSelected ? Colors.white : scheme.onSurface.withValues(alpha: .72),
+                                ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment: MainAxisAlignment.center,

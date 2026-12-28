@@ -41,7 +41,7 @@ const browserUrl = await new Promise((done, fail) => {
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function openPage(locale, dark) {
+async function openPage(locale) {
   const target = await (await fetch(`${browserUrl}/json/new?about:blank`, { method: 'PUT' })).json();
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((done) => socket.addEventListener('open', done, { once: true }));
@@ -96,6 +96,12 @@ async function openPage(locale, dark) {
       await send('Input.insertText', { text });
       await sleep(300);
     },
+    enter: async () => {
+      for (const type of ['keyDown', 'keyUp']) {
+        await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined });
+      }
+      await sleep(900);
+    },
     scroll: async (y) => {
       await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 196, y: 500, deltaX: 0, deltaY: y });
       await sleep(900);
@@ -110,17 +116,74 @@ async function openPage(locale, dark) {
   };
 }
 
+const TEXT = {
+  en: {
+    passenger: 'Continue as passenger', driver: 'Continue as driver', theme: 'Theme', describe: 'Describe your trip',
+    query: 'Aleppo to Damascus tomorrow', results: 'Trip results', company: 'Sham Transport',
+    book: 'Start booking', seat: 'Seat 10, Available', hold: 'Lock seats', name: 'Name', id: 'National ID',
+    person: 'Samer Demo', toPayment: 'Continue to payment', pay: 'Confirm booking', ticket: 'QR code of ticket', active: 'Active trip',
+  },
+  ar: {
+    passenger: 'الدخول كراكب', driver: 'الدخول كسائق', theme: 'الثيم', describe: 'اكتب رحلتك',
+    query: 'من حلب إلى دمشق غداً', results: 'نتائج الرحلات', company: 'الشام للنقل',
+    book: 'ابدأ الحجز', seat: 'المقعد 10، متاح', hold: 'قفل المقاعد', name: 'الاسم', id: 'الرقم الوطني',
+    person: 'سامر تجريبي', toPayment: 'متابعة للدفع', pay: 'تأكيد الحجز والدفع', ticket: 'رمز QR للتذكرة', active: 'رحلة نشطة',
+  },
+};
+
+async function bookSeat(locale, dark) {
+  const t = TEXT[locale];
+  const name = (step) => `${step}-${locale}${dark ? '-dark' : ''}`;
+  const p = await openPage(locale);
+  try {
+    await p.waitFor(t.passenger, 90);
+    if (dark) await p.click(t.theme);
+    await p.shot(name('login'));
+    await p.click(t.passenger);
+    await p.type(t.describe, t.query);
+    await p.shot(name('home'));
+    await p.enter();
+    await p.waitFor(t.results);
+    await p.shot(name('results'));
+    await p.click(t.company);
+    await p.click(t.book);
+    await p.click(t.seat);
+    await p.shot(name('seats'));
+    await p.click(t.hold);
+    await p.type(t.name, t.person);
+    await p.type(t.id, '12345678901');
+    await p.shot(name('passengers'));
+    await p.click(t.toPayment);
+    await p.waitFor(t.pay);
+    await p.shot(name('payment'));
+    await p.click(t.pay);
+    await p.waitFor(t.ticket);
+    await p.shot(name('ticket'));
+  } catch (error) {
+    await p.shot(`failed-${name('booking')}`);
+    throw error;
+  } finally {
+    p.close();
+  }
+}
+
+async function driver(locale) {
+  const p = await openPage(locale);
+  try {
+    await p.click(TEXT[locale].driver);
+    await p.waitFor(TEXT[locale].active);
+    await p.shot(`driver-${locale}`);
+  } finally {
+    p.close();
+  }
+}
+
 let failed = false;
 try {
-  const p = await openPage('en');
-  await p.waitFor('Continue as passenger', 90);
-  await p.shot('login-en');
-  await p.click('Continue as passenger');
-  await p.type('Describe your trip', 'Aleppo to Damascus tomorrow');
-  await p.shot('home-en');
-  await p.click('Search');
-  await p.waitFor('Search results');
-  await p.shot('results-en');
+  const only = process.argv[5];
+  if (!only || only === 'en') await bookSeat('en', false);
+  if (!only || only === 'ar') await bookSeat('ar', true);
+  if (!only || only === 'driver') await driver('en');
 } catch (error) {
   failed = true;
   console.error(error.message);
