@@ -289,7 +289,7 @@ class _HomeState extends State<_Home> {
                           final nearest =
                               sortTripsByDeparture(s.upcoming).take(_upcomingHomePreview).toList();
                           return SizedBox(
-                            height: TripSuggestionCard.cardHeight,
+                            height: TripSuggestionCard.heightFor(context),
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
                               itemCount: nearest.length,

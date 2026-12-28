@@ -10,6 +10,7 @@ import '../../features/notifications/domain/notification_item.dart';
 import '../../features/search/domain/trip.dart';
 import '../../features/tickets/domain/ticket.dart';
 import '../../features/wallet/domain/wallet.dart';
+import 'demo_names.dart';
 import 'demo_records.dart';
 import 'demo_seed.dart';
 
@@ -18,7 +19,9 @@ import 'demo_seed.dart';
 /// Error texts match what the server raises, so demo mode goes through the same
 /// error mapping as production.
 class DemoStore {
-  DemoStore({DateTime Function()? clock}) : now = clock ?? syriaNow {
+  DemoStore({DateTime Function()? clock, String Function()? language})
+      : now = clock ?? syriaNow,
+        _language = language ?? _arabic {
     seedDemoStore(this);
   }
 
@@ -30,6 +33,8 @@ class DemoStore {
   static const otherPassengerId = 'demo-other-passenger';
 
   final DateTime Function() now;
+  final String Function() _language;
+  static String _arabic() => 'ar';
   final Random _random = Random(20);
   final List<City> cities = [];
   final List<DemoTrip> trips = [];
@@ -43,6 +48,8 @@ class DemoStore {
 
   String newId([int length = 32]) =>
       List.generate(length, (_) => _random.nextInt(16).toRadixString(16)).join();
+
+  String text(String arabic) => _language() == 'en' ? demoEnglish[arabic] ?? arabic : arabic;
 
   DemoUser requireUser() => signedIn ?? (throw Exception('Authentication required'));
 
@@ -174,7 +181,8 @@ class DemoStore {
     issueTickets(booking);
     bookings.add(booking);
     _activeLocks(tripId).removeWhere((l) => l.userId == user.profile.id);
-    _notify(user, 'تم تأكيد الحجز', '${trip.trip.originName} ← ${trip.trip.destinationName}', 'booking');
+    _notify(user, 'تم تأكيد الحجز', '${text(trip.trip.originName)} - ${text(trip.trip.destinationName)}',
+        'booking');
     return booking.id;
   }
 
@@ -308,7 +316,7 @@ class DemoStore {
     user.notifications.insert(
       0,
       NotificationItem(
-          id: newId(), title: title, message: message, type: type, read: false, createdAt: now()),
+          id: newId(), title: text(title), message: text(message), type: type, read: false, createdAt: now()),
     );
     _changes.add(null);
   }
@@ -325,12 +333,12 @@ class DemoStore {
       final count = ticket.type == 'individual' ? 1 : b.passengers.length;
       ScanResult result(String code, String message) => ScanResult(
             scanResult: code,
-            message: message,
+            message: text(message),
             bookingId: b.id,
             ticketId: ticket.id,
             ticketType: ticket.type,
             bookingStatus: b.status,
-            passengerName: ticket.passengerName,
+            passengerName: ticket.passengerName == null ? null : text(ticket.passengerName!),
             passengerCount: count,
           );
       if (b.trip.driverUserId != driverId) return result('invalid', 'السائق غير مكلّف بهذه الرحلة');
@@ -344,7 +352,7 @@ class DemoStore {
       board(b, index);
       return result('valid', 'تم تأكيد الصعود');
     }
-    return ScanResult(scanResult: 'invalid', message: 'QR غير صالح', passengerCount: 0);
+    return ScanResult(scanResult: 'invalid', message: text('QR غير صالح'), passengerCount: 0);
   }
 
   void board(DemoBooking b, int ticketIndex) {
@@ -371,7 +379,7 @@ class DemoStore {
       bookingStatus: b.status,
       ticketMode: b.ticketMode,
       passengerId: p.id,
-      passengerName: p.fullName,
+      passengerName: text(p.fullName),
       passengerPhone: p.phone,
       nationalId: p.nationalId,
       seatNumber: seatNumber(b.seatIds[i]),

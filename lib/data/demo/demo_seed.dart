@@ -82,12 +82,13 @@ void seedDemoStore(DemoStore store) {
           // The first trip leaves inside the one-hour change cutoff on purpose.
           ? (i == 0 ? now.add(const Duration(minutes: 45)) : hour.add(Duration(hours: 2 + 2 * i)))
           : DateTime(now.year, now.month, now.day + day, 7 + 2 * i);
-      store.trips.add(_trip('trip-$day-$i', _routes[i], departure, offer: (day + i) % 5 == 2));
+      store.trips.add(_trip(store, 'trip-$day-$i', _routes[i], departure, offer: (day + i) % 5 == 2));
     }
   }
   final active =
-      _trip('trip-active', _routes[1], now.subtract(const Duration(minutes: 30)), status: 'active');
-  final past = _trip('trip-past', _routes[0], now.subtract(const Duration(days: 4)), status: 'completed');
+      _trip(store, 'trip-active', _routes[1], now.subtract(const Duration(minutes: 30)), status: 'active');
+  final past =
+      _trip(store, 'trip-past', _routes[0], now.subtract(const Duration(days: 4)), status: 'completed');
   store.trips.addAll([active, past]);
 
   _seedPassengerBookings(store, past);
@@ -121,7 +122,8 @@ void _seedUsers(DemoStore store) {
   );
 }
 
-DemoTrip _trip(String id, _Route r, DateTime departure, {String status = 'scheduled', bool offer = false}) {
+DemoTrip _trip(DemoStore store, String id, _Route r, DateTime departure,
+    {String status = 'scheduled', bool offer = false}) {
   final stops = [
     for (var i = 0; i < r.cities.length; i++)
       TripStop(
@@ -141,6 +143,7 @@ DemoTrip _trip(String id, _Route r, DateTime departure, {String status = 'schedu
     stops: stops,
     driverUserId: r.driver,
     status: status,
+    text: store.text,
     trip: Trip(
       id: id,
       companyId: 'company-${r.company}',

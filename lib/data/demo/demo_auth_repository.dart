@@ -21,7 +21,10 @@ class DemoAuthRepository implements AuthRepository {
   Future<Profile?> restoreSession() => profile();
 
   @override
-  Future<Profile?> profile() => _network.run(() => _store.signedIn?.profile);
+  Future<Profile?> profile() => _network.run(() {
+        final p = _store.signedIn?.profile;
+        return p?.copyWith(fullName: _store.text(p.fullName));
+      });
 
   @override
   Future<void> login(String email, String password) => _network.run(() {

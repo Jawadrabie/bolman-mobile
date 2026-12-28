@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Brand palette aligned with bolman_web_dashboard (tailwind `bolman.*`).
 class AppColors {
@@ -99,9 +98,11 @@ class AppGradients {
 class AppTheme {
   static ThemeData forLocale(String locale, Brightness brightness) {
     final base = _baseTheme(brightness);
+    // Bundled, so text looks right on a phone that has never been online. Each
+    // font covers one script; the other fills in for names in the other language.
     final textTheme = locale == 'ar'
-        ? GoogleFonts.tajawalTextTheme(base.textTheme)
-        : GoogleFonts.interTextTheme(base.textTheme);
+        ? base.textTheme.apply(fontFamily: 'Tajawal', fontFamilyFallback: const ['Inter'])
+        : base.textTheme.apply(fontFamily: 'Inter', fontFamilyFallback: const ['Tajawal']);
     final enhancedText = textTheme.copyWith(
       headlineSmall: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, fontSize: 24),
       titleLarge: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900, fontSize: 20),

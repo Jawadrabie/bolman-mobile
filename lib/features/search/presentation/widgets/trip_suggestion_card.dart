@@ -15,7 +15,9 @@ class TripSuggestionCard extends StatelessWidget {
   const TripSuggestionCard(this.trip, {super.key, this.showCountdown = false});
 
   static const double cardWidth = 248;
-  static const double cardHeight = 148;
+
+  /// Grows with the user's text size, so large text is not cut off.
+  static double heightFor(BuildContext context) => 40 + MediaQuery.textScalerOf(context).scale(112);
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class TripSuggestionCard extends StatelessWidget {
 
     return SizedBox(
       width: cardWidth,
-      height: cardHeight,
+      height: heightFor(context),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -117,12 +119,16 @@ class TripSuggestionCard extends StatelessWidget {
                             children: [
                               if (countdown != null) ...[
                                 Flexible(
-                                  child: Badge(text: countdown, color: AppColors.primary),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Badge(text: countdown, color: AppColors.primary),
+                                  ),
                                 ),
                                 const SizedBox(width: 6),
                               ],
                               Text(
                                 formatMoney(trip.finalPrice, l10n),
+                                maxLines: 1,
                                 style: TextStyle(
                                   color: Theme.of(context).colorScheme.primary,
                                   fontWeight: FontWeight.w900,
@@ -168,9 +174,9 @@ class _CompactRoute extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 5, top: 2, bottom: 2),
+            padding: const EdgeInsetsDirectional.only(start: 5, top: 2, bottom: 2),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Container(
                 width: 2,
                 height: 10,

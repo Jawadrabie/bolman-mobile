@@ -10,6 +10,7 @@ import 'app/di/app_dependencies.dart';
 import 'app/missing_config_app.dart';
 import 'app/settings_cubit.dart';
 import 'core/config.dart';
+import 'data/demo/demo_store.dart';
 import 'features/tickets/data/pigeon_boarding_pass_service.dart';
 import 'features/tickets/domain/boarding_pass_service.dart';
 import 'features/auth/presentation/auth_cubit.dart';
@@ -29,7 +30,10 @@ Future<void> main() async {
       ? PigeonBoardingPassService(language: () => settings.state.locale)
       : const NoBoardingPassService();
   final dependencies = AppConfig.demoMode
-      ? AppDependencies.demo(boardingPass: boardingPass)
+      ? AppDependencies.demo(
+          store: DemoStore(language: () => settings.state.locale),
+          boardingPass: boardingPass,
+        )
       : AppDependencies.supabase(boardingPass: boardingPass);
   runApp(buildBolmanApp(dependencies, settings));
   unawaited(dependencies.push.ensureInitialized());

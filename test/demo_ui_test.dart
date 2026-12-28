@@ -16,7 +16,11 @@ import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fonts.dart';
+
 void main() {
+  setUpAll(loadAppFonts);
+
   /// Looping animations never settle, so advance time in fixed steps instead.
   Future<void> advance(WidgetTester tester, [int steps = 12]) async {
     for (var i = 0; i < steps; i++) {
@@ -24,20 +28,8 @@ void main() {
     }
   }
 
-  /// The default test font draws every glyph as a full square, so text is far
-  /// wider than on a phone. Only overflow reports are dropped; this test is
-  /// about the flow, and layout has to be checked on a device.
-  void ignoreOverflow() {
-    final report = FlutterError.onError!;
-    FlutterError.onError = (details) {
-      if (!details.exceptionAsString().contains('overflowed by')) report(details);
-    };
-    addTearDown(() => FlutterError.onError = report);
-  }
-
   for (final locale in ['ar', 'en']) {
     testWidgets('a passenger books a seat and sees the ticket ($locale)', (tester) async {
-      ignoreOverflow();
       tester.view
         ..physicalSize = const Size(1080, 2400)
         ..devicePixelRatio = 2.625;

@@ -13,6 +13,7 @@ import '../../features/tickets/domain/ticket.dart';
 import '../../features/wallet/domain/wallet.dart';
 import '../../features/wallet/domain/wallet_repository.dart';
 import 'demo_network.dart';
+import 'demo_records.dart';
 import 'demo_store.dart';
 
 class DemoCityRepository implements CityRepository {
@@ -21,7 +22,8 @@ class DemoCityRepository implements CityRepository {
   final DemoNetwork _network;
 
   @override
-  Future<List<City>> cities() => _network.run(() => [..._store.cities]);
+  Future<List<City>> cities() =>
+      _network.run(() => [for (final c in _store.cities) City(id: c.id, name: _store.text(c.name))]);
 }
 
 class DemoTripRepository extends TripRepository {
@@ -55,7 +57,7 @@ class DemoTripRepository extends TripRepository {
   Future<List<Trip>> upcoming({int limit = 50}) => _network.run(() => _scheduled().take(limit).toList());
 
   @override
-  Future<List<TripStop>> stops(String tripId) => _network.run(() => [..._store.tripById(tripId).stops]);
+  Future<List<TripStop>> stops(String tripId) => _network.run(() => _store.tripById(tripId).viewStops());
 }
 
 class DemoSeatRepository implements SeatRepository {
@@ -76,6 +78,20 @@ class DemoBookingRepository implements BookingRepository {
   DemoBookingRepository(this._store, this._network);
   final DemoStore _store;
   final DemoNetwork _network;
+
+  List<Ticket> _tickets(DemoBooking b) => [
+        for (final t in b.tickets)
+          Ticket(
+            id: t.id,
+            bookingId: t.bookingId,
+            type: t.type,
+            code: t.code,
+            qr: t.qr,
+            status: t.status,
+            passengerId: t.passengerId,
+            passengerName: t.passengerName == null ? null : _store.text(t.passengerName!),
+          ),
+      ];
 
   @override
   Future<String> confirmWallet({
@@ -131,12 +147,16 @@ class DemoBookingRepository implements BookingRepository {
           trip: b.trip.view(),
           fromStopId: b.from,
           toStopId: b.to,
-          passengers: [...b.passengers],
+          passengers: [
+            for (final p in b.passengers)
+              BookingPassenger(
+                  id: p.id, fullName: _store.text(p.fullName), nationalId: p.nationalId, phone: p.phone),
+          ],
           seats: [
             for (final s in b.seatIds)
               BookingSeat(id: '${b.id}-$s', busSeatId: s, seatNumber: DemoStore.seatNumber(s)),
           ],
-          tickets: [...b.tickets],
+          tickets: _tickets(b),
           payments: [...b.payments],
         );
       });
@@ -183,7 +203,7 @@ class DemoBookingRepository implements BookingRepository {
 
   @override
   Future<List<Ticket>> tickets(String bookingId) =>
-      _network.run(() => [..._store.ownBooking(bookingId).tickets]);
+      _network.run(() => _tickets(_store.ownBooking(bookingId)));
 }
 
 class DemoWalletRepository implements WalletRepository {

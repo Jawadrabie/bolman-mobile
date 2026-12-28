@@ -18,12 +18,37 @@ class DemoUser {
 }
 
 class DemoTrip {
-  DemoTrip({required this.trip, required this.stops, required this.driverUserId, required this.status});
+  DemoTrip({
+    required this.trip,
+    required this.stops,
+    required this.driverUserId,
+    required this.status,
+    required this.text,
+  });
+
+  /// Gives a name in the language of the app.
+  final String Function(String) text;
 
   final Trip trip;
   final List<TripStop> stops;
   final String driverUserId;
   String status;
+
+  List<TripStop> viewStops() => [
+        for (final s in stops)
+          TripStop(
+            id: s.id,
+            tripId: s.tripId,
+            stopType: s.stopType,
+            name: text(s.name),
+            cityId: s.cityId,
+            order: s.order,
+            arrival: s.arrival,
+            departure: s.departure,
+            boarding: s.boarding,
+            dropoff: s.dropoff,
+          ),
+      ];
 
   int orderOf(String stopId) => stops.firstWhere((s) => s.id == stopId).order;
 
@@ -33,16 +58,16 @@ class DemoTrip {
         companyId: trip.companyId,
         busId: trip.busId,
         status: status,
-        companyName: trip.companyName,
-        originName: from?.name ?? trip.originName,
-        destinationName: to?.name ?? trip.destinationName,
+        companyName: text(trip.companyName),
+        originName: text(from?.name ?? trip.originName),
+        destinationName: text(to?.name ?? trip.destinationName),
         driverId: trip.driverId,
         busNumber: trip.busNumber,
         fromStopId: from?.id,
         toStopId: to?.id,
         originCityId: trip.originCityId,
         destinationCityId: trip.destinationCityId,
-        offerTitle: trip.offerTitle,
+        offerTitle: trip.offerTitle == null ? null : text(trip.offerTitle!),
         driverName: trip.driverName,
         departure: from?.departure ?? trip.departure,
         arrival: to?.arrival ?? trip.arrival,
