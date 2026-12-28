@@ -28,10 +28,11 @@ class BookingStepIndicator extends StatelessWidget {
           final done = index <= currentStep;
           final isLast = index == labels.length - 1;
           return Expanded(
-            child: Row(
+            child: Column(
               children: [
-                Column(
+                Row(
                   children: [
+                    Expanded(child: _line(theme, visible: index > 0, done: done)),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 240),
                       width: 28,
@@ -43,6 +44,7 @@ class BookingStepIndicator extends StatelessWidget {
                       ),
                       child: Text(
                         '${index + 1}',
+                        textScaler: TextScaler.noScaling,
                         style: TextStyle(
                           color: done ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: .7),
                           fontWeight: FontWeight.w900,
@@ -50,26 +52,20 @@ class BookingStepIndicator extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      labels[index],
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: done ? AppColors.primary : theme.colorScheme.onSurface.withValues(alpha: .65),
-                        fontWeight: done ? FontWeight.w700 : FontWeight.w500,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                    Expanded(child: _line(theme, visible: !isLast, done: index < currentStep)),
                   ],
                 ),
-                if (!isLast)
-                  Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 6),
-                      height: 2,
-                      color:
-                          index < currentStep ? AppColors.primary : theme.dividerColor.withValues(alpha: .6),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    labels[index],
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: done ? AppColors.primary : theme.colorScheme.onSurface.withValues(alpha: .65),
+                      fontWeight: done ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ),
+                ),
               ],
             ),
           );
@@ -77,4 +73,14 @@ class BookingStepIndicator extends StatelessWidget {
       ),
     );
   }
+
+  Widget _line(ThemeData theme, {required bool visible, required bool done}) => Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        height: 2,
+        color: !visible
+            ? Colors.transparent
+            : done
+                ? AppColors.primary
+                : theme.dividerColor.withValues(alpha: .6),
+      );
 }

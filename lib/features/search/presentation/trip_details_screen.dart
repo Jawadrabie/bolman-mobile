@@ -228,11 +228,12 @@ class _TripHero extends StatelessWidget {
                           children: [
                             const Icon(Icons.star_rounded, color: AppColors.accent, size: 18),
                             const SizedBox(width: 4),
-                            Text(
+                            Expanded(
+                                child: Text(
                               label,
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: .88), fontWeight: FontWeight.w700),
-                            ),
+                            )),
                           ],
                         );
                       },

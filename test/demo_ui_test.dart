@@ -28,8 +28,10 @@ void main() {
     }
   }
 
-  for (final locale in ['ar', 'en']) {
-    testWidgets('a passenger books a seat and sees the ticket ($locale)', (tester) async {
+  for (final (locale, textScale) in [('ar', 1.0), ('en', 1.0), ('ar', 1.5), ('en', 1.5)]) {
+    testWidgets('a passenger books a seat and sees the ticket ($locale, text x$textScale)', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       tester.view
         ..physicalSize = const Size(1080, 2400)
         ..devicePixelRatio = 2.625;

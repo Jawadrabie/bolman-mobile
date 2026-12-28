@@ -126,14 +126,16 @@ class TripSuggestionCard extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 6),
                               ],
-                              Text(
-                                formatMoney(trip.finalPrice, l10n),
-                                maxLines: 1,
-                                style: TextStyle(
-                                  color: Theme.of(context).colorScheme.primary,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 15,
-                                ),
+                              Flexible(
+                                child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(formatMoney(trip.finalPrice, l10n),
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                          color: Theme.of(context).colorScheme.primary,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 15,
+                                        ))),
                               ),
                             ],
                           ),
