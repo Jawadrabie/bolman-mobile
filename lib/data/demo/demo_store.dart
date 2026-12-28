@@ -83,7 +83,7 @@ class DemoStore {
           number: n,
           column: 'ABCD'[(n - 1) % 4],
           status: booked.contains(seatId(tripId, n))
-              ? 'booked'
+              ? 'reserved'
               : locks.containsKey(seatId(tripId, n))
                   ? 'locked'
                   : 'available',

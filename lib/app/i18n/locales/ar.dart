@@ -377,4 +377,12 @@ const Map<String, String> arMessages = {
   'common.offlineNote': 'لا يوجد اتصال. آخر تحديث: {time}',
   'passenger.openBoardingPass': 'فتح بطاقة الصعود (تعمل دون إنترنت)',
   'passenger.ticketQrLabel': 'رمز QR للتذكرة {code}',
+  'smartSearch.label': 'اكتب رحلتك',
+  'smartSearch.hint': 'من حلب إلى دمشق غداً صباحاً',
+  'smartSearch.notUnderstood': 'لم أفهم الطلب. اذكر مدينة أو تاريخاً، أو استخدم النموذج.',
+  'seatMap.seatLabel': 'المقعد {number}، {status}',
+  'dayPart.morning': 'صباحاً',
+  'dayPart.afternoon': 'بعد الظهر',
+  'dayPart.evening': 'مساءً',
+  'dayPart.night': 'ليلاً',
 };

@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import '../../../core/app_failure.dart';
 import '../../../core/safe_cubit.dart';
 import '../domain/trip.dart';
+import '../domain/trip_query.dart';
 import '../domain/trip_repository.dart';
 
 class SearchState extends Equatable {
@@ -14,6 +15,7 @@ class SearchState extends Equatable {
   final AppFailure? error;
   final String? lastFromId, lastToId, lastFromName, lastToName;
   final DateTime? lastTravelDate;
+  final DayPart? dayPart;
 
   const SearchState({
     this.loading = false,
@@ -27,7 +29,17 @@ class SearchState extends Equatable {
     this.lastFromName,
     this.lastToName,
     this.lastTravelDate,
+    this.dayPart,
   });
+
+  /// Results in the requested part of the day, or all of them when none match:
+  /// a trip at another hour is more useful than an empty screen.
+  List<Trip> get visibleResults {
+    final part = dayPart;
+    if (part == null) return results;
+    final matching = results.where((t) => part.contains(t.departure)).toList();
+    return matching.isEmpty ? results : matching;
+  }
 
   bool get hasLastSearch => lastFromId != null && lastToId != null && lastTravelDate != null;
 
@@ -43,6 +55,7 @@ class SearchState extends Equatable {
     String? lastFromName,
     String? lastToName,
     DateTime? lastTravelDate,
+    DayPart? Function()? dayPart,
   }) =>
       SearchState(
         loading: loading ?? this.loading,
@@ -56,6 +69,7 @@ class SearchState extends Equatable {
         lastFromName: lastFromName ?? this.lastFromName,
         lastToName: lastToName ?? this.lastToName,
         lastTravelDate: lastTravelDate ?? this.lastTravelDate,
+        dayPart: dayPart == null ? this.dayPart : dayPart(),
       );
 
   @override
@@ -70,7 +84,8 @@ class SearchState extends Equatable {
         lastToId,
         lastFromName,
         lastToName,
-        lastTravelDate
+        lastTravelDate,
+        dayPart
       ];
 }
 
@@ -97,8 +112,15 @@ class SearchCubit extends SafeCubit<SearchState> {
     }
   }
 
-  Future<void> search(String fromId, String toId, DateTime date, {String? fromName, String? toName}) async {
-    emit(state.c(
+  Future<void> search(
+    String fromId,
+    String toId,
+    DateTime date, {
+    String? fromName,
+    String? toName,
+    DayPart? dayPart,
+  }) async {
+    safeEmit(state.c(
       loading: true,
       results: [],
       error: null,
@@ -107,11 +129,12 @@ class SearchCubit extends SafeCubit<SearchState> {
       lastFromName: fromName,
       lastToName: toName,
       lastTravelDate: date,
+      dayPart: () => dayPart,
     ));
     try {
-      emit(state.c(loading: false, results: await trips.search(fromId, toId, date)));
+      safeEmit(state.c(loading: false, results: await trips.search(fromId, toId, date)));
     } catch (e) {
-      emit(state.c(loading: false, error: AppFailure.from(e)));
+      safeEmit(state.c(loading: false, error: AppFailure.from(e)));
     }
   }
 
@@ -123,6 +146,9 @@ class SearchCubit extends SafeCubit<SearchState> {
       state.lastTravelDate!,
       fromName: state.lastFromName,
       toName: state.lastToName,
+      dayPart: state.dayPart,
     );
   }
+
+  void showWholeDay() => safeEmit(state.c(dayPart: () => null));
 }

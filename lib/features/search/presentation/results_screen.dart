@@ -139,8 +139,8 @@ class _ResultsBodyState extends State<_ResultsBody> {
       );
     }
 
-    final sorted = applyTripSort(state.results, _sortMode);
-    final bestPriceId = cheapestTripId(state.results);
+    final sorted = applyTripSort(state.visibleResults, _sortMode);
+    final bestPriceId = cheapestTripId(state.visibleResults);
 
     return RefreshIndicator(
       onRefresh: () => _refresh(context),
@@ -166,6 +166,14 @@ class _ResultsBodyState extends State<_ResultsBody> {
               onChanged: (mode) => setState(() => _sortMode = mode),
             ),
             const SizedBox(height: AppSpacing.md),
+            if (state.visibleResults.length < state.results.length)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: InputChip(
+                  label: Text(context.tr('dayPart.${state.dayPart!.name}')),
+                  onDeleted: () => context.read<SearchCubit>().showWholeDay(),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: Text(

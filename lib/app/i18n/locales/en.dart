@@ -381,4 +381,12 @@ const Map<String, String> enMessages = {
   'common.offlineNote': 'No connection. Updated at {time}',
   'passenger.openBoardingPass': 'Open boarding pass (works offline)',
   'passenger.ticketQrLabel': 'QR code of ticket {code}',
+  'smartSearch.label': 'Describe your trip',
+  'smartSearch.hint': 'Aleppo to Damascus tomorrow morning',
+  'smartSearch.notUnderstood': 'Not understood. Name a city or a date, or use the form.',
+  'seatMap.seatLabel': 'Seat {number}, {status}',
+  'dayPart.morning': 'Morning',
+  'dayPart.afternoon': 'Afternoon',
+  'dayPart.evening': 'Evening',
+  'dayPart.night': 'Night',
 };

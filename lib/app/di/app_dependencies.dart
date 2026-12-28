@@ -4,7 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/booking/data/prefs_booking_cache.dart';
 import '../../features/booking/domain/booking_cache.dart';
 import '../../features/tickets/domain/boarding_pass_service.dart';
+import '../../core/config.dart';
 import '../../core/fcm_service.dart';
+import '../../features/search/data/supabase_trip_query.dart';
+import '../../features/search/domain/trip_query_interpreter.dart';
 import '../../core/push_service.dart';
 import '../../data/demo/demo_auth_repository.dart';
 import '../../data/demo/demo_network.dart';
@@ -43,6 +46,7 @@ class AppDependencies {
     required this.driver,
     required this.push,
     required this.bookingCache,
+    this.tripQuery = const LocalTripQueryInterpreter(),
     this.boardingPass = const NoBoardingPassService(),
     this.demo,
   });
@@ -59,6 +63,9 @@ class AppDependencies {
         driver: SupabaseDriverRepository(),
         push: FcmService(),
         bookingCache: PrefsBookingCache(),
+        tripQuery: AppConfig.aiSearch
+            ? const AssistedTripQueryInterpreter(askTripSearchFunction)
+            : const LocalTripQueryInterpreter(),
         boardingPass: boardingPass,
       );
 
@@ -95,6 +102,7 @@ class AppDependencies {
   final DriverRepository driver;
   final PushService push;
   final BookingCache bookingCache;
+  final TripQueryInterpreter tripQuery;
   final BoardingPassService boardingPass;
   final DemoControls? demo;
 
@@ -110,6 +118,7 @@ class AppDependencies {
           RepositoryProvider.value(value: driver),
           RepositoryProvider.value(value: push),
           RepositoryProvider.value(value: bookingCache),
+          RepositoryProvider.value(value: tripQuery),
           RepositoryProvider.value(value: boardingPass),
           RepositoryProvider<DemoControls?>.value(value: demo),
         ],

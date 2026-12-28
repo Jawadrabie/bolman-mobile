@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/i18n/l10n.dart';
 import '../../../app/theme.dart';
+import '../../../core/datetime_utils.dart';
 import '../../../shared/animations/home_hero_banner.dart';
 import '../../../shared/cards.dart';
 import '../../../shared/city_picker.dart';
@@ -15,9 +16,12 @@ import '../../auth/presentation/auth_cubit.dart';
 import '../../notifications/presentation/notifications_app_bar_button.dart';
 import '../../profile/presentation/user_avatar.dart';
 import '../domain/trip.dart';
+import '../domain/trip_query.dart';
+import '../domain/trip_query_interpreter.dart';
 import 'search_cubit.dart';
 import 'widgets/offer_banner.dart';
 import 'widgets/search_form.dart';
+import 'widgets/smart_search_field.dart';
 import 'widgets/trip_suggestion_card.dart';
 import 'widgets/trip_tile.dart';
 
@@ -70,6 +74,30 @@ class _HomeState extends State<_Home> {
       if (!mounted) return;
       _hydrateFromSearchCubit(context.read<SearchCubit>().state);
     });
+  }
+
+  /// Fills the form from free text and searches when the route is complete.
+  Future<bool> _smartSearch(BuildContext context, String text) async {
+    final cubit = context.read<SearchCubit>();
+    final cities = cubit.state.cities;
+    final query =
+        await context.read<TripQueryInterpreter>().interpret(text, cities: cities, today: syriaToday());
+    if (!context.mounted) return true;
+    if (query.isEmpty) return false;
+    setState(() {
+      from = _cityById(cities, query.fromCityId) ?? from;
+      to = _cityById(cities, query.toCityId) ?? to;
+      date = query.date ?? date;
+    });
+    if (query.hasRoute) await _search(context, dayPart: query.dayPart);
+    return true;
+  }
+
+  Future<void> _search(BuildContext context, {DayPart? dayPart}) async {
+    await context
+        .read<SearchCubit>()
+        .search(from!.id, to!.id, date, fromName: from!.name, toName: to!.name, dayPart: dayPart);
+    if (context.mounted) context.push('/results');
   }
 
   int? _activeQuickDateMode() {
@@ -182,64 +210,59 @@ class _HomeState extends State<_Home> {
                           ),
                           Padding(
                             padding: const EdgeInsets.all(AppSpacing.lg),
-                            child: SearchForm(
-                              from: from,
-                              to: to,
-                              date: date,
-                              activeQuickDate: _activeQuickDateMode(),
-                              loading: s.loading && s.cities.isNotEmpty,
-                              onFromTap: () async {
-                                final picked = await showCityPickerBottomSheet(
-                                  c,
-                                  title: c.tr('passenger.pickCity'),
-                                  cities: s.cities,
-                                  selected: from,
-                                );
-                                if (picked != null) setState(() => from = picked);
-                              },
-                              onToTap: () async {
-                                final picked = await showCityPickerBottomSheet(
-                                  c,
-                                  title: c.tr('passenger.pickCity'),
-                                  cities: s.cities,
-                                  selected: to,
-                                );
-                                if (picked != null) setState(() => to = picked);
-                              },
-                              onSwap: from == null || to == null
-                                  ? null
-                                  : () => setState(() {
-                                        final tmp = from;
-                                        from = to;
-                                        to = tmp;
-                                      }),
-                              onQuickDate: (mode) => _quickDate(c, mode),
-                              onPickDate: () async {
-                                final d = await showDatePicker(
-                                  context: c,
-                                  locale: const Locale('en'),
-                                  firstDate: DateTime.now(),
-                                  lastDate: DateTime.now().add(const Duration(days: 90)),
-                                  initialDate: date,
-                                );
-                                if (d != null) setState(() => date = d);
-                              },
-                              onSearch: from == null || to == null || (s.loading && s.cities.isNotEmpty)
-                                  ? null
-                                  : from!.id == to!.id
-                                      ? () => showAppSnack(c, c.tr('passenger.differentCities'),
-                                          type: AppSnackType.error)
-                                      : () async {
-                                          await c.read<SearchCubit>().search(
-                                                from!.id,
-                                                to!.id,
-                                                date,
-                                                fromName: from!.name,
-                                                toName: to!.name,
-                                              );
-                                          if (c.mounted) c.push('/results');
-                                        },
-                            ),
+                            child: Column(children: [
+                              SmartSearchField(onSubmit: (text) => _smartSearch(c, text)),
+                              const SizedBox(height: AppSpacing.md),
+                              SearchForm(
+                                from: from,
+                                to: to,
+                                date: date,
+                                activeQuickDate: _activeQuickDateMode(),
+                                loading: s.loading && s.cities.isNotEmpty,
+                                onFromTap: () async {
+                                  final picked = await showCityPickerBottomSheet(
+                                    c,
+                                    title: c.tr('passenger.pickCity'),
+                                    cities: s.cities,
+                                    selected: from,
+                                  );
+                                  if (picked != null) setState(() => from = picked);
+                                },
+                                onToTap: () async {
+                                  final picked = await showCityPickerBottomSheet(
+                                    c,
+                                    title: c.tr('passenger.pickCity'),
+                                    cities: s.cities,
+                                    selected: to,
+                                  );
+                                  if (picked != null) setState(() => to = picked);
+                                },
+                                onSwap: from == null || to == null
+                                    ? null
+                                    : () => setState(() {
+                                          final tmp = from;
+                                          from = to;
+                                          to = tmp;
+                                        }),
+                                onQuickDate: (mode) => _quickDate(c, mode),
+                                onPickDate: () async {
+                                  final d = await showDatePicker(
+                                    context: c,
+                                    locale: const Locale('en'),
+                                    firstDate: DateTime.now(),
+                                    lastDate: DateTime.now().add(const Duration(days: 90)),
+                                    initialDate: date,
+                                  );
+                                  if (d != null) setState(() => date = d);
+                                },
+                                onSearch: from == null || to == null || (s.loading && s.cities.isNotEmpty)
+                                    ? null
+                                    : from!.id == to!.id
+                                        ? () => showAppSnack(c, c.tr('passenger.differentCities'),
+                                            type: AppSnackType.error)
+                                        : () => _search(c),
+                              ),
+                            ]),
                           ),
                         ],
                       ),

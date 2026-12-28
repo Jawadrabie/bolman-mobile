@@ -81,7 +81,7 @@ void main() {
       expect(booking.total, 120000);
       expect(passenger().balance, 130000);
       expect(booking.tickets.map((t) => t.qr).toSet(), hasLength(2));
-      expect(status(10).status, 'booked');
+      expect(status(10).status, 'reserved');
     });
 
     test('insufficient balance leaves no booking and no charge', () {
