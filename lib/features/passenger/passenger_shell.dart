@@ -51,42 +51,46 @@ class PassengerShell extends StatelessWidget {
               duration: const Duration(milliseconds: 220),
               child: SafeArea(
                 key: ValueKey<int>(navIndex),
-              minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: .5)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: .08),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
+                minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: .5)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: .08),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: NavigationBar(
+                    selectedIndex: navIndex,
+                    onDestinationSelected: (x) {
+                      context.go(_tabPaths[x]);
+                      if (x == 1) context.read<BookingsCubit>().load();
+                      if (x == 2) context.read<WalletCubit>().load();
+                    },
+                    backgroundColor: Colors.transparent,
+                    indicatorColor: Theme.of(context).colorScheme.primary.withValues(alpha: .12),
+                    destinations: [
+                      NavigationDestination(
+                          icon: const Icon(Icons.home), label: context.tr('passenger.home')),
+                      NavigationDestination(
+                          icon: const Icon(Icons.confirmation_number),
+                          label: context.tr('passenger.bookings')),
+                      NavigationDestination(
+                          icon: const Icon(Icons.wallet), label: context.tr('passenger.wallet')),
+                      NavigationDestination(
+                          icon: const Icon(Icons.person_outline), label: context.tr('passenger.profile')),
+                    ],
+                  ),
                 ),
-                child: NavigationBar(
-                  selectedIndex: navIndex,
-                  onDestinationSelected: (x) {
-                    context.go(_tabPaths[x]);
-                    if (x == 1) context.read<BookingsCubit>().load();
-                    if (x == 2) context.read<WalletCubit>().load();
-                  },
-                  backgroundColor: Colors.transparent,
-                  indicatorColor: Theme.of(context).colorScheme.primary.withValues(alpha: .12),
-                  destinations: [
-                    NavigationDestination(icon: const Icon(Icons.home), label: context.tr('passenger.home')),
-                    NavigationDestination(icon: const Icon(Icons.confirmation_number), label: context.tr('passenger.bookings')),
-                    NavigationDestination(icon: const Icon(Icons.wallet), label: context.tr('passenger.wallet')),
-                    NavigationDestination(icon: const Icon(Icons.person_outline), label: context.tr('passenger.profile')),
-                  ],
-                ),
-              ),
-            ))
+              ))
           : null,
     );
   }
-
 }
 
 class DriverShell extends StatelessWidget {
@@ -112,8 +116,10 @@ class DriverShell extends StatelessWidget {
           selectedIndex: i,
           destinations: [
             NavigationDestination(icon: const Icon(Icons.route), label: context.tr('driver.myTrips')),
-            NavigationDestination(icon: const Icon(Icons.qr_code_scanner), label: context.tr('driver.scanQr')),
-            NavigationDestination(icon: const Icon(Icons.person_outline), label: context.tr('passenger.profile')),
+            NavigationDestination(
+                icon: const Icon(Icons.qr_code_scanner), label: context.tr('driver.scanQr')),
+            NavigationDestination(
+                icon: const Icon(Icons.person_outline), label: context.tr('passenger.profile')),
           ],
           onDestinationSelected: (idx) {
             switch (idx) {

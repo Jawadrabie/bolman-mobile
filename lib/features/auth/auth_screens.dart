@@ -47,7 +47,8 @@ class _LoginState extends State<LoginScreen> {
 
             return AnimationLimiter(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.sm, AppSpacing.xl, AppSpacing.xl),
+                padding:
+                    const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.sm, AppSpacing.xl, AppSpacing.xl),
                 children: AnimationConfiguration.toStaggeredList(
                   duration: const Duration(milliseconds: 420),
                   childAnimationBuilder: (widget) => SlideAnimation(
@@ -60,7 +61,8 @@ class _LoginState extends State<LoginScreen> {
                     const _LoginHero(),
                     const SizedBox(height: AppSpacing.xl),
                     GlassCard(
-                      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.lg),
+                      padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.lg),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -95,7 +97,9 @@ class _LoginState extends State<LoginScreen> {
                               hintText: c.tr('auth.passwordHint'),
                               suffixIcon: IconButton(
                                 onPressed: () => setState(() => _hidePassword = !_hidePassword),
-                                icon: Icon(_hidePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                                icon: Icon(_hidePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined),
                               ),
                             ),
                           ),
@@ -302,7 +306,9 @@ class _GradientAuthButton extends StatelessWidget {
                   : Text(
                       label,
                       style: TextStyle(
-                        color: disabled ? Theme.of(context).colorScheme.onSurface.withValues(alpha: .45) : Colors.white,
+                        color: disabled
+                            ? Theme.of(context).colorScheme.onSurface.withValues(alpha: .45)
+                            : Colors.white,
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
                       ),
@@ -400,8 +406,8 @@ class _RegisterState extends State<RegisterScreen> {
                     context.tr('passenger.travelWithComfort'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurface.withValues(alpha: .7),
-                        ),
+                      color: theme.colorScheme.onSurface.withValues(alpha: .7),
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   GlassCard(
@@ -791,7 +797,6 @@ class SettingsScreen extends StatelessWidget {
           title: Text(context.tr('passenger.settings')),
           leading: const BackButton(),
         ),
-
         body: ListView(
           padding: const EdgeInsets.all(AppSpacing.xl),
           children: [

@@ -52,8 +52,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
   bool _dirty(Profile? profile) {
     if (profile == null) return false;
-    return _name.text.trim() != profile.fullName.trim() ||
-        _phone.text.trim() != (profile.phone ?? '').trim();
+    return _name.text.trim() != profile.fullName.trim() || _phone.text.trim() != (profile.phone ?? '').trim();
   }
 
   Future<void> _save() async {
@@ -186,7 +185,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                         child: SizedBox(
                                           width: 26,
                                           height: 26,
-                                          child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                                          child: CircularProgressIndicator(
+                                              strokeWidth: 2.5, color: Colors.white),
                                         ),
                                       ),
                                     ),
@@ -201,7 +201,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                       onTap: () => _openAvatarSheet(profile),
                                       child: const Padding(
                                         padding: EdgeInsets.all(AppSpacing.xs),
-                                        child: Icon(Icons.photo_camera_rounded, color: Colors.white, size: 20),
+                                        child:
+                                            Icon(Icons.photo_camera_rounded, color: Colors.white, size: 20),
                                       ),
                                     ),
                                   ),

@@ -19,9 +19,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final card = Card(child: Padding(padding: padding, child: child));
-    return onTap == null
-        ? card
-        : InkWell(borderRadius: BorderRadius.circular(24), onTap: onTap, child: card);
+    return onTap == null ? card : InkWell(borderRadius: BorderRadius.circular(24), onTap: onTap, child: card);
   }
 }
 
@@ -46,7 +44,8 @@ class Header extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 22)),
+                  Text(title,
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 22)),
                   const SizedBox(height: 6),
                   Text(subtitle, style: TextStyle(color: Colors.white.withValues(alpha: .82))),
                 ],
@@ -67,7 +66,8 @@ class Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(AppRadius.pill)),
+        decoration: BoxDecoration(
+            color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(AppRadius.pill)),
         child: Text(text, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 12)),
       );
 }
@@ -188,7 +188,8 @@ class _StateMessage extends StatelessWidget {
                 child: Icon(icon, color: color, size: 32),
               ),
             const SizedBox(height: AppSpacing.md),
-            Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+            Text(title,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: AppSpacing.xs),
             Text(
               message,
@@ -234,9 +235,8 @@ class AuthScaffold extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: dark
-                  ? [AppColors.darkBg, AppColors.darkCard]
-                  : [AppColors.lightBg, AppColors.lightTint],
+              colors:
+                  dark ? [AppColors.darkBg, AppColors.darkCard] : [AppColors.lightBg, AppColors.lightTint],
             ),
           ),
           child: SafeArea(child: child),
@@ -322,10 +322,13 @@ class SeatLegend extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.center,
       children: [
-        item(AppColors.seatAvailable, context.tr('seatMap.available'), border: AppColors.seatAvailableText, icon: AppColors.seatAvailableText),
+        item(AppColors.seatAvailable, context.tr('seatMap.available'),
+            border: AppColors.seatAvailableText, icon: AppColors.seatAvailableText),
         item(AppColors.primary, context.tr('seatMap.selected'), icon: Colors.white),
-        item(AppColors.seatReserved, context.tr('seatMap.reserved'), border: AppColors.seatReservedText, icon: AppColors.seatReservedText),
-        item(AppColors.seatLocked, context.tr('seatMap.locked'), border: AppColors.seatLockedText, icon: AppColors.seatLockedText),
+        item(AppColors.seatReserved, context.tr('seatMap.reserved'),
+            border: AppColors.seatReservedText, icon: AppColors.seatReservedText),
+        item(AppColors.seatLocked, context.tr('seatMap.locked'),
+            border: AppColors.seatLockedText, icon: AppColors.seatLockedText),
         item(AppColors.seatInactive, context.tr('seatMap.inactive'), icon: AppColors.seatInactive),
       ],
     );

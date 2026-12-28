@@ -169,7 +169,8 @@ class _ActiveTripCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             context.tr('driver.currentTripHint'),
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 13),
+            style:
+                TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 13),
           ),
           const SizedBox(height: 14),
           Row(
@@ -279,7 +280,8 @@ class _DriverTripDetailsScreenState extends State<DriverTripDetailsScreen> {
     }
   }
 
-  int get _boardedCount => manifest.where((r) => r.ticketStatus == 'boarded' || r.ticketStatus == 'completed').length;
+  int get _boardedCount =>
+      manifest.where((r) => r.ticketStatus == 'boarded' || r.ticketStatus == 'completed').length;
 
   List<DriverManifestRow> get _visibleManifest {
     if (_searchQuery.isEmpty) return manifest;
@@ -301,7 +303,6 @@ class _DriverTripDetailsScreenState extends State<DriverTripDetailsScreen> {
         title: Text(context.tr('driver.manifest')),
         leading: const BackButton(),
         actions: [
-
           if (manifest.isNotEmpty)
             IconButton(
               onPressed: () {
@@ -350,67 +351,69 @@ class _DriverTripDetailsScreenState extends State<DriverTripDetailsScreen> {
         onTap: _searchOpen ? _closeSearch : null,
         behavior: HitTestBehavior.translucent,
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: Builder(
-          builder: (scaffoldCtx) => StateBox(
-          loading: loading,
-          error: error,
-          empty: !loading && manifest.isEmpty,
-          child: ListView(
-            padding: const EdgeInsets.all(18),
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              _ManifestTripHeader(
-                trip: widget.trip,
-                boardedCount: _boardedCount,
-                totalPassengers: manifest.length,
-                canComplete: canComplete,
-                completing: completing,
-                onScan: _openScan,
-                onComplete: completing
-                    ? null
-                    : () async {
-                        final router = GoRouter.of(context);
-                        final tripsCubit = scaffoldCtx.read<DriverTripsCubit>();
-                        setState(() => completing = true);
-                        try {
-                          await repo.completeTrip(widget.trip.id);
-                          if (!scaffoldCtx.mounted) return;
-                          showAppSnack(scaffoldCtx, l10n.t('driver.completeSuccess'), type: AppSnackType.success);
-                          await tripsCubit.loadTrips();
-                          router.pop();
-                        } catch (e) {
-                          if (!scaffoldCtx.mounted) return;
-                          showAppSnack(scaffoldCtx, mapError(e, l10n), type: AppSnackType.error);
-                        } finally {
-                          if (mounted) setState(() => completing = false);
-                        }
-                      },
-              ),
-              if (stops.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                _DriverRouteCard(stops: stops),
-              ],
-              const SizedBox(height: 8),
-              if (manifest.isNotEmpty && visible.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
-                  child: Text(
-                    context.tr('driver.manifestNoResults'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55)),
+          onRefresh: _load,
+          child: Builder(
+            builder: (scaffoldCtx) => StateBox(
+              loading: loading,
+              error: error,
+              empty: !loading && manifest.isEmpty,
+              child: ListView(
+                padding: const EdgeInsets.all(18),
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  _ManifestTripHeader(
+                    trip: widget.trip,
+                    boardedCount: _boardedCount,
+                    totalPassengers: manifest.length,
+                    canComplete: canComplete,
+                    completing: completing,
+                    onScan: _openScan,
+                    onComplete: completing
+                        ? null
+                        : () async {
+                            final router = GoRouter.of(context);
+                            final tripsCubit = scaffoldCtx.read<DriverTripsCubit>();
+                            setState(() => completing = true);
+                            try {
+                              await repo.completeTrip(widget.trip.id);
+                              if (!scaffoldCtx.mounted) return;
+                              showAppSnack(scaffoldCtx, l10n.t('driver.completeSuccess'),
+                                  type: AppSnackType.success);
+                              await tripsCubit.loadTrips();
+                              router.pop();
+                            } catch (e) {
+                              if (!scaffoldCtx.mounted) return;
+                              showAppSnack(scaffoldCtx, mapError(e, l10n), type: AppSnackType.error);
+                            } finally {
+                              if (mounted) setState(() => completing = false);
+                            }
+                          },
                   ),
-                ),
-              ...visible.map(
-                (row) => Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: _ManifestPassengerCard(row: row),
-                ),
+                  if (stops.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    _DriverRouteCard(stops: stops),
+                  ],
+                  const SizedBox(height: 8),
+                  if (manifest.isNotEmpty && visible.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: Text(
+                        context.tr('driver.manifestNoResults'),
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55)),
+                      ),
+                    ),
+                  ...visible.map(
+                    (row) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _ManifestPassengerCard(row: row),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-        ),
         ),
       ),
     );
@@ -482,7 +485,8 @@ class _ManifestTripHeader extends StatelessWidget {
                       children: [
                         Icon(Icons.directions_bus_outlined, size: 14, color: theme.colorScheme.primary),
                         const SizedBox(width: 4),
-                        Text(trip.busNumber!, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                        Text(trip.busNumber!,
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),
@@ -507,7 +511,10 @@ class _ManifestTripHeader extends StatelessWidget {
                     child: Center(
                       child: Text(
                         l10n.t('common.routeArrow'),
-                        style: TextStyle(color: Colors.white.withValues(alpha: .95), fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: .95),
+                            fontWeight: FontWeight.w900,
+                            fontSize: 16),
                       ),
                     ),
                   ),
@@ -646,7 +653,9 @@ class _ManifestPassengerCard extends StatelessWidget {
         color: dark ? AppColors.darkCard : Colors.white,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(
-          color: boarded ? const Color(0xFF34D399).withValues(alpha: .45) : theme.dividerColor.withValues(alpha: .45),
+          color: boarded
+              ? const Color(0xFF34D399).withValues(alpha: .45)
+              : theme.dividerColor.withValues(alpha: .45),
         ),
         boxShadow: AppShadows.subtle(boarded ? const Color(0xFF34D399) : AppColors.primary),
       ),
@@ -665,12 +674,16 @@ class _ManifestPassengerCard extends StatelessWidget {
               children: [
                 Text(
                   context.tr('driver.seatLabel'),
-                  style: TextStyle(fontSize: 9, color: theme.colorScheme.onSurface.withValues(alpha: .55), fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      fontSize: 9,
+                      color: theme.colorScheme.onSurface.withValues(alpha: .55),
+                      fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '${row.seatNumber ?? '—'}',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: theme.colorScheme.primary),
+                  style:
+                      TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: theme.colorScheme.primary),
                 ),
               ],
             ),
@@ -683,7 +696,8 @@ class _ManifestPassengerCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(row.passengerName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                      child: Text(row.passengerName,
+                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                     ),
                     if (boarded) const Icon(Icons.check_circle_rounded, color: Color(0xFF34D399), size: 20),
                   ],
@@ -709,7 +723,8 @@ class _ManifestPassengerCard extends StatelessWidget {
                     if (row.boardedAt != null)
                       Text(
                         formatDateTime(row.boardedAt!, l10n.languageCode),
-                        style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurface.withValues(alpha: .55)),
+                        style: TextStyle(
+                            fontSize: 11, color: theme.colorScheme.onSurface.withValues(alpha: .55)),
                       ),
                   ],
                 ),
@@ -744,7 +759,8 @@ class _ManifestInfoRow extends StatelessWidget {
               children: [
                 TextSpan(
                   text: '$label: ',
-                  style: TextStyle(color: theme.colorScheme.onSurface.withValues(alpha: .55), fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      color: theme.colorScheme.onSurface.withValues(alpha: .55), fontWeight: FontWeight.w600),
                 ),
                 TextSpan(text: value, style: const TextStyle(fontWeight: FontWeight.w700)),
               ],
@@ -781,7 +797,8 @@ class _DriverRouteCard extends StatelessWidget {
             children: [
               Icon(Icons.route, size: 18, color: theme.colorScheme.primary),
               const SizedBox(width: 8),
-              Text(context.tr('driver.routeStops'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+              Text(context.tr('driver.routeStops'),
+                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
             ],
           ),
           const SizedBox(height: 14),
@@ -806,7 +823,8 @@ class _DriverRouteCard extends StatelessWidget {
                             color: isRest ? AppColors.warning : theme.colorScheme.primary,
                             border: Border.all(color: Colors.white, width: 2),
                             boxShadow: [
-                              BoxShadow(color: theme.colorScheme.primary.withValues(alpha: .25), blurRadius: 4),
+                              BoxShadow(
+                                  color: theme.colorScheme.primary.withValues(alpha: .25), blurRadius: 4),
                             ],
                           ),
                         ),
@@ -894,7 +912,8 @@ class _ScanScreenState extends State<ScanScreen> {
   /// The trip shown in the banner: the one the driver opened this screen for, or -- when they
   /// just tapped the Scan tab -- our best guess at what they are boarding right now.
   Trip? _scanTrip(DriverTripsCubit cubit) =>
-      _scanContextTrip ?? resolveDriverScanContextTrip(
+      _scanContextTrip ??
+      resolveDriverScanContextTrip(
         null,
         activeTrip: cubit.activeTrip,
         upcoming: cubit.state.items.map((b) => b.trip).whereType<Trip>(),
@@ -1111,7 +1130,8 @@ class _ScanTripBanner extends StatelessWidget {
                 children: [
                   Text(
                     context.tr('driver.scanningFor'),
-                    style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55)),
+                    style: TextStyle(
+                        fontSize: 11, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55)),
                   ),
                   Text(
                     '${trip.originName} ${l10n.t('common.routeArrow')} ${trip.destinationName}',
@@ -1119,13 +1139,13 @@ class _ScanTripBanner extends StatelessWidget {
                   ),
                   Text(
                     formatDateTime(trip.departure, l10n.languageCode),
-                    style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
+                    style: TextStyle(
+                        fontSize: 12, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                   ),
                 ],
               ),
             ),
-            if (trip.status == 'active')
-              Badge(text: l10n.t('driver.activeTrip'), color: AppColors.primary),
+            if (trip.status == 'active') Badge(text: l10n.t('driver.activeTrip'), color: AppColors.primary),
           ],
         ),
       ),
@@ -1222,7 +1242,8 @@ class _ScanResultSheet extends StatelessWidget {
                 children: [
                   _ScanInfoChip(
                     icon: Icons.confirmation_number_outlined,
-                    label: '${l10n.t('driver.scanType')}: ${result.ticketType == 'group' ? l10n.t('ticketMode.group') : l10n.t('ticketMode.individual')}',
+                    label:
+                        '${l10n.t('driver.scanType')}: ${result.ticketType == 'group' ? l10n.t('ticketMode.group') : l10n.t('ticketMode.individual')}',
                   ),
                   if (result.passengerCount > 0)
                     _ScanInfoChip(

@@ -35,7 +35,8 @@ class _TypewriterRotatingTextState extends State<TypewriterRotatingText> with Si
   @override
   void initState() {
     super.initState();
-    _cursor = AnimationController(vsync: this, duration: const Duration(milliseconds: 520))..repeat(reverse: true);
+    _cursor = AnimationController(vsync: this, duration: const Duration(milliseconds: 520))
+      ..repeat(reverse: true);
     _scheduleTick();
   }
 
@@ -204,7 +205,10 @@ class _InfiniteMarqueeState extends State<InfiniteMarquee> with SingleTickerProv
                     text: TextSpan(
                       children: [
                         for (var i = 0; i < widget.items.length; i++) ...[
-                          if (i > 0) TextSpan(text: '  ·  ', style: style.copyWith(color: style.color?.withValues(alpha: .5))),
+                          if (i > 0)
+                            TextSpan(
+                                text: '  ·  ',
+                                style: style.copyWith(color: style.color?.withValues(alpha: .5))),
                           TextSpan(text: widget.items[i], style: style),
                         ],
                       ],
@@ -277,7 +281,8 @@ class AnimatedSegmentBar<T> extends StatelessWidget {
         builder: (context, constraints) {
           final tabWidth = constraints.maxWidth / options.length;
           final isRtl = Directionality.of(context) == TextDirection.rtl;
-          final pillStart = isRtl ? tabWidth * (options.length - 1 - selectedIndex) : tabWidth * selectedIndex;
+          final pillStart =
+              isRtl ? tabWidth * (options.length - 1 - selectedIndex) : tabWidth * selectedIndex;
           return Stack(
             alignment: Alignment.center,
             children: [
@@ -322,7 +327,8 @@ class AnimatedSegmentBar<T> extends StatelessWidget {
                                   Icon(
                                     opt.icon,
                                     size: 16,
-                                    color: isSelected ? Colors.white : scheme.onSurface.withValues(alpha: .55),
+                                    color:
+                                        isSelected ? Colors.white : scheme.onSurface.withValues(alpha: .55),
                                   ),
                                   const SizedBox(width: 5),
                                 ],
@@ -374,7 +380,8 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
-    _float = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat(reverse: true);
+    _float = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))
+      ..repeat(reverse: true);
   }
 
   @override
@@ -416,7 +423,8 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> with SingleTickerProvid
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.md),
+                padding:
+                    const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.md),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -428,7 +436,8 @@ class _HomeHeroBannerState extends State<HomeHeroBanner> with SingleTickerProvid
                             color: Colors.white.withValues(alpha: .16),
                             borderRadius: BorderRadius.circular(AppRadius.sm),
                           ),
-                          child: const Icon(Icons.directions_bus_filled_rounded, color: Colors.white, size: 22),
+                          child:
+                              const Icon(Icons.directions_bus_filled_rounded, color: Colors.white, size: 22),
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(

@@ -31,16 +31,10 @@ String? bookingStatusHint(L10n l10n, String status) {
 }
 
 bool bookingHasTicket(String status) =>
-    status == 'confirmed' ||
-    status == 'partially_boarded' ||
-    status == 'boarded' ||
-    status == 'completed';
+    status == 'confirmed' || status == 'partially_boarded' || status == 'boarded' || status == 'completed';
 
 bool isActiveBookingStatus(String status) =>
-    status == 'pending' ||
-    status == 'confirmed' ||
-    status == 'partially_boarded' ||
-    status == 'boarded';
+    status == 'pending' || status == 'confirmed' || status == 'partially_boarded' || status == 'boarded';
 
 class BookingCard extends StatelessWidget {
   final BookingSummary booking;
@@ -116,7 +110,8 @@ class BookingCard extends StatelessWidget {
                                 style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14),
                               ),
                               Text(
-                                l10n.t('passenger.bookedAt', {'date': formatCompactDateTime(booking.createdAt)}),
+                                l10n.t(
+                                    'passenger.bookedAt', {'date': formatCompactDateTime(booking.createdAt)}),
                                 style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w600),
                               ),
                             ],
@@ -127,7 +122,8 @@ class BookingCard extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.md),
+                    padding:
+                        const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.md),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

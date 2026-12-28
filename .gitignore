@@ -59,3 +59,4 @@ app.*.map.json
 
 # Supabase CLI local link/cache state (project ref, pooler URL, versions)
 supabase/.temp/
+/coverage/

@@ -148,7 +148,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with TickerProvider
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.md, AppSpacing.xl, AppSpacing.xl),
+                padding:
+                    const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.md, AppSpacing.xl, AppSpacing.xl),
                 child: Column(
                   children: [
                     SmoothPageIndicator(
@@ -397,4 +398,3 @@ class _OnboardingSlideState extends State<_OnboardingSlide> with SingleTickerPro
     );
   }
 }
-

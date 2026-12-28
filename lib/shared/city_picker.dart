@@ -18,8 +18,8 @@ Future<City?> showCityPickerBottomSheet(
   final maxSheetH = screenH * _sheetMaxFraction;
   const headerH = 108.0;
   final estimatedListH = cities.length * _rowHeight;
-  final sheetH = (headerH + estimatedListH + MediaQuery.paddingOf(context).bottom + 16)
-      .clamp(220.0, maxSheetH);
+  final sheetH =
+      (headerH + estimatedListH + MediaQuery.paddingOf(context).bottom + 16).clamp(220.0, maxSheetH);
 
   return showModalBottomSheet<City>(
     context: context,
@@ -166,8 +166,7 @@ class _CityRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (selected)
-                  Icon(Icons.check_circle_rounded, size: 20, color: scheme.primary),
+                if (selected) Icon(Icons.check_circle_rounded, size: 20, color: scheme.primary),
               ],
             ),
           ),

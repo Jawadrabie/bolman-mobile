@@ -114,7 +114,8 @@ class AppTheme {
     return base.copyWith(
       textTheme: enhancedText,
       primaryTextTheme: enhancedText,
-      appBarTheme: base.appBarTheme.copyWith(titleTextStyle: enhancedText.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+      appBarTheme: base.appBarTheme
+          .copyWith(titleTextStyle: enhancedText.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
     );
   }
 

@@ -135,12 +135,8 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<Profile> removeAvatar() async {
     final u = sb.auth.currentUser;
     if (u == null) throw Exception('Authentication required');
-    final d = await sb
-        .from('users')
-        .update({'avatar_url': null})
-        .eq('id', u.id)
-        .select(_profileColumns)
-        .single();
+    final d =
+        await sb.from('users').update({'avatar_url': null}).eq('id', u.id).select(_profileColumns).single();
     await _pruneOldAvatars(u.id);
     return Profile.fromMap(Map<String, dynamic>.from(d));
   }
@@ -151,10 +147,7 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       final storage = sb.storage.from(_avatarBucket);
       final files = await storage.list(path: userId);
-      final stale = files
-          .map((f) => '$userId/${f.name}')
-          .where((p) => p != keep)
-          .toList();
+      final stale = files.map((f) => '$userId/${f.name}').where((p) => p != keep).toList();
       if (stale.isNotEmpty) await storage.remove(stale);
     } catch (_) {
       // Cleanup is not worth failing the save over.
@@ -366,14 +359,10 @@ class SupabaseBookingRepository implements BookingRepository {
     if (u == null) return [];
     // Filter by booker_user_id so Postgres uses idx_bookings_booker_user_id instead of
     // evaluating can_read_booking() on every row in the table (statement timeout).
-    final d = await sb
-        .from('bookings')
-        .select('''
+    final d = await sb.from('bookings').select('''
 id,trip_id,from_trip_stop_id,to_trip_stop_id,count_passengers,payment_status,booking_status,price_total,ticket_mode,rating_value,created_at,
 trips(id,company_id,bus_id,status,departure_datetime,expected_arrival_datetime,price,offer_is,price_offer,title_offer,origin_city:cities!trips_origin_city_id_fkey(name),destination_city:cities!trips_destination_city_id_fkey(name))
-''')
-        .eq('booker_user_id', u.id)
-        .order('created_at', ascending: false);
+''').eq('booker_user_id', u.id).order('created_at', ascending: false);
     return (d as List).map((e) => BookingSummary.fromMap(Map<String, dynamic>.from(e))).toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
@@ -433,7 +422,11 @@ booking_passengers(*), booking_seats(*, seat:bus_seats(seat_number)), tickets(*,
 
   @override
   Future<List<Ticket>> tickets(String bookingId) async {
-    final d = await sb.from('tickets').select('*, passenger:booking_passengers(full_name)').eq('booking_id', bookingId).order('created_at');
+    final d = await sb
+        .from('tickets')
+        .select('*, passenger:booking_passengers(full_name)')
+        .eq('booking_id', bookingId)
+        .order('created_at');
     return (d as List).map((e) => Ticket.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }
@@ -466,9 +459,7 @@ class SupabaseNotificationRepository implements NotificationRepository {
     // PostgREST doesn't accept complex SQL functions in order().
     // This keeps both real notifications and seed data visible, with newest first.
     final d = await sb.from('notifications').select().limit(200);
-    final items = (d as List)
-        .map((e) => NotificationItem.fromMap(Map<String, dynamic>.from(e)))
-        .toList();
+    final items = (d as List).map((e) => NotificationItem.fromMap(Map<String, dynamic>.from(e))).toList();
 
     final now = DateTime.now();
     items.sort((a, b) {
@@ -507,11 +498,9 @@ class SupabaseDriverRepository extends DriverRepository {
           '*,companies(name),buses(number_bus),origin_city:cities!trips_origin_city_id_fkey(name),destination_city:cities!trips_destination_city_id_fkey(name)',
         )
         .eq('driver_id', id)
-        .inFilter('status', ['scheduled', 'active'])
-        .order('departure_datetime');
+        .inFilter('status', ['scheduled', 'active']).order('departure_datetime');
     final all = (d as List).map((e) => Trip.fromTable(Map<String, dynamic>.from(e))).toList();
-    return all.where(isDriverTripUpcoming).toList()
-      ..sort((a, b) => a.departure.compareTo(b.departure));
+    return all.where(isDriverTripUpcoming).toList()..sort((a, b) => a.departure.compareTo(b.departure));
   }
 
   @override
@@ -560,26 +549,24 @@ class SupabaseDriverRepository extends DriverRepository {
           );
         }
       }
-      return rows
-          .map((row) {
-            final c = contacts[row.passengerId];
-            if (c == null) return row;
-            return DriverManifestRow(
-              bookingId: row.bookingId,
-              bookingStatus: row.bookingStatus,
-              ticketMode: row.ticketMode,
-              passengerId: row.passengerId,
-              passengerName: row.passengerName,
-              passengerPhone: row.passengerPhone ?? c.phone,
-              nationalId: row.nationalId ?? c.nationalId,
-              seatNumber: row.seatNumber,
-              ticketId: row.ticketId,
-              ticketType: row.ticketType,
-              ticketStatus: row.ticketStatus,
-              boardedAt: row.boardedAt,
-            );
-          })
-          .toList();
+      return rows.map((row) {
+        final c = contacts[row.passengerId];
+        if (c == null) return row;
+        return DriverManifestRow(
+          bookingId: row.bookingId,
+          bookingStatus: row.bookingStatus,
+          ticketMode: row.ticketMode,
+          passengerId: row.passengerId,
+          passengerName: row.passengerName,
+          passengerPhone: row.passengerPhone ?? c.phone,
+          nationalId: row.nationalId ?? c.nationalId,
+          seatNumber: row.seatNumber,
+          ticketId: row.ticketId,
+          ticketType: row.ticketType,
+          ticketStatus: row.ticketStatus,
+          boardedAt: row.boardedAt,
+        );
+      }).toList();
     } catch (_) {
       return rows;
     }

@@ -20,7 +20,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 /// Handles FCM token registration, push notifications, and real-time alerts.
 class FcmService extends PushService {
-
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
   final AndroidNotificationChannel _channel = const AndroidNotificationChannel(
     'bolman_high_importance_channel',
@@ -57,7 +56,6 @@ class FcmService extends PushService {
     _recentAlerts[key] = now;
     return false;
   }
-
 
   @override
   Future<void> ensureInitialized() async {
@@ -130,7 +128,6 @@ class FcmService extends PushService {
     _listenToSupabaseNotifications();
   }
 
-
   void _showForegroundNotification(RemoteMessage message) {
     final notification = message.notification;
     final title = notification?.title ?? message.data['title'] ?? 'إشعار جديد';
@@ -168,7 +165,6 @@ class FcmService extends PushService {
     // Notify UI listeners to refresh the notifications list
     _notificationStreamController.add(null);
   }
-
 
   void _listenToSupabaseNotifications() {
     final user = sb.auth.currentUser;
@@ -219,12 +215,12 @@ class FcmService extends PushService {
           callback: (_) => _notificationStreamController.add(null),
         )
         .subscribe((status, error) {
-          debugPrint('Notifications realtime: $status${error == null ? '' : ' — $error'}');
-          // Reconciles anything inserted while the socket was down.
-          if (status == RealtimeSubscribeStatus.subscribed) {
-            _notificationStreamController.add(null);
-          }
-        });
+      debugPrint('Notifications realtime: $status${error == null ? '' : ' — $error'}');
+      // Reconciles anything inserted while the socket was down.
+      if (status == RealtimeSubscribeStatus.subscribed) {
+        _notificationStreamController.add(null);
+      }
+    });
   }
 
   void _showLocalAlert(String title, String body) {
@@ -260,8 +256,6 @@ class FcmService extends PushService {
     // Notify UI listeners to refresh the notifications list
     _notificationStreamController.add(null);
   }
-
-
 
   @override
   Future<void> registerForCurrentUser() async {

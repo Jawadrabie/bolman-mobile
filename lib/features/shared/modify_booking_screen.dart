@@ -244,7 +244,6 @@ class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
           leading: const BackButton(),
           elevation: 0,
         ),
-
         body: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -336,13 +335,16 @@ class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
                               RadioListTile<String>(
                                 value: 'group',
                                 contentPadding: EdgeInsets.zero,
-                                title: Text(context.tr('ticketMode.group'), style: const TextStyle(fontWeight: FontWeight.w600)),
-                                subtitle: Text(context.tr('ticketMode.groupHint'), style: const TextStyle(fontSize: 12)),
+                                title: Text(context.tr('ticketMode.group'),
+                                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                                subtitle: Text(context.tr('ticketMode.groupHint'),
+                                    style: const TextStyle(fontSize: 12)),
                               ),
                               RadioListTile<String>(
                                 value: 'individual',
                                 contentPadding: EdgeInsets.zero,
-                                title: Text(context.tr('ticketMode.individual'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                                title: Text(context.tr('ticketMode.individual'),
+                                    style: const TextStyle(fontWeight: FontWeight.w600)),
                               ),
                             ],
                           ),
@@ -469,7 +471,8 @@ class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
                       ),
                       const Spacer(),
                       Badge(
-                        text: context.tr('passenger.seatSelectionSummary', {'count': '${seatState.selected.length}'}),
+                        text: context
+                            .tr('passenger.seatSelectionSummary', {'count': '${seatState.selected.length}'}),
                         color: AppColors.primary,
                       ),
                     ],
@@ -551,4 +554,3 @@ class _ModifyBookingScreenState extends State<ModifyBookingScreen> {
     );
   }
 }
-

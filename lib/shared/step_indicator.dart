@@ -66,7 +66,8 @@ class BookingStepIndicator extends StatelessWidget {
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 6),
                       height: 2,
-                      color: index < currentStep ? AppColors.primary : theme.dividerColor.withValues(alpha: .6),
+                      color:
+                          index < currentStep ? AppColors.primary : theme.dividerColor.withValues(alpha: .6),
                     ),
                   ),
               ],

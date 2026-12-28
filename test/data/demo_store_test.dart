@@ -10,8 +10,7 @@ void main() {
   late DemoStore store;
   late DemoTrip trip;
 
-  Matcher failsWith(String text) =>
-      throwsA(isA<Exception>().having((e) => '$e', 'message', contains(text)));
+  Matcher failsWith(String text) => throwsA(isA<Exception>().having((e) => '$e', 'message', contains(text)));
   DemoUser passenger() => store.users[DemoAccounts.passengerEmail]!;
   DemoUser driver() => store.users[DemoAccounts.driverEmail]!;
   String seat(int n) => DemoStore.seatId(trip.trip.id, n);
@@ -111,7 +110,8 @@ void main() {
     });
 
     test('cancelling inside the last hour is rejected', () {
-      final late = store.bookings.firstWhere((b) => b.trip.trip.id == 'trip-0-0' && b.userId == passenger().profile.id);
+      final late = store.bookings
+          .firstWhere((b) => b.trip.trip.id == 'trip-0-0' && b.userId == passenger().profile.id);
       expect(() => store.cancelBooking(late.id), failsWith('cutoff'));
       expect(late.status, 'confirmed');
     });

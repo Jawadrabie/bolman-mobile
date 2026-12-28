@@ -18,8 +18,7 @@ class MyBookingsScreen extends StatefulWidget {
 
 enum BookingsPeriod { all, past, current, future }
 
-bool _isSameDay(DateTime a, DateTime b) =>
-    a.year == b.year && a.month == b.month && a.day == b.day;
+bool _isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 
 List<BookingSummary> _filterByPeriod(List<BookingSummary> items, BookingsPeriod period) {
   if (period == BookingsPeriod.all) return items;
@@ -56,89 +55,89 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
   Widget build(BuildContext context) => DefaultTabController(
         length: 4,
         child: Scaffold(
-            appBar: AppBar(
-              title: Text(context.tr('passenger.myBookings')),
-              bottom: TabBar(
-                isScrollable: true,
-                tabs: [
-                  Tab(text: context.tr('passenger.filterAll')),
-                  Tab(text: context.tr('passenger.filterActive')),
-                  Tab(text: context.tr('passenger.filterCompleted')),
-                  Tab(text: context.tr('passenger.filterCancelled')),
-                ],
-              ),
-            ),
-            body: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _PeriodChip(
-                          label: context.tr('passenger.periodAll'),
-                          selected: _period == BookingsPeriod.all,
-                          onTap: () => setState(() => _period = BookingsPeriod.all),
-                        ),
-                        const SizedBox(width: 8),
-                        _PeriodChip(
-                          label: context.tr('passenger.periodPast'),
-                          selected: _period == BookingsPeriod.past,
-                          onTap: () => setState(() => _period = BookingsPeriod.past),
-                        ),
-                        const SizedBox(width: 8),
-                        _PeriodChip(
-                          label: context.tr('passenger.periodCurrent'),
-                          selected: _period == BookingsPeriod.current,
-                          onTap: () => setState(() => _period = BookingsPeriod.current),
-                        ),
-                        const SizedBox(width: 8),
-                        _PeriodChip(
-                          label: context.tr('passenger.periodFuture'),
-                          selected: _period == BookingsPeriod.future,
-                          onTap: () => setState(() => _period = BookingsPeriod.future),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: BlocBuilder<BookingsCubit, BookingsState>(
-                    builder: (c, s) {
-                      final items = _filterByPeriod(s.items, _period);
-                      return RefreshIndicator(
-                        onRefresh: () => c.read<BookingsCubit>().load(),
-                        child: StateBox(
-                          loading: s.loading,
-                          error: s.error != null ? mapError(s.error!, L10n.of(c)) : null,
-                          empty: items.isEmpty,
-                          assetName: 'assets/images/empty_trips.svg',
-                          child: TabBarView(
-                            children: [
-                              _BookingsList(items: items),
-                              _BookingsList(
-                                items: items.where((e) => isActiveBookingStatus(e.status)).toList(),
-                                emptyMessage: context.tr('passenger.noActiveBookings'),
-                              ),
-                              _BookingsList(
-                                items: items.where((e) => e.status == 'completed').toList(),
-                                emptyMessage: context.tr('passenger.noCompletedBookings'),
-                              ),
-                              _BookingsList(
-                                items: items.where((e) => e.status == 'cancelled').toList(),
-                                emptyMessage: context.tr('passenger.noCancelledBookings'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
+          appBar: AppBar(
+            title: Text(context.tr('passenger.myBookings')),
+            bottom: TabBar(
+              isScrollable: true,
+              tabs: [
+                Tab(text: context.tr('passenger.filterAll')),
+                Tab(text: context.tr('passenger.filterActive')),
+                Tab(text: context.tr('passenger.filterCompleted')),
+                Tab(text: context.tr('passenger.filterCancelled')),
               ],
             ),
           ),
+          body: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _PeriodChip(
+                        label: context.tr('passenger.periodAll'),
+                        selected: _period == BookingsPeriod.all,
+                        onTap: () => setState(() => _period = BookingsPeriod.all),
+                      ),
+                      const SizedBox(width: 8),
+                      _PeriodChip(
+                        label: context.tr('passenger.periodPast'),
+                        selected: _period == BookingsPeriod.past,
+                        onTap: () => setState(() => _period = BookingsPeriod.past),
+                      ),
+                      const SizedBox(width: 8),
+                      _PeriodChip(
+                        label: context.tr('passenger.periodCurrent'),
+                        selected: _period == BookingsPeriod.current,
+                        onTap: () => setState(() => _period = BookingsPeriod.current),
+                      ),
+                      const SizedBox(width: 8),
+                      _PeriodChip(
+                        label: context.tr('passenger.periodFuture'),
+                        selected: _period == BookingsPeriod.future,
+                        onTap: () => setState(() => _period = BookingsPeriod.future),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: BlocBuilder<BookingsCubit, BookingsState>(
+                  builder: (c, s) {
+                    final items = _filterByPeriod(s.items, _period);
+                    return RefreshIndicator(
+                      onRefresh: () => c.read<BookingsCubit>().load(),
+                      child: StateBox(
+                        loading: s.loading,
+                        error: s.error != null ? mapError(s.error!, L10n.of(c)) : null,
+                        empty: items.isEmpty,
+                        assetName: 'assets/images/empty_trips.svg',
+                        child: TabBarView(
+                          children: [
+                            _BookingsList(items: items),
+                            _BookingsList(
+                              items: items.where((e) => isActiveBookingStatus(e.status)).toList(),
+                              emptyMessage: context.tr('passenger.noActiveBookings'),
+                            ),
+                            _BookingsList(
+                              items: items.where((e) => e.status == 'completed').toList(),
+                              emptyMessage: context.tr('passenger.noCompletedBookings'),
+                            ),
+                            _BookingsList(
+                              items: items.where((e) => e.status == 'cancelled').toList(),
+                              emptyMessage: context.tr('passenger.noCancelledBookings'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
       );
 }
 
@@ -163,46 +162,48 @@ class WalletScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-          appBar: AppBar(title: Text(context.tr('passenger.myWallet'))),
-          body: BlocBuilder<WalletCubit, WalletState>(
-            builder: (c, s) => RefreshIndicator(
-              onRefresh: () => c.read<WalletCubit>().load(),
-              child: StateBox(
-                loading: s.loading,
-                error: s.error != null ? mapError(s.error!, L10n.of(c)) : null,
-                assetName: 'assets/images/empty_wallet.svg',
-                child: ListView(
-                  padding: const EdgeInsets.all(18),
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      decoration: BoxDecoration(
-                        gradient: AppGradients.wallet,
-                        borderRadius: BorderRadius.circular(AppRadius.xl),
-                        boxShadow: AppShadows.medium(AppColors.primary),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(c.tr('passenger.balance'), style: TextStyle(color: Colors.white.withValues(alpha: .75))),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            formatMoney(s.wallet?.balance ?? 0, c.l10n),
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 26),
-                          ),
-                        ],
-                      ),
+        appBar: AppBar(title: Text(context.tr('passenger.myWallet'))),
+        body: BlocBuilder<WalletCubit, WalletState>(
+          builder: (c, s) => RefreshIndicator(
+            onRefresh: () => c.read<WalletCubit>().load(),
+            child: StateBox(
+              loading: s.loading,
+              error: s.error != null ? mapError(s.error!, L10n.of(c)) : null,
+              assetName: 'assets/images/empty_wallet.svg',
+              child: ListView(
+                padding: const EdgeInsets.all(18),
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    decoration: BoxDecoration(
+                      gradient: AppGradients.wallet,
+                      borderRadius: BorderRadius.circular(AppRadius.xl),
+                      boxShadow: AppShadows.medium(AppColors.primary),
                     ),
-                    const SizedBox(height: 12),
-                    _WalletSummary(txs: s.txs),
-                    const SizedBox(height: 12),
-                    _WalletGroupedTransactions(grouped: _groupTransactions(s.txs)),
-                  ],
-                ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(c.tr('passenger.balance'),
+                            style: TextStyle(color: Colors.white.withValues(alpha: .75))),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          formatMoney(s.wallet?.balance ?? 0, c.l10n),
+                          style:
+                              const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 26),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _WalletSummary(txs: s.txs),
+                  const SizedBox(height: 12),
+                  _WalletGroupedTransactions(grouped: _groupTransactions(s.txs)),
+                ],
               ),
             ),
           ),
+        ),
       );
 }
 
@@ -233,14 +234,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-          appBar: AppBar(
-            title: Text(context.tr('passenger.notificationsTitle')),
-            leading: const BackButton(),
-          ),
-          body: BlocBuilder<NotificationsCubit, NotificationsState>(
-            builder: (c, s) {
-              final items = s.items;
-              return RefreshIndicator(
+        appBar: AppBar(
+          title: Text(context.tr('passenger.notificationsTitle')),
+          leading: const BackButton(),
+        ),
+        body: BlocBuilder<NotificationsCubit, NotificationsState>(
+          builder: (c, s) {
+            final items = s.items;
+            return RefreshIndicator(
               onRefresh: () => c.read<NotificationsCubit>().load(),
               child: items.isEmpty
                   ? ListView(
@@ -290,7 +291,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                   subtitle: Text(n.message),
                                   trailing: n.read
                                       ? null
-                                      : Badge(text: c.tr('passenger.notificationsUnread'), color: AppColors.primary),
+                                      : Badge(
+                                          text: c.tr('passenger.notificationsUnread'),
+                                          color: AppColors.primary),
                                 ),
                               ),
                             ),
@@ -298,8 +301,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           .toList(),
                     ),
             );
-            },
-          ),
+          },
+        ),
       );
 }
 
@@ -373,7 +376,8 @@ class _WalletSummary extends StatelessWidget {
               children: [
                 Text(context.tr('passenger.walletIncome')),
                 const SizedBox(height: AppSpacing.xs),
-                Text(formatMoney(income, context.l10n), style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.success)),
+                Text(formatMoney(income, context.l10n),
+                    style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.success)),
               ],
             ),
           ),
@@ -385,7 +389,8 @@ class _WalletSummary extends StatelessWidget {
               children: [
                 Text(context.tr('passenger.walletExpense')),
                 const SizedBox(height: AppSpacing.xs),
-                Text(formatMoney(expense, context.l10n), style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.danger)),
+                Text(formatMoney(expense, context.l10n),
+                    style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.danger)),
               ],
             ),
           ),
@@ -451,7 +456,8 @@ class _WalletGroupedTransactions extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                    child: Text(_groupLabel(context, entry.key), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    child: Text(_groupLabel(context, entry.key),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
                   ),
                   ...entry.value.map(
                     (x) => AppCard(

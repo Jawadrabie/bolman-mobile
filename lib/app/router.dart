@@ -93,7 +93,9 @@ GoRouter createAppRouter(AuthCubit auth, AuthRouterRefresh refresh) => GoRouter(
               pageBuilder: (_, s) => _slidePage(TicketScreen(bookingId: s.pathParameters['id']!)),
             ),
             GoRoute(path: '/bookings', builder: (_, __) => const MyBookingsScreen()),
-            GoRoute(path: '/bookings/:id', builder: (_, s) => BookingDetailsScreen(bookingId: s.pathParameters['id']!)),
+            GoRoute(
+                path: '/bookings/:id',
+                builder: (_, s) => BookingDetailsScreen(bookingId: s.pathParameters['id']!)),
             GoRoute(
               path: '/bookings/:id/modify',
               builder: (_, s) => ModifyBookingScreen(booking: s.extra as BookingDetails),

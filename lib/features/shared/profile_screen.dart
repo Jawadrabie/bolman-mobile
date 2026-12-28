@@ -71,10 +71,7 @@ class _ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
         padding: const EdgeInsets.all(AppSpacing.xl),
         children: [
-          if (profile != null)
-            _ProfileHeaderCard(profile: profile!)
-          else
-            const ShimmerBlock(height: 128),
+          if (profile != null) _ProfileHeaderCard(profile: profile!) else const ShimmerBlock(height: 128),
           const SizedBox(height: AppSpacing.md),
           GlassCard(
             padding: EdgeInsets.zero,

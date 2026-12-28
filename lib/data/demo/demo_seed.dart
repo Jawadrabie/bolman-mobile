@@ -28,11 +28,41 @@ const _cities = {
 typedef _Route = ({List<String> cities, List<int> hours, double price, String company, String driver});
 
 const List<_Route> _routes = [
-  (cities: ['aleppo', 'homs', 'damascus'], hours: [0, 3, 5], price: 60000, company: 'الشام للنقل', driver: _driverId),
-  (cities: ['damascus', 'homs', 'aleppo'], hours: [0, 2, 5], price: 60000, company: 'الشام للنقل', driver: _driverId),
-  (cities: ['damascus', 'tartus', 'latakia'], hours: [0, 3, 4], price: 50000, company: 'الساحل', driver: _otherDriverId),
-  (cities: ['homs', 'hama', 'aleppo'], hours: [0, 1, 3], price: 35000, company: 'العاصي', driver: _otherDriverId),
-  (cities: ['damascus', 'deir-ez-zor'], hours: [0, 6], price: 80000, company: 'الفرات', driver: _otherDriverId),
+  (
+    cities: ['aleppo', 'homs', 'damascus'],
+    hours: [0, 3, 5],
+    price: 60000,
+    company: 'الشام للنقل',
+    driver: _driverId
+  ),
+  (
+    cities: ['damascus', 'homs', 'aleppo'],
+    hours: [0, 2, 5],
+    price: 60000,
+    company: 'الشام للنقل',
+    driver: _driverId
+  ),
+  (
+    cities: ['damascus', 'tartus', 'latakia'],
+    hours: [0, 3, 4],
+    price: 50000,
+    company: 'الساحل',
+    driver: _otherDriverId
+  ),
+  (
+    cities: ['homs', 'hama', 'aleppo'],
+    hours: [0, 1, 3],
+    price: 35000,
+    company: 'العاصي',
+    driver: _otherDriverId
+  ),
+  (
+    cities: ['damascus', 'deir-ez-zor'],
+    hours: [0, 6],
+    price: 80000,
+    company: 'الفرات',
+    driver: _otherDriverId
+  ),
 ];
 
 const _days = 6;
@@ -53,7 +83,8 @@ void seedDemoStore(DemoStore store) {
       store.trips.add(_trip('trip-$day-$i', _routes[i], departure, offer: (day + i) % 5 == 2));
     }
   }
-  final active = _trip('trip-active', _routes[1], now.subtract(const Duration(minutes: 30)), status: 'active');
+  final active =
+      _trip('trip-active', _routes[1], now.subtract(const Duration(minutes: 30)), status: 'active');
   final past = _trip('trip-past', _routes[0], now.subtract(const Duration(days: 4)), status: 'completed');
   store.trips.addAll([active, past]);
 
@@ -165,7 +196,8 @@ DemoBooking _book(
 
 void _seedPassengerBookings(DemoStore store, DemoTrip past) {
   _book(store, store.tripById('trip-0-0'), _passengerId, [9]);
-  _book(store, store.tripById('trip-2-0'), _passengerId, [11, 12], mode: 'individual', names: ['سامر', 'هالة']);
+  _book(store, store.tripById('trip-2-0'), _passengerId, [11, 12],
+      mode: 'individual', names: ['سامر', 'هالة']);
   _book(store, store.tripById('trip-3-1'), _passengerId, [5])
     ..status = 'pending'
     ..paymentStatus = 'pending'

@@ -46,7 +46,8 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     super.initState();
 
     _master = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
-    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200))..repeat(reverse: true);
+    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200))
+      ..repeat(reverse: true);
     _ripple = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat();
     _shimmer = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat();
     _lines = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600))..repeat();

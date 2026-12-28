@@ -25,7 +25,6 @@ class TripDetailsScreen extends StatelessWidget {
             title: Text(context.tr('passenger.tripDetails')),
             leading: const BackButton(),
           ),
-
           bottomNavigationBar: BlocBuilder<DetailsCubit, DetailsState>(
             builder: (c, s) {
               if (s.loading || s.error != null) return const SizedBox.shrink();
@@ -132,8 +131,7 @@ class _TripHero extends StatelessWidget {
                   ),
                 ),
               ),
-              if (trip.isOffer)
-                Badge(text: l10n.t('passenger.offerBadge'), color: AppColors.accent),
+              if (trip.isOffer) Badge(text: l10n.t('passenger.offerBadge'), color: AppColors.accent),
             ],
           ),
           if (trip.isOffer && trip.offerTitle != null && trip.offerTitle!.isNotEmpty) ...[
@@ -158,7 +156,8 @@ class _TripHero extends StatelessWidget {
                       Expanded(
                         child: Text(
                           trip.originName,
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20),
+                          style:
+                              const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20),
                         ),
                       ),
                     ],
@@ -175,7 +174,8 @@ class _TripHero extends StatelessWidget {
                       Expanded(
                         child: Text(
                           trip.destinationName,
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20),
+                          style:
+                              const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20),
                         ),
                       ),
                     ],
@@ -226,7 +226,8 @@ class _TripHero extends StatelessWidget {
                             const SizedBox(width: 4),
                             Text(
                               label,
-                              style: TextStyle(color: Colors.white.withValues(alpha: .88), fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: .88), fontWeight: FontWeight.w700),
                             ),
                           ],
                         );
@@ -246,7 +247,8 @@ class _TripHero extends StatelessWidget {
                     children: [
                       Text(
                         '${trip.availableSeats}',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 22),
+                        style:
+                            const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 22),
                       ),
                       Text(
                         l10n.t('passenger.seatsLeft'),
@@ -320,7 +322,9 @@ class _InfoRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55), fontSize: 12)),
+                Text(label,
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55), fontSize: 12)),
                 const SizedBox(height: 2),
                 Text(value, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               ],
@@ -344,11 +348,13 @@ class _TripRouteCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.t('passenger.routeOverview'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+          Text(l10n.t('passenger.routeOverview'),
+              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
           const SizedBox(height: 6),
           Text(
             l10n.t('passenger.yourSegment'),
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55), fontSize: 13),
+            style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .55), fontSize: 13),
           ),
           const SizedBox(height: 16),
           ...List.generate(sorted.length, (i) {
@@ -456,7 +462,8 @@ class _RouteStopRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final time = stop.departure ?? stop.arrival;
-    final dotColor = highlight ? AppColors.primary : (isRest ? AppColors.accent : Theme.of(context).colorScheme.outline);
+    final dotColor =
+        highlight ? AppColors.primary : (isRest ? AppColors.accent : Theme.of(context).colorScheme.outline);
     final lineColor = highlight ? AppColors.primary.withValues(alpha: .35) : Theme.of(context).dividerColor;
 
     return IntrinsicHeight(
@@ -500,7 +507,8 @@ class _RouteStopRow extends StatelessWidget {
                         ),
                       ),
                       if (isRest)
-                        Icon(Icons.local_cafe_outlined, size: 16, color: AppColors.accent.withValues(alpha: .9))
+                        Icon(Icons.local_cafe_outlined,
+                            size: 16, color: AppColors.accent.withValues(alpha: .9))
                       else if (highlight)
                         const Icon(Icons.check_circle_rounded, size: 18, color: AppColors.primary),
                     ],

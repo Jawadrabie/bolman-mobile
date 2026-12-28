@@ -45,7 +45,8 @@ const Map<String, String> enMessages = {
   'auth.enterCodeTitle': 'Enter the verification code we sent to',
   'auth.codeSent': 'Verification code sent to your email',
   'auth.resetCode': 'Verification code',
-  'auth.resetCodeHint': 'The numeric code from the email. If the email only has a link, copy the whole link and paste it here.',
+  'auth.resetCodeHint':
+      'The numeric code from the email. If the email only has a link, copy the whole link and paste it here.',
   'auth.setNewPassword': 'Set password',
   'auth.resendCode': 'Resend code',
   'auth.errorCodeRequired': 'Enter the verification code',
@@ -113,7 +114,8 @@ const Map<String, String> enMessages = {
   'passenger.selectSeatsHint': 'Select seats - chosen {count} (passengers = seats)',
   'passenger.lockSeats': 'Lock seats',
   'passenger.segmentUnknown': 'Trip segment unknown',
-  'passenger.segmentUnknownHint': 'Search by origin and destination city, or pick an offer that matches the full route.',
+  'passenger.segmentUnknownHint':
+      'Search by origin and destination city, or pick an offer that matches the full route.',
   'passenger.backToSearch': 'Back to search',
   'passenger.passengerData': 'Passenger details',
   'passenger.passengerN': 'Passenger {n}',
@@ -170,7 +172,8 @@ const Map<String, String> enMessages = {
   'passenger.noActiveBookings': 'No active bookings right now',
   'passenger.noCompletedBookings': 'No completed trips yet',
   'passenger.noCancelledBookings': 'No cancelled bookings',
-  'passenger.statusHint.pending': 'Recorded in the system without completed payment — not an in-app booking in progress',
+  'passenger.statusHint.pending':
+      'Recorded in the system without completed payment — not an in-app booking in progress',
   'passenger.statusHint.confirmed': 'Paid — ticket ready for travel',
   'passenger.statusHint.partially_boarded': 'Passengers are boarding',
   'passenger.statusHint.boarded': 'All passengers have boarded',
@@ -238,12 +241,14 @@ const Map<String, String> enMessages = {
   'booking.confirmCancel': 'Confirm cancellation',
   'booking.cancelSuccess': 'Booking cancelled successfully',
   'booking.modifyTitle': 'Modify booking',
-  'booking.modifyHint': 'Changes allowed up to 1 hour before departure (route/destination cannot be changed after booking confirmation)',
+  'booking.modifyHint':
+      'Changes allowed up to 1 hour before departure (route/destination cannot be changed after booking confirmation)',
   'booking.confirmModify': 'Confirm changes',
   'booking.modifySuccess': 'Booking updated successfully',
   'booking.ticketCode': 'Ticket code',
   'booking.payFirstTitle': 'Booking not paid',
-  'booking.payFirstBody': 'This booking cannot be modified before it is paid. Would you like to pay for the trip now from your wallet?',
+  'booking.payFirstBody':
+      'This booking cannot be modified before it is paid. Would you like to pay for the trip now from your wallet?',
   'booking.payFirstAmount': 'Trip amount',
   'booking.payFirstBalance': 'Your balance',
   'booking.payFirstConfirm': 'Pay now',
@@ -334,24 +339,30 @@ const Map<String, String> enMessages = {
   'errors.authRequired': 'Please sign in',
   'errors.invalidCredentials': 'Invalid credentials',
   'errors.seatUnavailable': 'A seat is no longer available',
-  'errors.lockSeatsRpcFix': 'Update lock_seats on Supabase: run fix_lock_seats_ambiguous_bus_seat_id.sql from bolman_cursor_reference_pack.',
+  'errors.lockSeatsRpcFix':
+      'Update lock_seats on Supabase: run fix_lock_seats_ambiguous_bus_seat_id.sql from bolman_cursor_reference_pack.',
   'errors.notActiveDriver': 'This account is not an active driver',
-  'errors.rpcManifestMissing': 'Passenger manifest RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
-  'errors.rpcCompleteMissing': 'Complete trip RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
+  'errors.rpcManifestMissing':
+      'Passenger manifest RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
+  'errors.rpcCompleteMissing':
+      'Complete trip RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
   'errors.rpcCancelMissing': 'Cancel booking RPC is not deployed.',
   'errors.rpcModifyMissing': 'Modify booking RPC is not deployed.',
   'errors.cutoff': 'Modification cutoff has passed',
   'errors.network': 'Cannot reach the server. Check your internet or Supabase status.',
   'errors.unexpected': 'An unexpected error occurred',
   'errors.privilegeChangeBlocked': 'Role and account status cannot be changed from the app.',
-  'errors.avatarColumnMissing': 'The avatar_url column is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
-  'errors.avatarBucketMissing': 'The avatars storage bucket is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
+  'errors.avatarColumnMissing':
+      'The avatar_url column is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
+  'errors.avatarBucketMissing':
+      'The avatars storage bucket is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
   'errors.avatarTooLarge': 'Image is too large. Pick a smaller one.',
   'errors.phoneTaken': 'This phone number belongs to another account.',
   'errors.resetCodeInvalid': 'Verification code is wrong or expired. Request a new one.',
   'errors.emailRateLimited': 'Too many emails sent. Wait a moment and try again.',
   'errors.profileNotFound': 'Signed in but user profile is missing. Contact support.',
-  'errors.supabaseNotConfigured': 'Cannot reach Supabase. Stop the app and run again (press R or flutter run).',
+  'errors.supabaseNotConfigured':
+      'Cannot reach Supabase. Stop the app and run again (press R or flutter run).',
   'errors.seatLockExpired': 'Your seat hold has expired. Please choose your seats again.',
   'demo.title': 'Demo mode: no backend',
   'demo.passenger': 'Continue as passenger',

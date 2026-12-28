@@ -45,7 +45,8 @@ const Map<String, String> arMessages = {
   'auth.enterCodeTitle': 'أدخل رمز التحقق الذي أرسلناه إلى',
   'auth.codeSent': 'تم إرسال رمز التحقق إلى بريدك الإلكتروني',
   'auth.resetCode': 'رمز التحقق',
-  'auth.resetCodeHint': 'الرمز الرقمي الموجود في البريد. إن كان البريد يحتوي رابطًا فقط، انسخ الرابط كاملًا والصقه هنا.',
+  'auth.resetCodeHint':
+      'الرمز الرقمي الموجود في البريد. إن كان البريد يحتوي رابطًا فقط، انسخ الرابط كاملًا والصقه هنا.',
   'auth.setNewPassword': 'تعيين كلمة المرور',
   'auth.resendCode': 'إعادة إرسال الرمز',
   'auth.errorCodeRequired': 'أدخل رمز التحقق',
@@ -113,7 +114,8 @@ const Map<String, String> arMessages = {
   'passenger.selectSeatsHint': 'اختر المقاعد - المختار {count} (عدد الركاب = عدد المقاعد)',
   'passenger.lockSeats': 'قفل المقاعد',
   'passenger.segmentUnknown': 'مقطع الرحلة غير معروف',
-  'passenger.segmentUnknownHint': 'ابحث عن الرحلة من مدينة الانطلاق إلى مدينة الوصول، أو اختر عرضاً يطابق مسار الرحلة الكامل.',
+  'passenger.segmentUnknownHint':
+      'ابحث عن الرحلة من مدينة الانطلاق إلى مدينة الوصول، أو اختر عرضاً يطابق مسار الرحلة الكامل.',
   'passenger.backToSearch': 'العودة للبحث',
   'passenger.passengerData': 'بيانات الركاب',
   'passenger.passengerN': 'الراكب {n}',
@@ -238,7 +240,8 @@ const Map<String, String> arMessages = {
   'booking.confirmCancel': 'تأكيد الإلغاء',
   'booking.cancelSuccess': 'تم إلغاء الحجز بنجاح',
   'booking.modifyTitle': 'تعديل الحجز',
-  'booking.modifyHint': 'يمكن التعديل قبل ساعة من الانطلاق فقط (لا يمكن تغيير مسار أو وجهة الرحلة بعد تأكيد الحجز)',
+  'booking.modifyHint':
+      'يمكن التعديل قبل ساعة من الانطلاق فقط (لا يمكن تغيير مسار أو وجهة الرحلة بعد تأكيد الحجز)',
   'booking.confirmModify': 'تأكيد التعديل',
   'booking.modifySuccess': 'تم تعديل الحجز بنجاح',
   'booking.ticketCode': 'رمز التذكرة',
@@ -334,24 +337,30 @@ const Map<String, String> arMessages = {
   'errors.authRequired': 'يجب تسجيل الدخول',
   'errors.invalidCredentials': 'بيانات الدخول غير صحيحة',
   'errors.seatUnavailable': 'أحد المقاعد لم يعد متاحًا',
-  'errors.lockSeatsRpcFix': 'حدّث دالة lock_seats في Supabase: شغّل fix_lock_seats_ambiguous_bus_seat_id.sql من bolman_cursor_reference_pack.',
+  'errors.lockSeatsRpcFix':
+      'حدّث دالة lock_seats في Supabase: شغّل fix_lock_seats_ambiguous_bus_seat_id.sql من bolman_cursor_reference_pack.',
   'errors.notActiveDriver': 'هذا الحساب ليس سائقًا فعّالًا',
-  'errors.rpcManifestMissing': 'دالة قائمة الركاب غير مضافة في Supabase. شغّل driver_trip_rpcs.sql من bolman_cursor_reference_pack.',
-  'errors.rpcCompleteMissing': 'دالة إنهاء الرحلة غير مضافة في Supabase. شغّل driver_trip_rpcs.sql من bolman_cursor_reference_pack.',
+  'errors.rpcManifestMissing':
+      'دالة قائمة الركاب غير مضافة في Supabase. شغّل driver_trip_rpcs.sql من bolman_cursor_reference_pack.',
+  'errors.rpcCompleteMissing':
+      'دالة إنهاء الرحلة غير مضافة في Supabase. شغّل driver_trip_rpcs.sql من bolman_cursor_reference_pack.',
   'errors.rpcCancelMissing': 'دالة إلغاء الحجز غير مضافة في قاعدة البيانات.',
   'errors.rpcModifyMissing': 'دالة تعديل الحجز غير مضافة في قاعدة البيانات.',
   'errors.cutoff': 'انتهت مهلة التعديل قبل ساعة من الانطلاق',
   'errors.network': 'تعذر الاتصال بالخادم. تحقق من الإنترنت أو حالة Supabase.',
   'errors.unexpected': 'حدث خطأ غير متوقع',
   'errors.privilegeChangeBlocked': 'لا يمكن تعديل الدور أو حالة الحساب من التطبيق.',
-  'errors.avatarColumnMissing': 'عمود avatar_url غير موجود. شغّل bolman_profile_avatar_and_password.sql في Supabase.',
-  'errors.avatarBucketMissing': 'مجلد التخزين avatars غير موجود. شغّل bolman_profile_avatar_and_password.sql في Supabase.',
+  'errors.avatarColumnMissing':
+      'عمود avatar_url غير موجود. شغّل bolman_profile_avatar_and_password.sql في Supabase.',
+  'errors.avatarBucketMissing':
+      'مجلد التخزين avatars غير موجود. شغّل bolman_profile_avatar_and_password.sql في Supabase.',
   'errors.avatarTooLarge': 'حجم الصورة كبير جداً. اختر صورة أصغر.',
   'errors.phoneTaken': 'رقم الهاتف مستخدم من حساب آخر.',
   'errors.resetCodeInvalid': 'رمز التحقق غير صحيح أو منتهي الصلاحية. أعد إرسال الرمز.',
   'errors.emailRateLimited': 'تم إرسال عدد كبير من الرسائل. انتظر قليلاً ثم أعد المحاولة.',
   'errors.profileNotFound': 'تم الدخول لكن ملف المستخدم غير موجود في النظام. تواصل مع الدعم.',
-  'errors.supabaseNotConfigured': 'تعذر الاتصال بـ Supabase. أوقف التطبيق ثم شغّله من جديد (اضغط R أو flutter run).',
+  'errors.supabaseNotConfigured':
+      'تعذر الاتصال بـ Supabase. أوقف التطبيق ثم شغّله من جديد (اضغط R أو flutter run).',
   'errors.seatLockExpired': 'انتهت مدة حجز المقاعد المؤقت. اختر مقاعدك من جديد.',
   'demo.title': 'وضع العرض التجريبي: بدون خادم',
   'demo.passenger': 'الدخول كراكب',

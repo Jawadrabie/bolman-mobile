@@ -11,8 +11,7 @@ String formatDateTime(DateTime d, [String? locale]) =>
     DateFormat('yyyy/MM/dd HH:mm', westernDigitsLocale).format(d);
 
 /// Home offer / nearest-trip cards — Western numerals.
-String formatHomeCardDateTime(DateTime d) =>
-    DateFormat('dd MMM yyyy · HH:mm', westernDigitsLocale).format(d);
+String formatHomeCardDateTime(DateTime d) => DateFormat('dd MMM yyyy · HH:mm', westernDigitsLocale).format(d);
 
 /// Search bar & summaries — Western numerals (dd/MM/yyyy).
 String formatSearchDate(DateTime d) => DateFormat('dd/MM/yyyy', westernDigitsLocale).format(d);
@@ -38,8 +37,7 @@ String formatTripDuration(DateTime departure, DateTime arrival, String locale) {
 
 String formatNumber(num v) => NumberFormat.decimalPattern(westernDigitsLocale).format(v);
 
-String formatMoney(num v, L10n l10n) =>
-    '${formatNumber(v)} ${l10n.t('common.currency')}';
+String formatMoney(num v, L10n l10n) => '${formatNumber(v)} ${l10n.t('common.currency')}';
 
 String mapError(Object e, L10n l10n) {
   final m = e.toString().toLowerCase();
@@ -56,7 +54,8 @@ String mapError(Object e, L10n l10n) {
   if (network) return l10n.t('errors.network');
   if (m.contains('demo_unsupported')) return l10n.t('demo.unsupported');
   if (m.contains('valid seat locks are required')) return l10n.t('errors.seatLockExpired');
-  if (m.contains('insufficient_balance') || m.contains('insufficient wallet balance')) return l10n.t('errors.insufficientBalance');
+  if (m.contains('insufficient_balance') || m.contains('insufficient wallet balance'))
+    return l10n.t('errors.insufficientBalance');
   if (m.contains('authentication required')) return l10n.t('errors.authRequired');
   if (m.contains('invalid login credentials')) return l10n.t('errors.invalidCredentials');
   // Profile / password reset
@@ -97,11 +96,15 @@ String mapError(Object e, L10n l10n) {
     return l10n.t('errors.rpcCompleteMissing');
   }
   if (m.contains('cancel_booking_with_refund') ||
-      (m.contains('cancel') && m.contains('booking') && (m.contains('does not exist') || m.contains('42883')))) {
+      (m.contains('cancel') &&
+          m.contains('booking') &&
+          (m.contains('does not exist') || m.contains('42883')))) {
     return l10n.t('errors.rpcCancelMissing');
   }
   if (m.contains('modify_booking_before_cutoff') ||
-      (m.contains('modify') && m.contains('booking') && (m.contains('does not exist') || m.contains('42883')))) {
+      (m.contains('modify') &&
+          m.contains('booking') &&
+          (m.contains('does not exist') || m.contains('42883')))) {
     return l10n.t('errors.rpcModifyMissing');
   }
   if (m.contains('cutoff') || m.contains('one hour')) return l10n.t('errors.cutoff');

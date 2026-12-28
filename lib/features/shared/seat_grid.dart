@@ -21,11 +21,7 @@ class BusSeatLayout {
       return const BusSeatLayout(columns: [], rows: [], aisleAfterIndex: 0);
     }
 
-    final cols = seats
-        .map((s) => s.column.trim().toUpperCase())
-        .where((c) => c.isNotEmpty)
-        .toSet()
-        .toList()
+    final cols = seats.map((s) => s.column.trim().toUpperCase()).where((c) => c.isNotEmpty).toSet().toList()
       ..sort();
 
     if (cols.isEmpty) {
@@ -146,7 +142,8 @@ class _BusShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = Theme.of(context).brightness == Brightness.dark ? AppColors.borderDark : AppColors.seatInactive;
+    final border =
+        Theme.of(context).brightness == Brightness.dark ? AppColors.borderDark : AppColors.seatInactive;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -180,7 +177,8 @@ class _BusShell extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.airline_seat_recline_extra, color: AppColors.primary.withValues(alpha: .85), size: 22),
+                Icon(Icons.airline_seat_recline_extra,
+                    color: AppColors.primary.withValues(alpha: .85), size: 22),
                 const SizedBox(width: 8),
                 Text(
                   headerLabel,
@@ -343,8 +341,16 @@ class _BusSeatTileState extends State<_BusSeatTile> {
       return (bg: AppColors.primary, fg: Colors.white, border: AppColors.primary);
     }
     return switch (s.status) {
-      'available' => (bg: AppColors.seatAvailable, fg: AppColors.seatAvailableText, border: AppColors.seatAvailableText),
-      'reserved' => (bg: AppColors.seatReserved, fg: AppColors.seatReservedText, border: AppColors.seatReservedText),
+      'available' => (
+          bg: AppColors.seatAvailable,
+          fg: AppColors.seatAvailableText,
+          border: AppColors.seatAvailableText
+        ),
+      'reserved' => (
+          bg: AppColors.seatReserved,
+          fg: AppColors.seatReservedText,
+          border: AppColors.seatReservedText
+        ),
       'locked' => (bg: AppColors.seatLocked, fg: AppColors.seatLockedText, border: AppColors.seatLockedText),
       _ => (bg: AppColors.seatInactive, fg: AppColors.seatInactive, border: AppColors.seatInactive),
     };
@@ -375,9 +381,19 @@ class _BusSeatTileState extends State<_BusSeatTile> {
                   width: widget.selected ? 2 : 1.2,
                 ),
                 boxShadow: widget.selected
-                    ? [BoxShadow(color: AppColors.primary.withValues(alpha: .28), blurRadius: 8, offset: const Offset(0, 3))]
+                    ? [
+                        BoxShadow(
+                            color: AppColors.primary.withValues(alpha: .28),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3))
+                      ]
                     : enabled
-                        ? [BoxShadow(color: c.border.withValues(alpha: .12), blurRadius: 4, offset: const Offset(0, 2))]
+                        ? [
+                            BoxShadow(
+                                color: c.border.withValues(alpha: .12),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2))
+                          ]
                         : null,
               ),
               child: Column(

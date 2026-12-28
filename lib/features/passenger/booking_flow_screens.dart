@@ -56,7 +56,6 @@ class _SeatsScreenState extends State<SeatsScreen> {
           title: Text(context.tr('passenger.selectSeats')),
           leading: const BackButton(),
         ),
-
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -98,7 +97,6 @@ class _SeatsScreenState extends State<SeatsScreen> {
           title: Text(context.tr('passenger.selectSeats')),
           leading: const BackButton(),
         ),
-
         body: BlocBuilder<SeatCubit, SeatState>(
           builder: (c, s) => StateBox(
             loading: s.loading && s.seats.isEmpty,
@@ -118,7 +116,8 @@ class _SeatsScreenState extends State<SeatsScreen> {
                   padding: const EdgeInsets.all(12),
                   child: Row(
                     children: [
-                      Expanded(child: Text(c.tr('passenger.selectSeatsHint', {'count': '${s.selected.length}'}))),
+                      Expanded(
+                          child: Text(c.tr('passenger.selectSeatsHint', {'count': '${s.selected.length}'}))),
                       if (s.selected.isNotEmpty)
                         Badge(
                           text: c.tr('passenger.seatSelectionSummary', {'count': '${s.selected.length}'}),
@@ -158,7 +157,8 @@ class _SeatsScreenState extends State<SeatsScreen> {
                             : () async {
                                 final ok = await c.read<SeatCubit>().lock(trip.id, f, t);
                                 if (ok && c.mounted) {
-                                  c.push('/passengers', extra: PassArgs(trip, f, t, c.read<SeatCubit>().state.selectedSeats));
+                                  c.push('/passengers',
+                                      extra: PassArgs(trip, f, t, c.read<SeatCubit>().state.selectedSeats));
                                 }
                               },
                         child: Text(c.tr('passenger.lockSeats')),
@@ -238,7 +238,6 @@ class _PassState extends State<PassengersScreen> {
           title: Text(context.tr('passenger.passengerData')),
           leading: const BackButton(),
         ),
-
         body: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -295,7 +294,8 @@ class _PassState extends State<PassengersScreen> {
                             ),
                           ),
                           const SizedBox(width: AppSpacing.sm),
-                          Text(context.tr('passenger.passengerN', {'n': '${i + 1}'}), style: const TextStyle(fontWeight: FontWeight.w800)),
+                          Text(context.tr('passenger.passengerN', {'n': '${i + 1}'}),
+                              style: const TextStyle(fontWeight: FontWeight.w800)),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.sm),
@@ -381,7 +381,8 @@ class _PassState extends State<PassengersScreen> {
                     final nid = nids[i].text.trim();
                     final phone = phones[i].text.trim();
                     if (name.isEmpty || nid.isEmpty) {
-                      showAppSnack(context, context.tr('passenger.enterNameNationalId'), type: AppSnackType.error);
+                      showAppSnack(context, context.tr('passenger.enterNameNationalId'),
+                          type: AppSnackType.error);
                       return;
                     }
                     ps.add(PassengerDraft(
@@ -441,7 +442,6 @@ class PaymentScreen extends StatelessWidget {
               title: Text(c.tr('passenger.payment')),
               leading: const BackButton(),
             ),
-
             body: BlocBuilder<WalletCubit, WalletState>(
               builder: (c, ws) {
                 final bal = ws.wallet?.balance ?? 0;
@@ -473,11 +473,13 @@ class PaymentScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(c.tr('passenger.yourBalance'), style: TextStyle(color: Colors.white.withValues(alpha: .8))),
+                            Text(c.tr('passenger.yourBalance'),
+                                style: TextStyle(color: Colors.white.withValues(alpha: .8))),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               formatMoney(bal, c.l10n),
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 24),
+                              style: const TextStyle(
+                                  color: Colors.white, fontWeight: FontWeight.w900, fontSize: 24),
                             ),
                           ],
                         ),
@@ -487,7 +489,8 @@ class PaymentScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('${c.tr('passenger.seatsLabel')}: ${draft.seats.map((e) => e.number).join(', ')}'),
+                            Text(
+                                '${c.tr('passenger.seatsLabel')}: ${draft.seats.map((e) => e.number).join(', ')}'),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               '${c.tr('passenger.ticketTypeLabel')}: ${draft.mode == 'group' ? c.tr('ticketMode.group') : c.tr('ticketMode.individual')}',
@@ -495,10 +498,14 @@ class PaymentScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (!enough) Text(c.tr('passenger.insufficientBalance'), style: const TextStyle(color: Colors.red)),
+                      if (!enough)
+                        Text(c.tr('passenger.insufficientBalance'),
+                            style: const TextStyle(color: Colors.red)),
                       FilledButton(
                         onPressed: !enough || bs.loading ? null : () => c.read<BookingCubit>().confirm(draft),
-                        child: bs.loading ? const CircularProgressIndicator() : Text(c.tr('passenger.confirmPay')),
+                        child: bs.loading
+                            ? const CircularProgressIndicator()
+                            : Text(c.tr('passenger.confirmPay')),
                       ),
                     ],
                   ),
@@ -570,8 +577,11 @@ class TicketScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          if (t.type == 'individual' && t.passengerName != null && t.passengerName!.isNotEmpty) ...[
-                            Text(t.passengerName!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                          if (t.type == 'individual' &&
+                              t.passengerName != null &&
+                              t.passengerName!.isNotEmpty) ...[
+                            Text(t.passengerName!,
+                                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                             const SizedBox(height: AppSpacing.xs),
                           ],
                           Row(
@@ -586,7 +596,9 @@ class TicketScreen extends StatelessWidget {
                                     const SizedBox(width: 6),
                                     Flexible(
                                       child: Text(
-                                        t.type == 'group' ? c.tr('passenger.groupTicket') : c.tr('passenger.individualTicket'),
+                                        t.type == 'group'
+                                            ? c.tr('passenger.groupTicket')
+                                            : c.tr('passenger.individualTicket'),
                                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
                                         textAlign: TextAlign.center,
                                       ),

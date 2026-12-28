@@ -176,61 +176,62 @@ class _HomeState extends State<_Home> {
                           Padding(
                             padding: const EdgeInsets.all(AppSpacing.lg),
                             child: _SearchForm(
-                        from: from,
-                        to: to,
-                        date: date,
-                        activeQuickDate: _activeQuickDateMode(),
-                        loading: s.loading && s.cities.isNotEmpty,
-                        onFromTap: () async {
-                          final picked = await showCityPickerBottomSheet(
-                            c,
-                            title: c.tr('passenger.pickCity'),
-                            cities: s.cities,
-                            selected: from,
-                          );
-                          if (picked != null) setState(() => from = picked);
-                        },
-                        onToTap: () async {
-                          final picked = await showCityPickerBottomSheet(
-                            c,
-                            title: c.tr('passenger.pickCity'),
-                            cities: s.cities,
-                            selected: to,
-                          );
-                          if (picked != null) setState(() => to = picked);
-                        },
-                        onSwap: from == null || to == null
-                            ? null
-                            : () => setState(() {
-                                  final tmp = from;
-                                  from = to;
-                                  to = tmp;
-                                }),
-                        onQuickDate: (mode) => _quickDate(c, mode),
-                        onPickDate: () async {
-                          final d = await showDatePicker(
-                            context: c,
-                            locale: const Locale('en'),
-                            firstDate: DateTime.now(),
-                            lastDate: DateTime.now().add(const Duration(days: 90)),
-                            initialDate: date,
-                          );
-                          if (d != null) setState(() => date = d);
-                        },
-                        onSearch: from == null || to == null || (s.loading && s.cities.isNotEmpty)
-                            ? null
-                            : from!.id == to!.id
-                                ? () => showAppSnack(c, c.tr('passenger.differentCities'), type: AppSnackType.error)
-                                : () async {
-                                    await c.read<SearchCubit>().search(
-                                      from!.id,
-                                      to!.id,
-                                      date,
-                                      fromName: from!.name,
-                                      toName: to!.name,
-                                    );
-                                    if (c.mounted) c.push('/results');
-                                  },
+                              from: from,
+                              to: to,
+                              date: date,
+                              activeQuickDate: _activeQuickDateMode(),
+                              loading: s.loading && s.cities.isNotEmpty,
+                              onFromTap: () async {
+                                final picked = await showCityPickerBottomSheet(
+                                  c,
+                                  title: c.tr('passenger.pickCity'),
+                                  cities: s.cities,
+                                  selected: from,
+                                );
+                                if (picked != null) setState(() => from = picked);
+                              },
+                              onToTap: () async {
+                                final picked = await showCityPickerBottomSheet(
+                                  c,
+                                  title: c.tr('passenger.pickCity'),
+                                  cities: s.cities,
+                                  selected: to,
+                                );
+                                if (picked != null) setState(() => to = picked);
+                              },
+                              onSwap: from == null || to == null
+                                  ? null
+                                  : () => setState(() {
+                                        final tmp = from;
+                                        from = to;
+                                        to = tmp;
+                                      }),
+                              onQuickDate: (mode) => _quickDate(c, mode),
+                              onPickDate: () async {
+                                final d = await showDatePicker(
+                                  context: c,
+                                  locale: const Locale('en'),
+                                  firstDate: DateTime.now(),
+                                  lastDate: DateTime.now().add(const Duration(days: 90)),
+                                  initialDate: date,
+                                );
+                                if (d != null) setState(() => date = d);
+                              },
+                              onSearch: from == null || to == null || (s.loading && s.cities.isNotEmpty)
+                                  ? null
+                                  : from!.id == to!.id
+                                      ? () => showAppSnack(c, c.tr('passenger.differentCities'),
+                                          type: AppSnackType.error)
+                                      : () async {
+                                          await c.read<SearchCubit>().search(
+                                                from!.id,
+                                                to!.id,
+                                                date,
+                                                fromName: from!.name,
+                                                toName: to!.name,
+                                              );
+                                          if (c.mounted) c.push('/results');
+                                        },
                             ),
                           ),
                         ],
@@ -255,7 +256,8 @@ class _HomeState extends State<_Home> {
                       const SizedBox(height: AppSpacing.sm),
                       Builder(
                         builder: (context) {
-                          final nearest = sortTripsByDeparture(s.upcoming).take(_upcomingHomePreview).toList();
+                          final nearest =
+                              sortTripsByDeparture(s.upcoming).take(_upcomingHomePreview).toList();
                           return SizedBox(
                             height: TripSuggestionCard.cardHeight,
                             child: ListView.separated(
@@ -781,7 +783,8 @@ class _SwapButtonState extends State<_SwapButton> with SingleTickerProviderState
           width: 40,
           height: 40,
           child: RotationTransition(
-            turns: Tween<double>(begin: 0, end: .5).animate(CurvedAnimation(parent: _spin, curve: Curves.easeOutBack)),
+            turns: Tween<double>(begin: 0, end: .5)
+                .animate(CurvedAnimation(parent: _spin, curve: Curves.easeOutBack)),
             child: Icon(
               Icons.swap_vert_rounded,
               size: 22,
@@ -1056,7 +1059,8 @@ class _OfferBanner extends StatelessWidget {
                             ),
                           ],
                           const Spacer(),
-                          Icon(Icons.arrow_forward_ios_rounded, size: 13, color: Colors.white.withValues(alpha: .8)),
+                          Icon(Icons.arrow_forward_ios_rounded,
+                              size: 13, color: Colors.white.withValues(alpha: .8)),
                         ],
                       ),
                       const Spacer(),

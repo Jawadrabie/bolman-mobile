@@ -283,8 +283,7 @@ class DemoWalletRepository implements WalletRepository {
       });
 
   @override
-  Future<List<WalletTx>> txs(String walletId) =>
-      _network.run(() => [..._store.requireUser().transactions]);
+  Future<List<WalletTx>> txs(String walletId) => _network.run(() => [..._store.requireUser().transactions]);
 }
 
 class DemoNotificationRepository implements NotificationRepository {
@@ -293,8 +292,7 @@ class DemoNotificationRepository implements NotificationRepository {
   final DemoNetwork _network;
 
   @override
-  Future<List<NotificationItem>> list() =>
-      _network.run(() => [...?_store.signedIn?.notifications]);
+  Future<List<NotificationItem>> list() => _network.run(() => [...?_store.signedIn?.notifications]);
 
   @override
   Future<void> read(String id) => _network.run(() {
@@ -318,16 +316,14 @@ class DemoDriverRepository extends DriverRepository {
   }
 
   @override
-  Future<List<Trip>> trips() => _network.run(() => _assigned(
-      (t) => (t.status == 'scheduled' || t.status == 'active') && isDriverTripUpcoming(t)));
+  Future<List<Trip>> trips() => _network.run(
+      () => _assigned((t) => (t.status == 'scheduled' || t.status == 'active') && isDriverTripUpcoming(t)));
 
   @override
   Future<List<Trip>> pastTrips({DateTime? from, DateTime? to}) => _network.run(() => _assigned((t) =>
-          t.status == 'completed' &&
-          (from == null || !t.departure.isBefore(from)) &&
-          (to == null || !t.departure.isAfter(to)))
-      .reversed
-      .toList());
+      t.status == 'completed' &&
+      (from == null || !t.departure.isBefore(from)) &&
+      (to == null || !t.departure.isAfter(to))).reversed.toList());
 
   @override
   Future<List<DriverManifestRow>> manifest(String tripId) => _network.run(() => _store.manifest(tripId));

@@ -17,10 +17,10 @@ List<Trip> sortTripsByDeparture(List<Trip> trips) {
 
 List<Trip> sortTripsByPrice(List<Trip> trips) {
   final sorted = [...trips]..sort((a, b) {
-        final priceCmp = a.finalPrice.compareTo(b.finalPrice);
-        if (priceCmp != 0) return priceCmp;
-        return a.departure.compareTo(b.departure);
-      });
+      final priceCmp = a.finalPrice.compareTo(b.finalPrice);
+      if (priceCmp != 0) return priceCmp;
+      return a.departure.compareTo(b.departure);
+    });
   return sorted;
 }
 
@@ -46,8 +46,7 @@ BoxDecoration tripCardDecoration(BuildContext context) {
 Color tripMutedText(BuildContext context) =>
     Theme.of(context).colorScheme.onSurface.withValues(alpha: darkAlpha(context));
 
-double darkAlpha(BuildContext context) =>
-    Theme.of(context).brightness == Brightness.dark ? .72 : .62;
+double darkAlpha(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? .72 : .62;
 
 class TripSuggestionCard extends StatelessWidget {
   final Trip trip;
@@ -93,7 +92,10 @@ class TripSuggestionCard extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: dark
-                            ? [AppColors.primary.withValues(alpha: .95), AppColors.deepPurple.withValues(alpha: .95)]
+                            ? [
+                                AppColors.primary.withValues(alpha: .95),
+                                AppColors.deepPurple.withValues(alpha: .95)
+                              ]
                             : AppGradients.hero.colors,
                       ),
                     ),
@@ -236,7 +238,8 @@ class TripTile extends StatelessWidget {
                             height: 34,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary.withValues(alpha: dark ? .25 : .12),
+                              color:
+                                  Theme.of(context).colorScheme.primary.withValues(alpha: dark ? .25 : .12),
                               borderRadius: BorderRadius.circular(AppRadius.sm),
                             ),
                             child: Icon(
@@ -254,7 +257,8 @@ class TripTile extends StatelessWidget {
                               style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
                             ),
                           ),
-                          if (trip.isOffer) Badge(text: l10n.t('passenger.offerBadge'), color: AppColors.accent),
+                          if (trip.isOffer)
+                            Badge(text: l10n.t('passenger.offerBadge'), color: AppColors.accent),
                           if (highlightBestPrice)
                             Padding(
                               padding: const EdgeInsets.only(left: 6),
@@ -271,7 +275,8 @@ class TripTile extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.md),
+                  padding:
+                      const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -312,7 +317,8 @@ class TripTile extends StatelessWidget {
                           Expanded(
                             child: Text(
                               l10n.t('passenger.ticketPrice'),
-                              style: TextStyle(fontSize: 12, color: tripMutedText(context), fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                  fontSize: 12, color: tripMutedText(context), fontWeight: FontWeight.w600),
                             ),
                           ),
                           if (trip.isOffer && trip.offerPrice != null && trip.offerPrice! < trip.price) ...[

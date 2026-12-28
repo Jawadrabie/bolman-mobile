@@ -59,8 +59,8 @@ class DemoStore {
     final trip = tripById(tripId);
     final userId = signedIn?.profile.id;
     final fromOrder = trip.orderOf(from), toOrder = trip.orderOf(to);
-    bool overlaps(String otherFrom, String otherTo) => BookingRules.segmentsOverlap(
-        fromOrder, toOrder, trip.orderOf(otherFrom), trip.orderOf(otherTo));
+    bool overlaps(String otherFrom, String otherTo) =>
+        BookingRules.segmentsOverlap(fromOrder, toOrder, trip.orderOf(otherFrom), trip.orderOf(otherTo));
 
     final booked = {
       for (final b in bookings)
@@ -266,9 +266,8 @@ class DemoStore {
           passengerId: p?.id,
           passengerName: p?.fullName,
         );
-    b.tickets = b.ticketMode == 'group'
-        ? [ticket('group')]
-        : [for (final p in b.passengers) ticket('individual', p)];
+    b.tickets =
+        b.ticketMode == 'group' ? [ticket('group')] : [for (final p in b.passengers) ticket('individual', p)];
   }
 
   // Wallet
@@ -302,7 +301,8 @@ class DemoStore {
   void _notify(DemoUser user, String title, String message, String type) {
     user.notifications.insert(
       0,
-      NotificationItem(id: newId(), title: title, message: message, type: type, read: false, createdAt: now()),
+      NotificationItem(
+          id: newId(), title: title, message: message, type: type, read: false, createdAt: now()),
     );
     _changes.add(null);
   }

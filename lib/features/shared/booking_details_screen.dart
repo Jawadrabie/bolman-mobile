@@ -74,7 +74,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                       label: Text(c.tr('passenger.viewTicket')),
                                       style: OutlinedButton.styleFrom(
                                         padding: const EdgeInsets.symmetric(vertical: 12),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                        shape:
+                                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                       ),
                                       onPressed: () => c.push('/ticket/${b.id}'),
                                     ),
@@ -89,7 +90,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                           backgroundColor: AppColors.danger,
                                           foregroundColor: Colors.white,
                                           padding: const EdgeInsets.symmetric(vertical: 12),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                          shape:
+                                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                         ),
                                         onPressed: s.actionLoading
                                             ? null
@@ -97,7 +99,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                                 final ok = await showDialog<bool>(
                                                   context: c,
                                                   builder: (ctx) => AlertDialog(
-                                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                                                    shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(18)),
                                                     title: Text(c.tr('booking.cancelModalTitle')),
                                                     content: Text(c.tr('booking.cancelModalBody')),
                                                     actions: [
@@ -106,14 +109,16 @@ class BookingDetailsScreen extends StatelessWidget {
                                                         child: Text(c.tr('common.cancel')),
                                                       ),
                                                       FilledButton(
-                                                        style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
+                                                        style: FilledButton.styleFrom(
+                                                            backgroundColor: AppColors.danger),
                                                         onPressed: () => Navigator.pop(ctx, true),
                                                         child: Text(c.tr('booking.confirmCancel')),
                                                       ),
                                                     ],
                                                   ),
                                                 );
-                                                if (ok == true && c.mounted) await c.read<BookingDetailsCubit>().cancel(b.id);
+                                                if (ok == true && c.mounted)
+                                                  await c.read<BookingDetailsCubit>().cancel(b.id);
                                               },
                                       ),
                                     ),
@@ -139,7 +144,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                             final wantsToPay = await showPayPendingDialog(c, b.total);
                                             if (!c.mounted) return;
                                             if (!wantsToPay) {
-                                              showAppSnack(c, c.tr('booking.payFirstDeclined'), type: AppSnackType.info);
+                                              showAppSnack(c, c.tr('booking.payFirstDeclined'),
+                                                  type: AppSnackType.info);
                                               return;
                                             }
                                             final paid = await c.read<BookingDetailsCubit>().payPending(b.id);
@@ -152,7 +158,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                             if (refreshed == null) return;
                                             booking = refreshed;
                                           }
-                                          final updated = await c.push<bool>('/bookings/${booking.id}/modify', extra: booking);
+                                          final updated = await c.push<bool>('/bookings/${booking.id}/modify',
+                                              extra: booking);
                                           if (updated == true && c.mounted) {
                                             c.read<BookingDetailsCubit>().load(booking.id);
                                           }
@@ -179,10 +186,13 @@ class BookingDetailsScreen extends StatelessWidget {
                               children: [
                                 Row(
                                   children: [
-                                    Text(c.tr('booking.statusCard'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                                    Text(c.tr('booking.statusCard'),
+                                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
                                     const Spacer(),
                                     Badge(
-                                      text: b.ticketMode == 'group' ? c.tr('ticketMode.group') : c.tr('ticketMode.individual'),
+                                      text: b.ticketMode == 'group'
+                                          ? c.tr('ticketMode.group')
+                                          : c.tr('ticketMode.individual'),
                                       color: AppColors.accent,
                                     ),
                                   ],
@@ -206,9 +216,11 @@ class BookingDetailsScreen extends StatelessWidget {
                               children: [
                                 Row(
                                   children: [
-                                    const Icon(Icons.receipt_long_outlined, size: 18, color: AppColors.primary),
+                                    const Icon(Icons.receipt_long_outlined,
+                                        size: 18, color: AppColors.primary),
                                     const SizedBox(width: 6),
-                                    Text(c.tr('booking.commercial'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                                    Text(c.tr('booking.commercial'),
+                                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                                   ],
                                 ),
                                 const SizedBox(height: 10),
@@ -217,7 +229,10 @@ class BookingDetailsScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       formatMoney(b.total, c.l10n),
-                                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppColors.primary),
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 18,
+                                          color: AppColors.primary),
                                     ),
                                     Text(
                                       '${b.count} ${c.tr('passenger.passengersCount')}',
@@ -244,9 +259,11 @@ class BookingDetailsScreen extends StatelessWidget {
                                 children: [
                                   Row(
                                     children: [
-                                      const Icon(Icons.directions_bus_outlined, size: 18, color: AppColors.primary),
+                                      const Icon(Icons.directions_bus_outlined,
+                                          size: 18, color: AppColors.primary),
                                       const SizedBox(width: 6),
-                                      Text(c.tr('booking.journey'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                                      Text(c.tr('booking.journey'),
+                                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                                       const Spacer(),
                                       Text(
                                         b.trip!.companyName,
@@ -290,7 +307,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                     const SizedBox(height: 8),
                                     Row(
                                       children: [
-                                        const Icon(Icons.airline_seat_recline_normal, size: 16, color: AppColors.mutedLight),
+                                        const Icon(Icons.airline_seat_recline_normal,
+                                            size: 16, color: AppColors.mutedLight),
                                         const SizedBox(width: 6),
                                         Text(
                                           '${c.tr('passenger.seatsLabel')}: ${b.seatNumbers.join(', ')}',
@@ -307,7 +325,8 @@ class BookingDetailsScreen extends StatelessWidget {
                             children: [
                               const Icon(Icons.people_outline, size: 20, color: AppColors.primary),
                               const SizedBox(width: 8),
-                              Text(c.tr('booking.passengers'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                              Text(c.tr('booking.passengers'),
+                                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                             ],
                           ),
                           const SizedBox(height: 8),
@@ -327,7 +346,9 @@ class BookingDetailsScreen extends StatelessWidget {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Text(p.fullName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                                          Text(p.fullName,
+                                              style:
+                                                  const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                                           const SizedBox(height: 2),
                                           Text(
                                             '${p.phone ?? '-'} · ${p.nationalId}',
@@ -347,9 +368,11 @@ class BookingDetailsScreen extends StatelessWidget {
                           const SizedBox(height: 12),
                           Row(
                             children: [
-                              const Icon(Icons.confirmation_number_outlined, size: 20, color: AppColors.primary),
+                              const Icon(Icons.confirmation_number_outlined,
+                                  size: 20, color: AppColors.primary),
                               const SizedBox(width: 8),
-                              Text(c.tr('booking.tickets'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                              Text(c.tr('booking.tickets'),
+                                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                             ],
                           ),
                           const SizedBox(height: 8),
@@ -372,12 +395,21 @@ class BookingDetailsScreen extends StatelessWidget {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Text(t.code, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, letterSpacing: 0.5)),
+                                          Text(t.code,
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w800,
+                                                  fontSize: 14,
+                                                  letterSpacing: 0.5)),
                                           const SizedBox(height: 2),
                                           Text(
                                             [
-                                              if (t.type == 'individual' && t.passengerName != null && t.passengerName!.isNotEmpty) t.passengerName,
-                                              t.type == 'group' ? c.tr('ticketMode.group') : c.tr('ticketMode.individual'),
+                                              if (t.type == 'individual' &&
+                                                  t.passengerName != null &&
+                                                  t.passengerName!.isNotEmpty)
+                                                t.passengerName,
+                                              t.type == 'group'
+                                                  ? c.tr('ticketMode.group')
+                                                  : c.tr('ticketMode.individual'),
                                               c.trStatus(t.status),
                                             ].whereType<String>().join(' · '),
                                             style: TextStyle(
@@ -420,7 +452,8 @@ class BookingDetailsScreen extends StatelessWidget {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('${c.tr('passenger.yourRating')}:', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                    Text('${c.tr('passenger.yourRating')}:',
+                                        style: const TextStyle(fontWeight: FontWeight.w700)),
                                     starRatingRow(b.rating!),
                                   ],
                                 ),

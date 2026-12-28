@@ -14,8 +14,7 @@ class SettingsState extends Equatable {
     this.themeMode = ThemeMode.light,
   });
 
-  SettingsState copyWith({String? locale, ThemeMode? themeMode}) =>
-      SettingsState(
+  SettingsState copyWith({String? locale, ThemeMode? themeMode}) => SettingsState(
         locale: locale ?? this.locale,
         themeMode: themeMode ?? this.themeMode,
       );
@@ -52,9 +51,7 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   void toggleTheme() => emit(
         state.copyWith(
-          themeMode: state.themeMode == ThemeMode.dark
-              ? ThemeMode.light
-              : ThemeMode.dark,
+          themeMode: state.themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark,
         ),
       );
 }

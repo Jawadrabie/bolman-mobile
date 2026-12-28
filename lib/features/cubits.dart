@@ -117,7 +117,8 @@ class ProfileEditState extends Equatable {
   final String? error;
   final String? savedMessageKey;
 
-  const ProfileEditState({this.saving = false, this.uploadingAvatar = false, this.error, this.savedMessageKey});
+  const ProfileEditState(
+      {this.saving = false, this.uploadingAvatar = false, this.error, this.savedMessageKey});
 
   bool get busy => saving || uploadingAvatar;
 
@@ -213,7 +214,8 @@ class PasswordResetState extends Equatable {
 
   const PasswordResetState({this.step = ResetStep.requestCode, this.loading = false, this.email, this.error});
 
-  PasswordResetState copyWith({ResetStep? step, bool? loading, String? email, String? error}) => PasswordResetState(
+  PasswordResetState copyWith({ResetStep? step, bool? loading, String? email, String? error}) =>
+      PasswordResetState(
         step: step ?? this.step,
         loading: loading ?? this.loading,
         email: email ?? this.email,
@@ -274,6 +276,7 @@ class PasswordResetCubit extends SafeCubit<PasswordResetState> {
 
   void backToEmail() => safeEmit(const PasswordResetState());
 }
+
 class SearchState extends Equatable {
   final bool loading;
   final List<City> cities;
@@ -326,7 +329,19 @@ class SearchState extends Equatable {
       );
 
   @override
-  List<Object?> get props => [loading, cities, results, offers, upcoming, error, lastFromId, lastToId, lastFromName, lastToName, lastTravelDate];
+  List<Object?> get props => [
+        loading,
+        cities,
+        results,
+        offers,
+        upcoming,
+        error,
+        lastFromId,
+        lastToId,
+        lastFromName,
+        lastToName,
+        lastTravelDate
+      ];
 }
 
 class SearchCubit extends SafeCubit<SearchState> {
@@ -381,9 +396,45 @@ class SearchCubit extends SafeCubit<SearchState> {
     );
   }
 }
-class DetailsState extends Equatable{final bool loading; final List<TripStop> stops; final String? error; const DetailsState({this.loading=false,this.stops=const[],this.error}); @override List<Object?> get props=>[loading,stops,error];}
-class DetailsCubit extends Cubit<DetailsState>{ final TripRepository r; DetailsCubit(this.r):super(const DetailsState()); Future<void> load(String id)async{emit(const DetailsState(loading:true));try{emit(DetailsState(stops:await r.stops(id)));}catch(e){emit(DetailsState(error:friendlyError(e)));}}}
-class SeatState extends Equatable{final bool loading; final List<SeatStatus> seats; final Set<String> selected; final String? error; const SeatState({this.loading=false,this.seats=const[],this.selected=const{},this.error}); SeatState c({bool? loading,List<SeatStatus>? seats,Set<String>? selected,String? error})=>SeatState(loading:loading??this.loading,seats:seats??this.seats,selected:selected??this.selected,error:error); List<SeatStatus> get selectedSeats=>seats.where((e)=>selected.contains(e.id)).toList(); @override List<Object?> get props=>[loading,seats,selected,error];}
+
+class DetailsState extends Equatable {
+  final bool loading;
+  final List<TripStop> stops;
+  final String? error;
+  const DetailsState({this.loading = false, this.stops = const [], this.error});
+  @override
+  List<Object?> get props => [loading, stops, error];
+}
+
+class DetailsCubit extends Cubit<DetailsState> {
+  final TripRepository r;
+  DetailsCubit(this.r) : super(const DetailsState());
+  Future<void> load(String id) async {
+    emit(const DetailsState(loading: true));
+    try {
+      emit(DetailsState(stops: await r.stops(id)));
+    } catch (e) {
+      emit(DetailsState(error: friendlyError(e)));
+    }
+  }
+}
+
+class SeatState extends Equatable {
+  final bool loading;
+  final List<SeatStatus> seats;
+  final Set<String> selected;
+  final String? error;
+  const SeatState({this.loading = false, this.seats = const [], this.selected = const {}, this.error});
+  SeatState c({bool? loading, List<SeatStatus>? seats, Set<String>? selected, String? error}) => SeatState(
+      loading: loading ?? this.loading,
+      seats: seats ?? this.seats,
+      selected: selected ?? this.selected,
+      error: error);
+  List<SeatStatus> get selectedSeats => seats.where((e) => selected.contains(e.id)).toList();
+  @override
+  List<Object?> get props => [loading, seats, selected, error];
+}
+
 class SeatCubit extends Cubit<SeatState> {
   final SeatRepository r;
   SeatCubit(this.r) : super(const SeatState());
@@ -439,15 +490,193 @@ class SeatCubit extends Cubit<SeatState> {
     }
   }
 }
-class BookingDraft { final Trip trip; final String from,to,mode; final List<SeatStatus> seats; final List<PassengerDraft> passengers; BookingDraft({required this.trip,required this.from,required this.to,required this.seats,required this.passengers,required this.mode}); double get total=>trip.finalPrice*passengers.length; }
-class BookingState extends Equatable{final bool loading; final String? bookingId,error; const BookingState({this.loading=false,this.bookingId,this.error}); @override List<Object?> get props=>[loading,bookingId,error];}
-class BookingCubit extends Cubit<BookingState>{ final BookingRepository r; BookingCubit(this.r):super(const BookingState()); Future<void> confirm(BookingDraft d)async{emit(const BookingState(loading:true));try{emit(BookingState(bookingId:await r.confirmWallet(trip:d.trip,from:d.from,to:d.to,seats:d.seats.map((e)=>e.id).toList(),passengers:d.passengers,ticketMode:d.mode)));}catch(e){emit(BookingState(error:friendlyError(e)));}}}
-class WalletState extends Equatable{final bool loading; final Wallet? wallet; final List<WalletTx> txs; final String? error; const WalletState({this.loading=false,this.wallet,this.txs=const[],this.error}); @override List<Object?> get props=>[loading,wallet,txs,error];}
-class WalletCubit extends SafeCubit<WalletState>{ final WalletRepository r; WalletCubit(this.r):super(const WalletState()); Future<void> load()async{if(isClosed)return;safeEmit(const WalletState(loading:true));try{final w=await r.wallet();final txs=w==null?const <WalletTx>[]:await r.txs(w.id);safeEmit(WalletState(wallet:w,txs:txs));}catch(e){safeEmit(WalletState(error:friendlyError(e)));}}}
-class BookingsState extends Equatable{final bool loading; final List<BookingSummary> items; final String? error; const BookingsState({this.loading=false,this.items=const[],this.error}); @override List<Object?> get props=>[loading,items,error];}
-class BookingsCubit extends SafeCubit<BookingsState>{ final BookingRepository r; BookingsCubit(this.r):super(const BookingsState()); Future<void> load()async{if(isClosed)return;final keep=state.items;safeEmit(BookingsState(loading:keep.isEmpty,items:keep));try{final items=await r.mine();safeEmit(BookingsState(items:items));}catch(e){safeEmit(BookingsState(items:keep,error:friendlyError(e)));}} Future<void> rate(String id,int stars)async{await r.rate(id,stars); await load();}}
-class BookingDetailsState extends Equatable{ final bool loading,actionLoading; final BookingDetails? details; final String? error,message; const BookingDetailsState({this.loading=false,this.actionLoading=false,this.details,this.error,this.message}); BookingDetailsState copyWith({bool? loading,bool? actionLoading,BookingDetails? details,String? error,String? message})=>BookingDetailsState(loading:loading??this.loading,actionLoading:actionLoading??this.actionLoading,details:details??this.details,error:error,message:message); @override List<Object?> get props=>[loading,actionLoading,details,error,message];}
-class BookingDetailsCubit extends Cubit<BookingDetailsState>{ final BookingRepository r; BookingDetailsCubit(this.r):super(const BookingDetailsState()); Future<void> load(String id)async{emit(state.copyWith(loading:true,error:null));try{emit(BookingDetailsState(details:await r.details(id)));}catch(e){emit(BookingDetailsState(error:friendlyError(e)));}} Future<bool> cancel(String id)async{emit(state.copyWith(actionLoading:true,error:null));try{await r.cancel(id); await load(id); emit(state.copyWith(actionLoading:false,message:'cancelled')); return true;}catch(e){emit(state.copyWith(actionLoading:false,error:friendlyError(e))); return false;}} Future<bool> modify({required String bookingId,required String from,required String to,required List<String> seatIds,required List<PassengerDraft> passengers,required String ticketMode})async{emit(state.copyWith(actionLoading:true,error:null));try{await r.modify(bookingId:bookingId,from:from,to:to,seatIds:seatIds,passengers:passengers,ticketMode:ticketMode); await load(bookingId); emit(state.copyWith(actionLoading:false,message:'modified')); return true;}catch(e){emit(state.copyWith(actionLoading:false,error:friendlyError(e))); return false;}} Future<bool> payPending(String id)async{emit(state.copyWith(actionLoading:true,error:null));try{await r.payPending(id); await load(id); emit(state.copyWith(actionLoading:false,message:'paid')); return true;}catch(e){emit(state.copyWith(actionLoading:false,error:friendlyError(e))); return false;}} Future<void> rate(String id,int stars)async{await r.rate(id,stars); await load(id);}}
+
+class BookingDraft {
+  final Trip trip;
+  final String from, to, mode;
+  final List<SeatStatus> seats;
+  final List<PassengerDraft> passengers;
+  BookingDraft(
+      {required this.trip,
+      required this.from,
+      required this.to,
+      required this.seats,
+      required this.passengers,
+      required this.mode});
+  double get total => trip.finalPrice * passengers.length;
+}
+
+class BookingState extends Equatable {
+  final bool loading;
+  final String? bookingId, error;
+  const BookingState({this.loading = false, this.bookingId, this.error});
+  @override
+  List<Object?> get props => [loading, bookingId, error];
+}
+
+class BookingCubit extends Cubit<BookingState> {
+  final BookingRepository r;
+  BookingCubit(this.r) : super(const BookingState());
+  Future<void> confirm(BookingDraft d) async {
+    emit(const BookingState(loading: true));
+    try {
+      emit(BookingState(
+          bookingId: await r.confirmWallet(
+              trip: d.trip,
+              from: d.from,
+              to: d.to,
+              seats: d.seats.map((e) => e.id).toList(),
+              passengers: d.passengers,
+              ticketMode: d.mode)));
+    } catch (e) {
+      emit(BookingState(error: friendlyError(e)));
+    }
+  }
+}
+
+class WalletState extends Equatable {
+  final bool loading;
+  final Wallet? wallet;
+  final List<WalletTx> txs;
+  final String? error;
+  const WalletState({this.loading = false, this.wallet, this.txs = const [], this.error});
+  @override
+  List<Object?> get props => [loading, wallet, txs, error];
+}
+
+class WalletCubit extends SafeCubit<WalletState> {
+  final WalletRepository r;
+  WalletCubit(this.r) : super(const WalletState());
+  Future<void> load() async {
+    if (isClosed) return;
+    safeEmit(const WalletState(loading: true));
+    try {
+      final w = await r.wallet();
+      final txs = w == null ? const <WalletTx>[] : await r.txs(w.id);
+      safeEmit(WalletState(wallet: w, txs: txs));
+    } catch (e) {
+      safeEmit(WalletState(error: friendlyError(e)));
+    }
+  }
+}
+
+class BookingsState extends Equatable {
+  final bool loading;
+  final List<BookingSummary> items;
+  final String? error;
+  const BookingsState({this.loading = false, this.items = const [], this.error});
+  @override
+  List<Object?> get props => [loading, items, error];
+}
+
+class BookingsCubit extends SafeCubit<BookingsState> {
+  final BookingRepository r;
+  BookingsCubit(this.r) : super(const BookingsState());
+  Future<void> load() async {
+    if (isClosed) return;
+    final keep = state.items;
+    safeEmit(BookingsState(loading: keep.isEmpty, items: keep));
+    try {
+      final items = await r.mine();
+      safeEmit(BookingsState(items: items));
+    } catch (e) {
+      safeEmit(BookingsState(items: keep, error: friendlyError(e)));
+    }
+  }
+
+  Future<void> rate(String id, int stars) async {
+    await r.rate(id, stars);
+    await load();
+  }
+}
+
+class BookingDetailsState extends Equatable {
+  final bool loading, actionLoading;
+  final BookingDetails? details;
+  final String? error, message;
+  const BookingDetailsState(
+      {this.loading = false, this.actionLoading = false, this.details, this.error, this.message});
+  BookingDetailsState copyWith(
+          {bool? loading, bool? actionLoading, BookingDetails? details, String? error, String? message}) =>
+      BookingDetailsState(
+          loading: loading ?? this.loading,
+          actionLoading: actionLoading ?? this.actionLoading,
+          details: details ?? this.details,
+          error: error,
+          message: message);
+  @override
+  List<Object?> get props => [loading, actionLoading, details, error, message];
+}
+
+class BookingDetailsCubit extends Cubit<BookingDetailsState> {
+  final BookingRepository r;
+  BookingDetailsCubit(this.r) : super(const BookingDetailsState());
+  Future<void> load(String id) async {
+    emit(state.copyWith(loading: true, error: null));
+    try {
+      emit(BookingDetailsState(details: await r.details(id)));
+    } catch (e) {
+      emit(BookingDetailsState(error: friendlyError(e)));
+    }
+  }
+
+  Future<bool> cancel(String id) async {
+    emit(state.copyWith(actionLoading: true, error: null));
+    try {
+      await r.cancel(id);
+      await load(id);
+      emit(state.copyWith(actionLoading: false, message: 'cancelled'));
+      return true;
+    } catch (e) {
+      emit(state.copyWith(actionLoading: false, error: friendlyError(e)));
+      return false;
+    }
+  }
+
+  Future<bool> modify(
+      {required String bookingId,
+      required String from,
+      required String to,
+      required List<String> seatIds,
+      required List<PassengerDraft> passengers,
+      required String ticketMode}) async {
+    emit(state.copyWith(actionLoading: true, error: null));
+    try {
+      await r.modify(
+          bookingId: bookingId,
+          from: from,
+          to: to,
+          seatIds: seatIds,
+          passengers: passengers,
+          ticketMode: ticketMode);
+      await load(bookingId);
+      emit(state.copyWith(actionLoading: false, message: 'modified'));
+      return true;
+    } catch (e) {
+      emit(state.copyWith(actionLoading: false, error: friendlyError(e)));
+      return false;
+    }
+  }
+
+  Future<bool> payPending(String id) async {
+    emit(state.copyWith(actionLoading: true, error: null));
+    try {
+      await r.payPending(id);
+      await load(id);
+      emit(state.copyWith(actionLoading: false, message: 'paid'));
+      return true;
+    } catch (e) {
+      emit(state.copyWith(actionLoading: false, error: friendlyError(e)));
+      return false;
+    }
+  }
+
+  Future<void> rate(String id, int stars) async {
+    await r.rate(id, stars);
+    await load(id);
+  }
+}
+
 class NotificationsState extends Equatable {
   final bool loading;
   final List<NotificationItem> items;
@@ -518,7 +747,10 @@ class NotificationsCubit extends SafeCubit<NotificationsState> {
     // Flip the flag locally first so the badge and the tile react immediately,
     // then confirm against the server.
     safeEmit(NotificationsState(
-      items: [for (final n in state.items) if (n.id == id) n.copyWith(read: true) else n],
+      items: [
+        for (final n in state.items)
+          if (n.id == id) n.copyWith(read: true) else n
+      ],
     ));
     try {
       await r.read(id);
@@ -533,12 +765,33 @@ class NotificationsCubit extends SafeCubit<NotificationsState> {
     return super.close();
   }
 }
-class DriverTripsCubit extends Cubit<BookingsState>{
+
+class DriverTripsCubit extends Cubit<BookingsState> {
   final DriverRepository r;
-  DriverTripsCubit(this.r):super(const BookingsState());
+  DriverTripsCubit(this.r) : super(const BookingsState());
   Trip? get activeTrip => pickDriverCurrentTrip(state.items.map((b) => b.trip).whereType<Trip>());
-  Future<void> loadTrips()async{emit(const BookingsState(loading:true));try{final trips=await r.trips(); emit(BookingsState(items:trips.map((e)=>BookingSummary(id:e.id,status:e.status,paymentStatus:'',ticketMode:'',count:0,total:e.finalPrice,trip:e,createdAt:e.departure)).toList()));}catch(e){emit(BookingsState(error:friendlyError(e)));}}
+  Future<void> loadTrips() async {
+    emit(const BookingsState(loading: true));
+    try {
+      final trips = await r.trips();
+      emit(BookingsState(
+          items: trips
+              .map((e) => BookingSummary(
+                  id: e.id,
+                  status: e.status,
+                  paymentStatus: '',
+                  ticketMode: '',
+                  count: 0,
+                  total: e.finalPrice,
+                  trip: e,
+                  createdAt: e.departure))
+              .toList()));
+    } catch (e) {
+      emit(BookingsState(error: friendlyError(e)));
+    }
+  }
 }
+
 class QrCubit extends SafeCubit<ScanResult?> {
   final DriverRepository r;
   QrCubit(this.r) : super(null);

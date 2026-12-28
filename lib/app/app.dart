@@ -34,12 +34,13 @@ class _BolmanAppState extends State<BolmanApp> {
 
     // Tapping a push notification opens the notifications screen. Pushed, not
     // go()'d, so the back arrow returns to the screen underneath.
-    _push = context.read<PushService>()..onNotificationTap = () {
-      if (!auth.state.authed) return;
-      final location = router.routerDelegate.currentConfiguration.uri.path;
-      if (location == '/notifications') return;
-      router.push('/notifications');
-    };
+    _push = context.read<PushService>()
+      ..onNotificationTap = () {
+        if (!auth.state.authed) return;
+        final location = router.routerDelegate.currentConfiguration.uri.path;
+        if (location == '/notifications') return;
+        router.push('/notifications');
+      };
   }
 
   @override
