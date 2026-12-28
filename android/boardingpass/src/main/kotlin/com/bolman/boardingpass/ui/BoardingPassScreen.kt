@@ -95,9 +95,9 @@ private fun CountdownText(countdown: Countdown) {
                 Text(
                     text = with(countdown) {
                         if (days > 0) {
-                            stringResource(R.string.bp_countdown_days, days, hours, minutes)
+                            stringResource(R.string.bp_countdown_days, "$days", twoDigits(hours), twoDigits(minutes))
                         } else {
-                            stringResource(R.string.bp_countdown_hours, hours, minutes, seconds)
+                            "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}"
                         }
                     },
                     style = MaterialTheme.typography.displaySmall,
@@ -107,6 +107,9 @@ private fun CountdownText(countdown: Countdown) {
         }
     }
 }
+
+/** The app always shows digits as 0-9, also in Arabic, where Android would switch to ٠-٩. */
+private fun twoDigits(value: Int) = value.toString().padStart(2, '0')
 
 @Composable
 private fun PassCard(pass: Pass) {

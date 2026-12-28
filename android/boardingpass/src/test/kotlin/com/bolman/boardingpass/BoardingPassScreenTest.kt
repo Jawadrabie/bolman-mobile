@@ -19,7 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [34], qualifiers = "w411dp-h891dp")
 class BoardingPassScreenTest {
     @get:Rule
     val compose = createComposeRule()
@@ -42,11 +42,18 @@ class BoardingPassScreenTest {
     }
 
     @Test
-    @Config(qualifiers = "ar")
+    @Config(qualifiers = "ar-w411dp-h891dp")
     fun `texts are Arabic on an Arabic configuration`() {
         show(ready.copy(countdown = Countdown.Departed))
         compose.onNodeWithText("من Aleppo إلى Damascus").assertIsDisplayed()
         compose.onNodeWithText("انطلقت هذه الرحلة").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-w411dp-h891dp")
+    fun `the Arabic countdown uses the same digits as the rest of the app`() {
+        show(ready.copy(countdown = Countdown.Remaining(3, 4, 5, 6)))
+        compose.onNodeWithText("3 ي 04 س 05 د").assertIsDisplayed()
     }
 
     @Test

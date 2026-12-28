@@ -12,8 +12,7 @@
     <string name="bp_departed">This trip has departed</string>
     <string name="bp_not_found">This ticket is not saved on this phone</string>
     <string name="bp_qr_label">Ticket QR code. Show it to the driver. Code %1$s</string>
-    <string name="bp_countdown_days">%1$dd %2$02dh %3$02dm</string>
-    <string name="bp_countdown_hours">%1$02d:%2$02d:%3$02d</string>
+    <string name="bp_countdown_days">%1$sd %2$sh %3$sm</string>
     <string name="bp_channel">Trip reminders</string>
     <string name="bp_reminder_title">Your trip is coming up</string>
     <string name="bp_reminder_body">%1$s to %2$s leaves at %3$s. Seats: %4$s</string>
