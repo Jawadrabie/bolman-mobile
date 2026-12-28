@@ -88,6 +88,9 @@ class SeatCubit extends SafeCubit<SeatState> {
 
   Future<bool> lock(String trip, String from, String to) async {
     if (state.loading) return false;
+    // Back from the next screen with the same seats: they are still held, and
+    // the server refuses to lock a locked seat, even for its owner.
+    if (state.heldUntil?.isAfter(_now()) ?? false) return true;
     final wanted = state.selected;
     // Measured before the request, so the app never believes in a hold for
     // longer than the server does.

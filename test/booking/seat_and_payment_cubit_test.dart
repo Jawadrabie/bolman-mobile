@@ -39,6 +39,21 @@ void main() {
     },
   );
 
+  test('going back and continuing keeps the hold; changing seats asks for a new one', () async {
+    final cubit = seatCubit();
+    await choose(cubit, [10]);
+    await cubit.lock(trip, from, to);
+    final firstHold = cubit.state.heldUntil;
+    backend.now = backend.now.add(const Duration(minutes: 2));
+    expect(await cubit.lock(trip, from, to), isTrue);
+    expect(cubit.state.heldUntil, firstHold);
+
+    cubit.toggle(cubit.state.seats.firstWhere((s) => s.number == 11));
+    expect(cubit.state.heldUntil, isNull);
+    expect(await cubit.lock(trip, from, to), isTrue);
+    expect(cubit.state.heldUntil, backend.now.add(BookingRules.seatLockTtl));
+  });
+
   blocTest<SeatCubit, SeatState>(
     'when another passenger is faster, the map refreshes and the free seat stays selected',
     build: seatCubit,

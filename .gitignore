@@ -37,6 +37,7 @@ migrate_working_dir/
 # Android/Gradle local caches
 /android/.gradle/
 /android/build/
+/android/boardingpass/build/
 /android/.kotlin/
 /android/app/.cxx/
 
