@@ -1,4 +1,4 @@
-import 'package:bolman_mobile/data/models.dart';
+import 'package:bolman_mobile/features/search/domain/trip.dart';
 import 'package:bolman_mobile/features/search/domain/trip_query.dart';
 import 'package:bolman_mobile/features/search/domain/trip_query_parser.dart';
 import 'package:flutter_test/flutter_test.dart';

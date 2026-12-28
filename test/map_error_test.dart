@@ -1,6 +1,5 @@
 import 'package:bolman_mobile/app/i18n/l10n.dart';
-import 'package:bolman_mobile/core/config.dart';
-import 'package:bolman_mobile/features/shared/formatters.dart';
+import 'package:bolman_mobile/shared/formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -27,7 +26,7 @@ void main() {
       ));
       await tester.pump();
       for (final c in cases.entries) {
-        expect(mapError(friendlyError(_Raw(c.key)), l10n), l10n.t(c.value), reason: c.key);
+        expect(mapError(_Raw(c.key), l10n), l10n.t(c.value), reason: c.key);
       }
     });
   }

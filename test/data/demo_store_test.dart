@@ -1,8 +1,9 @@
-import 'package:bolman_mobile/core/booking_rules.dart';
 import 'package:bolman_mobile/data/demo/demo_records.dart';
 import 'package:bolman_mobile/data/demo/demo_seed.dart';
 import 'package:bolman_mobile/data/demo/demo_store.dart';
-import 'package:bolman_mobile/data/models.dart';
+import 'package:bolman_mobile/features/booking/domain/booking.dart';
+import 'package:bolman_mobile/features/booking/domain/booking_rules.dart';
+import 'package:bolman_mobile/features/booking/domain/seat_status.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

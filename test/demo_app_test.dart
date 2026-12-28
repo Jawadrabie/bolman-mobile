@@ -1,10 +1,15 @@
 import 'package:bolman_mobile/app/di/app_dependencies.dart';
 import 'package:bolman_mobile/app/missing_config_app.dart';
+import 'package:bolman_mobile/core/app_failure.dart';
 import 'package:bolman_mobile/data/demo/demo_network.dart';
 import 'package:bolman_mobile/data/demo/demo_seed.dart';
 import 'package:bolman_mobile/data/demo/demo_store.dart';
-import 'package:bolman_mobile/data/models.dart';
-import 'package:bolman_mobile/features/cubits.dart';
+import 'package:bolman_mobile/features/auth/presentation/auth_cubit.dart';
+import 'package:bolman_mobile/features/booking/domain/booking.dart';
+import 'package:bolman_mobile/features/booking/domain/booking_draft.dart';
+import 'package:bolman_mobile/features/booking/presentation/booking_cubit.dart';
+import 'package:bolman_mobile/features/booking/presentation/seat_cubit.dart';
+import 'package:bolman_mobile/features/search/presentation/search_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -38,6 +43,7 @@ void main() {
       seats: seats.state.selectedSeats,
       passengers: [PassengerDraft(fullName: 'Test', nationalId: '1')],
       mode: 'group',
+      heldUntil: seats.state.heldUntil!,
     ));
     expect(booking.state.error, isNull);
     expect(await deps.bookings.tickets(booking.state.bookingId!), hasLength(1));
@@ -48,14 +54,14 @@ void main() {
     await auth.login(DemoAccounts.passengerEmail, 'wrong');
     expect(auth.state.authed, isFalse);
     expect(auth.state.loading, isFalse);
-    expect(auth.state.error, contains('Invalid login credentials'));
+    expect(auth.state.error, AppFailure.invalidCredentials);
   });
 
   test('offline mode fails requests and recovers when it is switched back', () async {
     deps.demo!.network.mode.value = DemoNetworkMode.offline;
     final search = SearchCubit(deps.cities, deps.trips);
     await search.init();
-    expect(search.state.error, contains('SocketException'));
+    expect(search.state.error, AppFailure.network);
     deps.demo!.network.mode.value = DemoNetworkMode.normal;
     await search.init();
     expect(search.state.error, isNull);

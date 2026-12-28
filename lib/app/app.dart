@@ -4,7 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/push_service.dart';
-import '../features/cubits.dart';
+import '../features/auth/presentation/auth_cubit.dart';
 import 'i18n/l10n.dart';
 import 'router.dart';
 import 'settings_cubit.dart';

@@ -1,4 +1,9 @@
-import '../models.dart';
+import '../../features/auth/domain/profile.dart';
+import '../../features/booking/domain/booking.dart';
+import '../../features/notifications/domain/notification_item.dart';
+import '../../features/search/domain/trip.dart';
+import '../../features/tickets/domain/ticket.dart';
+import '../../features/wallet/domain/wallet.dart';
 
 /// Mutable rows of the in-memory backend. Only `lib/data/demo` uses them.
 class DemoUser {

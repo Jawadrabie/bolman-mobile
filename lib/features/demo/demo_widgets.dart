@@ -5,7 +5,7 @@ import '../../app/di/app_dependencies.dart';
 import '../../app/i18n/l10n.dart';
 import '../../data/demo/demo_network.dart';
 import '../../data/demo/demo_seed.dart';
-import '../cubits.dart';
+import '../auth/presentation/auth_cubit.dart';
 
 /// One-tap logins and network simulation. Renders nothing in real builds.
 class DemoLoginPanel extends StatelessWidget {

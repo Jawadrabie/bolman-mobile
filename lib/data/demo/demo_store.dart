@@ -1,9 +1,15 @@
 import 'dart:async';
 import 'dart:math';
 
-import '../../core/booking_rules.dart';
 import '../../core/datetime_utils.dart';
-import '../models.dart';
+import '../../features/booking/domain/booking.dart';
+import '../../features/booking/domain/booking_rules.dart';
+import '../../features/booking/domain/seat_status.dart';
+import '../../features/driver/domain/driver_manifest_row.dart';
+import '../../features/notifications/domain/notification_item.dart';
+import '../../features/search/domain/trip.dart';
+import '../../features/tickets/domain/ticket.dart';
+import '../../features/wallet/domain/wallet.dart';
 import 'demo_records.dart';
 import 'demo_seed.dart';
 

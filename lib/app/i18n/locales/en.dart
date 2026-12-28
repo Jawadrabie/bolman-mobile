@@ -339,30 +339,16 @@ const Map<String, String> enMessages = {
   'errors.authRequired': 'Please sign in',
   'errors.invalidCredentials': 'Invalid credentials',
   'errors.seatUnavailable': 'A seat is no longer available',
-  'errors.lockSeatsRpcFix':
-      'Update lock_seats on Supabase: run fix_lock_seats_ambiguous_bus_seat_id.sql from bolman_cursor_reference_pack.',
   'errors.notActiveDriver': 'This account is not an active driver',
-  'errors.rpcManifestMissing':
-      'Passenger manifest RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
-  'errors.rpcCompleteMissing':
-      'Complete trip RPC is missing in Supabase. Run driver_trip_rpcs.sql from bolman_cursor_reference_pack.',
-  'errors.rpcCancelMissing': 'Cancel booking RPC is not deployed.',
-  'errors.rpcModifyMissing': 'Modify booking RPC is not deployed.',
   'errors.cutoff': 'Modification cutoff has passed',
-  'errors.network': 'Cannot reach the server. Check your internet or Supabase status.',
+  'errors.network': 'Cannot reach the server. Check your internet connection.',
   'errors.unexpected': 'An unexpected error occurred',
   'errors.privilegeChangeBlocked': 'Role and account status cannot be changed from the app.',
-  'errors.avatarColumnMissing':
-      'The avatar_url column is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
-  'errors.avatarBucketMissing':
-      'The avatars storage bucket is missing. Run bolman_profile_avatar_and_password.sql in Supabase.',
   'errors.avatarTooLarge': 'Image is too large. Pick a smaller one.',
   'errors.phoneTaken': 'This phone number belongs to another account.',
   'errors.resetCodeInvalid': 'Verification code is wrong or expired. Request a new one.',
   'errors.emailRateLimited': 'Too many emails sent. Wait a moment and try again.',
   'errors.profileNotFound': 'Signed in but user profile is missing. Contact support.',
-  'errors.supabaseNotConfigured':
-      'Cannot reach Supabase. Stop the app and run again (press R or flutter run).',
   'errors.seatLockExpired': 'Your seat hold has expired. Please choose your seats again.',
   'demo.title': 'Demo mode: no backend',
   'demo.passenger': 'Continue as passenger',
@@ -375,4 +361,24 @@ const Map<String, String> enMessages = {
   'demo.scan.used': 'Used ticket',
   'demo.scan.otherTrip': 'Another trip',
   'demo.unsupported': 'Not available in demo mode',
+  'passengerForm.nameRequired': 'Enter the passenger name',
+  'passengerForm.nameTooShort': 'The name needs at least 3 letters',
+  'passengerForm.nameLettersOnly': 'Use letters only, without digits or symbols',
+  'passengerForm.nameHint': 'Full name, letters only',
+  'passengerForm.phoneInvalid': 'Enter a Syrian mobile number: 10 digits starting with 09',
+  'passengerForm.nationalIdRequired': 'The national ID is required',
+  'passengerForm.nationalIdInvalid': 'The national ID has 11 digits',
+  'passengerForm.nationalIdHint': '11 digits',
+  'passengerForm.fixErrors': 'Please correct the marked fields',
+  'booking.sameSeatCount': 'Choose the same number of seats as before ({count})',
+  'passenger.seatsHeldFor': 'Your seats are held for {time}',
+  'errors.paymentUnconfirmed':
+      'The connection dropped before the payment was confirmed. Check your bookings before trying again.',
+  'driver.scanNotCheckedTitle': 'Ticket not checked',
+  'driver.scanOffline':
+      'Scanning needs a connection so that a ticket cannot be used twice. Check the network and scan again.',
+  'common.retry': 'Try again',
+  'common.offlineNote': 'No connection. Updated at {time}',
+  'passenger.openBoardingPass': 'Open boarding pass (works offline)',
+  'passenger.ticketQrLabel': 'QR code of ticket {code}',
 };

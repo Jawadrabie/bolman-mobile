@@ -36,3 +36,15 @@ DateTime parseApiDateTime(dynamic value) {
   final utc = hasTimezone ? DateTime.parse(raw).toUtc() : DateTime.parse('${raw}Z');
   return utcToSyriaWallClock(utc);
 }
+
+/// The opposite of [utcToSyriaWallClock], for handing trip times to the system.
+DateTime syriaWallClockToUtc(DateTime wall) => DateTime.utc(
+      wall.year,
+      wall.month,
+      wall.day,
+      wall.hour,
+      wall.minute,
+      wall.second,
+      wall.millisecond,
+      wall.microsecond,
+    ).subtract(_syriaOffset);

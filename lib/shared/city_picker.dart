@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/i18n/l10n.dart';
 import '../app/theme.dart';
-import '../data/models.dart';
+import '../features/search/domain/trip.dart';
 import 'city_visual.dart';
 
 const _rowHeight = 44.0;

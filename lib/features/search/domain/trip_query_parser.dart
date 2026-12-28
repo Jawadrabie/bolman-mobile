@@ -1,4 +1,4 @@
-import '../../../data/models.dart';
+import 'trip.dart';
 import 'trip_query.dart';
 
 /// Turns "رحلة من حلب إلى دمشق غداً صباحاً" or "Aleppo to Damascus tomorrow

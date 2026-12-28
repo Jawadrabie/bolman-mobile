@@ -1,5 +1,7 @@
-import '../../core/booking_rules.dart';
-import '../models.dart';
+import '../../features/auth/domain/profile.dart';
+import '../../features/booking/domain/booking.dart';
+import '../../features/booking/domain/booking_rules.dart';
+import '../../features/search/domain/trip.dart';
 import 'demo_records.dart';
 import 'demo_store.dart';
 

@@ -10,10 +10,3 @@ abstract final class AppConfig {
 }
 
 SupabaseClient get sb => Supabase.instance.client;
-
-String friendlyError(Object e) {
-  if (e is AuthException) return e.message;
-  // Only the leading prefix: removing it anywhere would turn 'SocketException:'
-  // into 'Socket' and hide the network failure from mapError.
-  return e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
-}
