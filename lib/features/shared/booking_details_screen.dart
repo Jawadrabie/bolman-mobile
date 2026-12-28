@@ -117,8 +117,9 @@ class BookingDetailsScreen extends StatelessWidget {
                                                     ],
                                                   ),
                                                 );
-                                                if (ok == true && c.mounted)
+                                                if (ok == true && c.mounted) {
                                                   await c.read<BookingDetailsCubit>().cancel(b.id);
+                                                }
                                               },
                                       ),
                                     ),

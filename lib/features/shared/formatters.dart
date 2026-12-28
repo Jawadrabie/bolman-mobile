@@ -54,8 +54,9 @@ String mapError(Object e, L10n l10n) {
   if (network) return l10n.t('errors.network');
   if (m.contains('demo_unsupported')) return l10n.t('demo.unsupported');
   if (m.contains('valid seat locks are required')) return l10n.t('errors.seatLockExpired');
-  if (m.contains('insufficient_balance') || m.contains('insufficient wallet balance'))
+  if (m.contains('insufficient_balance') || m.contains('insufficient wallet balance')) {
     return l10n.t('errors.insufficientBalance');
+  }
   if (m.contains('authentication required')) return l10n.t('errors.authRequired');
   if (m.contains('invalid login credentials')) return l10n.t('errors.invalidCredentials');
   // Profile / password reset
