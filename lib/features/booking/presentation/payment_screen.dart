@@ -7,13 +7,13 @@ import '../../../app/theme.dart';
 import '../../../shared/cards.dart';
 import '../../../shared/formatters.dart';
 import '../../../shared/state_box.dart';
-import 'widgets/booking_steps.dart';
-import 'widgets/seat_hold_banner.dart';
 import '../../../shared/widgets.dart';
 import '../../wallet/presentation/wallet_cubit.dart';
 import '../domain/booking_draft.dart';
 import 'booking_cubit.dart';
 import 'bookings_cubit.dart';
+import 'widgets/booking_steps.dart';
+import 'widgets/seat_hold_banner.dart';
 
 class PaymentScreen extends StatelessWidget {
   final BookingDraft draft;

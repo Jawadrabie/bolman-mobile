@@ -11,10 +11,10 @@ import 'app/missing_config_app.dart';
 import 'app/settings_cubit.dart';
 import 'core/config.dart';
 import 'data/demo/demo_store.dart';
-import 'features/tickets/data/pigeon_boarding_pass_service.dart';
-import 'features/tickets/domain/boarding_pass_service.dart';
 import 'features/auth/presentation/auth_cubit.dart';
 import 'features/notifications/presentation/notifications_cubit.dart';
+import 'features/tickets/data/pigeon_boarding_pass_service.dart';
+import 'features/tickets/domain/boarding_pass_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

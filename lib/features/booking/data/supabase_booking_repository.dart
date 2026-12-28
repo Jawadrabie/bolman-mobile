@@ -10,7 +10,7 @@ import '../domain/seat_status.dart';
 class SupabaseSeatRepository implements SeatRepository {
   @override
   Future<List<SeatStatus>> status(String trip, String from, String to) async {
-    final r = await sb.rpc('get_seats_status_v2', params: {
+    final r = await sb.rpc<dynamic>('get_seats_status_v2', params: {
       'p_trip_id': trip,
       'p_from_trip_stop_id': from,
       'p_to_trip_stop_id': to,
@@ -38,7 +38,7 @@ class SupabaseBookingRepository implements BookingRepository {
     required List<PassengerDraft> passengers,
     required String ticketMode,
   }) async {
-    final r = await sb.rpc('confirm_wallet_booking', params: {
+    final r = await sb.rpc<dynamic>('confirm_wallet_booking', params: {
       'p_trip_id': trip.id,
       'p_from_trip_stop_id': from,
       'p_to_trip_stop_id': to,

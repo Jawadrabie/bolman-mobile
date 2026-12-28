@@ -10,6 +10,8 @@ import '../fakes.dart';
 
 class _ExpiringAuth extends DemoAuthRepository {
   _ExpiringAuth(super.store, super.network);
+  // Closed by addTearDown in setUp.
+  // ignore: close_sinks
   final ended = StreamController<void>.broadcast();
 
   @override
@@ -26,6 +28,7 @@ void main() {
     backend = TestBackend();
     repository = _ExpiringAuth(backend.store, backend.network);
     onPhone = RecordingBoardingPass();
+    addTearDown(repository.ended.close);
     cubit = AuthCubit(repository, backend.deps.push, localData: [onPhone]);
     await cubit.login(DemoAccounts.passengerEmail, DemoAccounts.password);
   });

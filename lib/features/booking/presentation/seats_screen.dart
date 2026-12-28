@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,12 +9,12 @@ import '../../../app/i18n/l10n.dart';
 import '../../../app/theme.dart';
 import '../../../shared/formatters.dart';
 import '../../../shared/state_box.dart';
-import 'widgets/booking_steps.dart';
 import '../../../shared/widgets.dart';
 import '../../search/domain/trip.dart';
 import '../../search/domain/trip_repository.dart';
 import '../domain/booking_args.dart';
 import 'seat_cubit.dart';
+import 'widgets/booking_steps.dart';
 import 'widgets/seat_grid.dart';
 import 'widgets/seat_legend.dart';
 
@@ -152,9 +154,9 @@ class _SeatsScreenState extends State<SeatsScreen> {
                             : () async {
                                 final ok = await c.read<SeatCubit>().lock(trip.id, f, t);
                                 if (ok && c.mounted) {
-                                  c.push('/passengers',
+                                  unawaited(c.push('/passengers',
                                       extra: PassArgs(trip, f, t, c.read<SeatCubit>().state.selectedSeats,
-                                          c.read<SeatCubit>().state.heldUntil!));
+                                          c.read<SeatCubit>().state.heldUntil!)));
                                 }
                               },
                         child: Text(c.tr('passenger.lockSeats')),

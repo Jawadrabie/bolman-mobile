@@ -1,13 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/booking/data/prefs_booking_cache.dart';
-import '../../features/booking/domain/booking_cache.dart';
-import '../../features/tickets/domain/boarding_pass_service.dart';
 import '../../core/config.dart';
 import '../../core/fcm_service.dart';
-import '../../features/search/data/supabase_trip_query.dart';
-import '../../features/search/domain/trip_query_interpreter.dart';
 import '../../core/push_service.dart';
 import '../../data/demo/demo_auth_repository.dart';
 import '../../data/demo/demo_network.dart';
@@ -15,14 +10,19 @@ import '../../data/demo/demo_repositories.dart';
 import '../../data/demo/demo_store.dart';
 import '../../features/auth/data/supabase_auth_repository.dart';
 import '../../features/auth/domain/auth_repository.dart';
+import '../../features/booking/data/prefs_booking_cache.dart';
 import '../../features/booking/data/supabase_booking_repository.dart';
+import '../../features/booking/domain/booking_cache.dart';
 import '../../features/booking/domain/booking_repository.dart';
 import '../../features/driver/data/supabase_driver_repository.dart';
 import '../../features/driver/domain/driver_repository.dart';
 import '../../features/notifications/data/supabase_notification_repository.dart';
 import '../../features/notifications/domain/notification_repository.dart';
+import '../../features/search/data/supabase_trip_query.dart';
 import '../../features/search/data/supabase_trip_repository.dart';
+import '../../features/search/domain/trip_query_interpreter.dart';
 import '../../features/search/domain/trip_repository.dart';
+import '../../features/tickets/domain/boarding_pass_service.dart';
 import '../../features/wallet/data/supabase_wallet_repository.dart';
 import '../../features/wallet/domain/wallet_repository.dart';
 

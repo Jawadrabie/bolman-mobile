@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/i18n/l10n.dart';
 import '../../../app/theme.dart';
-import '../../../shared/formatters.dart';
 import '../../../shared/cards.dart';
+import '../../../shared/formatters.dart';
 import '../../../shared/state_box.dart';
 import '../../../shared/widgets.dart';
 import 'notifications_cubit.dart';

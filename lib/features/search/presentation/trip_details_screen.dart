@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -31,7 +33,7 @@ class TripDetailsScreen extends StatelessWidget {
           bottomNavigationBar: BlocBuilder<DetailsCubit, DetailsState>(
             builder: (c, s) {
               if (s.loading || s.error != null) return const SizedBox.shrink();
-              var bookable = resolveTripSegment(trip, s.stops);
+              final bookable = resolveTripSegment(trip, s.stops);
               if (!bookable.hasSegment && s.stops.isEmpty) {
                 return const SizedBox.shrink();
               }
@@ -62,7 +64,7 @@ class TripDetailsScreen extends StatelessWidget {
                           );
                           return;
                         }
-                        c.push('/seats', extra: SeatsArgs(resolved));
+                        unawaited(c.push('/seats', extra: SeatsArgs(resolved)));
                       },
                       child: Text(c.tr('passenger.startBooking')),
                     ),

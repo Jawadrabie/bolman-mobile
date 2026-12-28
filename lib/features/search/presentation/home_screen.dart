@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -97,7 +99,7 @@ class _HomeState extends State<_Home> {
     await context
         .read<SearchCubit>()
         .search(from!.id, to!.id, date, fromName: from!.name, toName: to!.name, dayPart: dayPart);
-    if (context.mounted) context.push('/results');
+    if (context.mounted) unawaited(context.push('/results'));
   }
 
   int? _activeQuickDateMode() {

@@ -136,7 +136,7 @@ class _DriverTripDetailsScreenState extends State<DriverTripDetailsScreen> {
 
   Future<void> _openScan() async {
     await context.push('/driver/scan', extra: widget.trip);
-    if (mounted) _load();
+    if (mounted) unawaited(_load());
   }
 
   @override

@@ -15,7 +15,7 @@ class SupabaseCityRepository implements CityRepository {
 class SupabaseTripRepository extends TripRepository {
   @override
   Future<List<Trip>> search(String from, String to, DateTime date) async {
-    final r = await sb.rpc('search_trips', params: {
+    final r = await sb.rpc<dynamic>('search_trips', params: {
       'p_origin_city_id': from,
       'p_destination_city_id': to,
       'p_travel_date': date.toIso8601String().substring(0, 10),

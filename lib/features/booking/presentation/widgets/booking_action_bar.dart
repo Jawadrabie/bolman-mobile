@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -102,8 +104,8 @@ class BookingActionBar extends StatelessWidget {
       }
       final paid = await cubit.payPending(booking.id);
       if (!paid || !context.mounted) return;
-      context.read<WalletCubit>().load();
-      context.read<BookingsCubit>().load();
+      unawaited(context.read<WalletCubit>().load());
+      unawaited(context.read<BookingsCubit>().load());
       // Seats and tickets only exist after payment, so modify must start from
       // the refreshed booking rather than the stale one.
       final refreshed = cubit.state.details;

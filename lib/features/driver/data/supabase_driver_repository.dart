@@ -53,7 +53,7 @@ class SupabaseDriverRepository extends DriverRepository {
 
   @override
   Future<List<DriverManifestRow>> manifest(String tripId) async {
-    final r = await sb.rpc('driver_trip_manifest', params: {'p_trip_id': tripId});
+    final r = await sb.rpc<dynamic>('driver_trip_manifest', params: {'p_trip_id': tripId});
     final rows = (r as List).map((e) => DriverManifestRow.fromMap(Map<String, dynamic>.from(e))).toList();
     return _enrichManifestContacts(tripId, rows);
   }
@@ -111,7 +111,7 @@ class SupabaseDriverRepository extends DriverRepository {
   Future<ScanResult> scan(String token, {String? expectedTripId}) async {
     final params = <String, dynamic>{'p_qr_token': token};
     if (expectedTripId != null) params['p_expected_trip_id'] = expectedTripId;
-    final r = await sb.rpc('scan_ticket_qr', params: params);
+    final r = await sb.rpc<dynamic>('scan_ticket_qr', params: params);
     return ScanResult.fromMap(Map<String, dynamic>.from(r is List ? r.first : r));
   }
 }

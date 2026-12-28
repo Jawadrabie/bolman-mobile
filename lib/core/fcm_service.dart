@@ -40,6 +40,8 @@ class FcmService extends PushService {
   bool _initialized = false;
   RealtimeChannel? _realtimeSubscription;
   String? _realtimeUserId;
+  // Lives as long as the app, like this service.
+  // ignore: cancel_subscriptions
   StreamSubscription<String>? _tokenRefreshSub;
 
   /// The push and the Supabase realtime insert describe the same event, and both

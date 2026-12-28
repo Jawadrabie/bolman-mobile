@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bolman_mobile/app/di/app_dependencies.dart';
 import 'package:bolman_mobile/features/booking/presentation/passengers_screen.dart';
 import 'package:bolman_mobile/features/booking/presentation/payment_screen.dart';
@@ -28,7 +30,7 @@ Future<void> bookSeatTen(WidgetTester tester, AppDependencies deps) async {
   expect(find.byType(HomeScreen), findsOneWidget);
 
   final trip = (await tester.runAsync(deps.trips.upcoming))!.firstWhere((t) => t.id == 'trip-1-0');
-  GoRouter.of(tester.element(find.byType(HomeScreen))).push('/trip', extra: trip);
+  unawaited(GoRouter.of(tester.element(find.byType(HomeScreen))).push('/trip', extra: trip));
   await advance(tester);
   await tester.tap(
     find.descendant(of: find.byType(TripDetailsScreen), matching: find.byType(FilledButton)).last,
