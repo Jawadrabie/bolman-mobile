@@ -54,7 +54,9 @@ String mapError(Object e, L10n l10n) {
       (m.contains('connection') && m.contains('refused')) ||
       (m.contains('connection') && m.contains('error'));
   if (network) return l10n.t('errors.network');
-  if (m.contains('insufficient_balance')) return l10n.t('errors.insufficientBalance');
+  if (m.contains('demo_unsupported')) return l10n.t('demo.unsupported');
+  if (m.contains('valid seat locks are required')) return l10n.t('errors.seatLockExpired');
+  if (m.contains('insufficient_balance') || m.contains('insufficient wallet balance')) return l10n.t('errors.insufficientBalance');
   if (m.contains('authentication required')) return l10n.t('errors.authRequired');
   if (m.contains('invalid login credentials')) return l10n.t('errors.invalidCredentials');
   // Profile / password reset
@@ -103,7 +105,7 @@ String mapError(Object e, L10n l10n) {
     return l10n.t('errors.rpcModifyMissing');
   }
   if (m.contains('cutoff') || m.contains('one hour')) return l10n.t('errors.cutoff');
-  final cleaned = e.toString().replaceAll('Exception:', '').trim();
+  final cleaned = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
   return cleaned.isEmpty ? l10n.t('errors.unexpected') : cleaned;
 }
 
