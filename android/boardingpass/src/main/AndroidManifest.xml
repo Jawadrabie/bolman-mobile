@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <activity
+            android:name=".ui.BoardingPassActivity"
+            android:exported="false"
+            android:theme="@style/BoardingPassTheme" />
+
+        <receiver
+            android:name=".widget.NextTripWidgetReceiver"
+            android:exported="true"
+            android:label="@string/bp_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bp_next_trip_widget" />
+        </receiver>
+    </application>
+</manifest>

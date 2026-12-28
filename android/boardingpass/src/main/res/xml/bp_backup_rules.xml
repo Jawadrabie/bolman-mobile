@@ -1,0 +1,6 @@
+<full-backup-content>
+    <exclude domain="database" path="boarding_pass.db" />
+    <exclude domain="database" path="boarding_pass.db-wal" />
+    <exclude domain="database" path="boarding_pass.db-shm" />
+    <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

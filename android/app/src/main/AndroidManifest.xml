@@ -6,9 +6,11 @@
         android:label="Bolman"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:dataExtractionRules="@xml/bp_data_extraction_rules"
+        android:fullBackupContent="@xml/bp_backup_rules"
         android:enableOnBackInvokedCallback="true">
         <activity
-            android:name="io.flutter.embedding.android.FlutterActivity"
+            android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""

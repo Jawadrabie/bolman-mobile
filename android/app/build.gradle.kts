@@ -22,10 +22,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-    }
-
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.example.bolman_mobile"
@@ -65,7 +61,14 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+    }
+}
+
 dependencies {
+    implementation(project(":boardingpass"))
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 
     // 16KB page-size compatible CameraX (replaces older transitive versions from mobile_scanner)

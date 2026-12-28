@@ -1,0 +1,20 @@
+<resources>
+    <string name="bp_title">بطاقة الصعود</string>
+    <string name="bp_widget_label">الرحلة القادمة</string>
+    <string name="bp_widget_empty">لا توجد رحلات قادمة</string>
+    <string name="bp_close">إغلاق</string>
+    <string name="bp_route">من %1$s إلى %2$s</string>
+    <string name="bp_seats">المقاعد</string>
+    <string name="bp_bus">الباص</string>
+    <string name="bp_company">الشركة</string>
+    <string name="bp_departure">الانطلاق</string>
+    <string name="bp_departs_in">تنطلق بعد</string>
+    <string name="bp_departed">انطلقت هذه الرحلة</string>
+    <string name="bp_not_found">هذه التذكرة غير محفوظة على هذا الهاتف</string>
+    <string name="bp_qr_label">رمز QR للتذكرة. اعرضه على السائق. الرمز %1$s</string>
+    <string name="bp_countdown_days">%1$d ي %2$02d س %3$02d د</string>
+    <string name="bp_countdown_hours">%1$02d:%2$02d:%3$02d</string>
+    <string name="bp_channel">تذكير الرحلات</string>
+    <string name="bp_reminder_title">اقترب موعد رحلتك</string>
+    <string name="bp_reminder_body">من %1$s إلى %2$s، الانطلاق %3$s. المقاعد: %4$s</string>
+</resources>

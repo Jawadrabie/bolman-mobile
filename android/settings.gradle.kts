@@ -18,12 +18,15 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "8.9.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+    id("com.android.application") version "8.13.1" apply false
+    id("com.android.library") version "8.13.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.2.21" apply false
+    id("com.google.devtools.ksp") version "2.2.21-2.0.4" apply false
     // Compiles android/app/google-services.json into the string resources the native
     // Firebase SDK reads at process start. Without it there is no default FirebaseApp,
     // so background/terminated FCM messages are dropped before Dart ever runs.
     id("com.google.gms.google-services") version "4.4.2" apply false
 }
 
-include(":app")
+include(":app", ":boardingpass")
