@@ -60,22 +60,40 @@ class _Tickets extends StatelessWidget {
             '${context.tr('passenger.seatsLabel')}: ${booking.seatNumbers.join(', ')}',
           ),
         ),
-        if (boardingPass.isSupported)
-          StreamBuilder(
-            stream: boardingPass.savedBookings,
-            builder: (context, saved) => saved.data?.contains(booking.id) ?? false
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: FilledButton.icon(
-                      onPressed: () => boardingPass.open(booking.id),
-                      icon: const Icon(Icons.airplane_ticket_outlined),
-                      label: Text(context.tr('passenger.openBoardingPass')),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
+        if (boardingPass.isSupported) _BoardingPassButton(bookingId: booking.id),
         for (final t in booking.tickets) TicketCard(ticket: t, booking: booking),
       ],
     );
   }
+}
+
+/// Appears once the phone holds the tickets of this booking.
+class _BoardingPassButton extends StatefulWidget {
+  const _BoardingPassButton({required this.bookingId});
+  final String bookingId;
+
+  @override
+  State<_BoardingPassButton> createState() => _BoardingPassButtonState();
+}
+
+class _BoardingPassButtonState extends State<_BoardingPassButton> {
+  // Held for the life of the button: a new stream on each build would open the
+  // native channel again every time.
+  late final BoardingPassService _service = context.read();
+  late final Stream<Set<String>> _saved = _service.savedBookings;
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder(
+        stream: _saved,
+        builder: (context, saved) => saved.data?.contains(widget.bookingId) ?? false
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: FilledButton.icon(
+                  onPressed: () => _service.open(widget.bookingId),
+                  icon: const Icon(Icons.airplane_ticket_outlined),
+                  label: Text(context.tr('passenger.openBoardingPass')),
+                ),
+              )
+            : const SizedBox.shrink(),
+      );
 }
