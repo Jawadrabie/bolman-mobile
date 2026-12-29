@@ -32,7 +32,11 @@ class PaymentScreen extends StatelessWidget {
               c.read<BookingsCubit>().load();
               // The wallet tab has its own cubit above this screen.
               context.read<WalletCubit>().load();
-              c.go('/ticket/${s.bookingId}');
+              // Home goes underneath the ticket, so that Android's back button
+              // returns there instead of closing the app.
+              GoRouter.of(c)
+                ..go('/home')
+                ..push('/ticket/${s.bookingId}');
             }
           },
           builder: (c, bs) => Scaffold(

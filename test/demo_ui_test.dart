@@ -2,6 +2,7 @@ import 'package:bolman_mobile/app/di/app_dependencies.dart';
 import 'package:bolman_mobile/app/settings_cubit.dart';
 import 'package:bolman_mobile/data/demo/demo_network.dart';
 import 'package:bolman_mobile/data/demo/demo_store.dart';
+import 'package:bolman_mobile/features/search/presentation/home_screen.dart';
 import 'package:bolman_mobile/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bolman_mobile/main.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,11 @@ void main() {
 
       await tester.pumpWidget(buildBolmanApp(deps, SettingsCubit(SettingsState(locale: locale))));
       await bookSeatTen(tester, deps);
+
+      // Android's back button leaves the ticket instead of closing the app.
+      await tester.binding.handlePopRoute();
+      await advance(tester, 20);
+      expect(find.byType(HomeScreen), findsOneWidget);
       expect(store.signedIn!.balance, 190000);
       await tester.pumpWidget(const SizedBox());
       await advance(tester, 30);
