@@ -32,7 +32,7 @@ Work happens on the `portfolio-upgrade` branch. An item is ticked only after it 
 ## Phase 3: native Android boarding pass
 
 - [x] Written: Pigeon bridge, Room, Compose screen, Glance widget, WorkManager reminder, tests
-- [ ] Compiled, tests passing
+- [x] Compiled, 20 Kotlin tests passing
 - [ ] Checked on an emulator: brightness, widget, reminder, TalkBack
 
 ## Phase 4: offline and quality

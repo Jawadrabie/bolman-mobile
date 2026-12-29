@@ -75,7 +75,7 @@ Code is grouped by feature under `lib/features/`, each with `domain`, `data` and
 |---|---|---|
 | Dart: booking, offline use, scanning, session, search parser, seat map, and the whole booking flow in both languages at normal and 1.5x text | 109 | `flutter test` |
 | Edge function logic | 5 | `node --test supabase/functions/parse-trip-search/logic.test.ts` |
-| Kotlin: view model, database, reminder time, QR code, Compose screen | written, first run pending | `cd android && ./gradlew :boardingpass:testDebugUnitTest` |
+| Kotlin: view model, database, reminder time, QR code, Compose screen | 20 | `cd android && ./gradlew :boardingpass:testDebugUnitTest` |
 | On a device: booking until the native boarding pass has the ticket | written, first run pending | `flutter test integration_test -d <device>` |
 
 Line coverage from `flutter test --coverage`: 88.7% of the booking rules, cache and cubits, and 44.7% of all Dart files the tests load. The gap is mostly screens and the Supabase repositories, which are not tested.
