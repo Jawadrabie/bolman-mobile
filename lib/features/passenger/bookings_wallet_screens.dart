@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide Badge;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/datetime_utils.dart';
 import '../../app/i18n/l10n.dart';
 import '../../app/theme.dart';
 import '../../data/models.dart';
@@ -23,7 +24,7 @@ bool _isSameDay(DateTime a, DateTime b) =>
 
 List<BookingSummary> _filterByPeriod(List<BookingSummary> items, BookingsPeriod period) {
   if (period == BookingsPeriod.all) return items;
-  final now = DateTime.now();
+  final now = syriaNow();
   return items.where((e) {
     final departure = e.trip?.departure;
     if (departure == null) return period == BookingsPeriod.current;
@@ -396,7 +397,7 @@ class _WalletSummary extends StatelessWidget {
 }
 
 Map<String, List<WalletTx>> _groupTransactions(List<WalletTx> txs) {
-  final now = DateTime.now();
+  final now = syriaNow();
   final today = DateTime(now.year, now.month, now.day);
   final yesterday = today.subtract(const Duration(days: 1));
   final weekStart = today.subtract(Duration(days: today.weekday - 1));
@@ -460,7 +461,7 @@ class _WalletGroupedTransactions extends StatelessWidget {
                           x.type == 'credit' ? Icons.add_circle : Icons.remove_circle,
                           color: x.type == 'credit' ? AppColors.success : Colors.red,
                         ),
-                        title: Text(x.source),
+                        title: Text(context.tr('walletSource.${x.source}')),
                         subtitle: Text(formatDateTime(x.createdAt, context.l10n.languageCode)),
                         trailing: Text(formatMoney(x.amount, context.l10n)),
                       ),

@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/repositories.dart';
+import '../demo/demo_mode.dart';
 import 'config.dart';
 import 'firebase_options.dart';
 
@@ -64,7 +65,7 @@ class FcmService {
 
 
   Future<void> ensureInitialized() async {
-    if (_initialized) return;
+    if (isDemoMode || _initialized) return;
 
     // 1. Initialize Firebase with safarbus-2b9b0 options
     try {
@@ -267,6 +268,7 @@ class FcmService {
 
 
   Future<void> registerForCurrentUser() async {
+    if (isDemoMode) return;
     await ensureInitialized();
     _listenToSupabaseNotifications();
 

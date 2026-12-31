@@ -11,6 +11,8 @@ import '../../app/theme.dart';
 import '../../core/datetime_utils.dart';
 import '../../core/driver_trip_utils.dart';
 import '../../data/models.dart';
+import '../../demo/demo_mode.dart';
+import '../../demo/demo_server.dart';
 import '../../data/repositories.dart';
 import '../../shared/widgets.dart';
 import '../cubits.dart';
@@ -1013,6 +1015,18 @@ class _ScanScreenState extends State<ScanScreen> {
                     ],
                   ),
                 ),
+                if (isDemoMode)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+                    child: FilledButton.icon(
+                      onPressed: _scanLocked
+                          ? null
+                          : () => _handleCode(demoServer.sampleTicket(demoDriverEmail) ?? 'none', scanTrip),
+                      icon: const Icon(Icons.qr_code_2),
+                      label: Text(context.tr('demo.scanSample')),
+                      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.all(18),
                   child: TextField(

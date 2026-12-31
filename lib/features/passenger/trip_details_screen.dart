@@ -87,8 +87,6 @@ class TripDetailsScreen extends StatelessWidget {
                     _TripHero(trip: trip),
                     const SizedBox(height: 14),
                     _TripScheduleCard(trip: trip),
-                    const SizedBox(height: 14),
-                    _TripAmenitiesCard(trip: trip),
                     if (s.stops.isNotEmpty) ...[
                       const SizedBox(height: 14),
                       _TripRouteCard(trip: trip, stops: s.stops),
@@ -164,8 +162,11 @@ class _TripHero extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 9, top: 4, bottom: 4),
-                    child: Container(width: 2, height: 20, color: Colors.white24),
+                    padding: const EdgeInsetsDirectional.only(start: 9, top: 4, bottom: 4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Container(width: 2, height: 20, color: Colors.white24),
+                    ),
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,65 +375,6 @@ class _TripRouteCard extends StatelessWidget {
               ),
             );
           }),
-        ],
-      ),
-    );
-  }
-}
-
-class _TripAmenitiesCard extends StatelessWidget {
-  final Trip trip;
-
-  const _TripAmenitiesCard({required this.trip});
-
-  @override
-  Widget build(BuildContext context) {
-    final amenities = <({IconData icon, String label})>[
-      (icon: Icons.wifi, label: 'WiFi'),
-      (icon: Icons.ac_unit_rounded, label: 'AC'),
-      (icon: Icons.usb_rounded, label: 'USB'),
-      (icon: Icons.event_seat_rounded, label: context.tr('passenger.availableSeats')),
-    ];
-    return AppCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.tr('passenger.amenities'),
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
-          ),
-          const SizedBox(height: 8),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: amenities
-                  .map(
-                    (amenity) => Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: .08),
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(amenity.icon, size: 13, color: AppColors.primary),
-                            const SizedBox(width: 4),
-                            Text(
-                              amenity.label,
-                              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 11),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
         ],
       ),
     );

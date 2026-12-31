@@ -4,6 +4,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/fcm_service.dart';
+import '../demo/demo_accounts.dart';
+import '../demo/demo_mode.dart';
 import '../features/cubits.dart';
 import 'i18n/l10n.dart';
 import 'router.dart';
@@ -77,7 +79,7 @@ class _BolmanAppState extends State<BolmanApp> {
           routerConfig: router,
           builder: (context, child) => Directionality(
             textDirection: s.locale == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-            child: child ?? const SizedBox(),
+            child: isDemoMode ? DemoFrame(child: child ?? const SizedBox()) : child ?? const SizedBox(),
           ),
         );
       },

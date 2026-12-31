@@ -7,18 +7,21 @@ import 'app/app.dart';
 import 'app/settings_cubit.dart';
 import 'core/config.dart';
 import 'core/fcm_service.dart';
+import 'demo/demo_mode.dart';
+import 'demo/demo_server.dart';
 import 'features/cubits.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final url = AppConfig.supabaseUrl;
-  final key = AppConfig.supabaseAnonKey;
+  const demoUrl = 'https://demo.invalid';
+  final url = isDemoMode ? demoUrl : AppConfig.supabaseUrl;
+  final key = isDemoMode ? 'demo' : AppConfig.supabaseAnonKey;
   assert(() {
     // ignore: avoid_print
     print('Bolman Supabase URL: $url');
     return true;
   }());
-  await Supabase.initialize(url: url, anonKey: key);
+  await Supabase.initialize(url: url, anonKey: key, httpClient: isDemoMode ? demoServer : null);
   final settingsCubit = await SettingsCubit.load();
   runApp(MultiBlocProvider(providers: [
     BlocProvider.value(value: settingsCubit),

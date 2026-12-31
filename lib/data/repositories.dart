@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/config.dart';
+import '../core/datetime_utils.dart';
 import '../core/driver_trip_utils.dart';
 import 'models.dart';
 
@@ -203,7 +204,7 @@ class AuthRepo {
 
 class RefRepo {
   Future<List<City>> cities() async {
-    final d = await sb.from('cities').select('id,name').eq('is_active', true).order('name');
+    final d = await sb.from('cities').select('id,name').eq('is_active', true).order('name', ascending: true);
     return (d as List).map((e) => City.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }
@@ -226,8 +227,8 @@ class TripsRepo {
         )
         .eq('status', 'scheduled')
         .eq('offer_is', true)
-        .gte('departure_datetime', DateTime.now().toIso8601String())
-        .order('departure_datetime')
+        .gte('departure_datetime', DateTime.now().toUtc().toIso8601String())
+        .order('departure_datetime', ascending: true)
         .limit(12);
     return _mapScheduledTrips(d);
   }
@@ -240,8 +241,8 @@ class TripsRepo {
           '*,companies(name),buses(number_bus),origin_city:cities!trips_origin_city_id_fkey(name),destination_city:cities!trips_destination_city_id_fkey(name)',
         )
         .eq('status', 'scheduled')
-        .gte('departure_datetime', DateTime.now().toIso8601String())
-        .order('departure_datetime')
+        .gte('departure_datetime', DateTime.now().toUtc().toIso8601String())
+        .order('departure_datetime', ascending: true)
         .limit(limit);
     return _mapScheduledTrips(d);
   }
@@ -314,7 +315,7 @@ class TripsRepo {
           'id,trip_id,stop_type,city_id,order_stop,time_arrival,time_departure,is_boarding_allowed,is_dropoff_allowed,cities(name),rest_stops(name)',
         )
         .eq('trip_id', tripId)
-        .order('order_stop');
+        .order('order_stop', ascending: true);
     return (d as List).map((e) => TripStop.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }
@@ -423,7 +424,7 @@ booking_passengers(*), booking_seats(*, seat:bus_seats(seat_number)), tickets(*,
   }
 
   Future<List<Ticket>> tickets(String bookingId) async {
-    final d = await sb.from('tickets').select('*, passenger:booking_passengers(full_name)').eq('booking_id', bookingId).order('created_at');
+    final d = await sb.from('tickets').select('*, passenger:booking_passengers(full_name)').eq('booking_id', bookingId).order('created_at', ascending: true);
     return (d as List).map((e) => Ticket.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }
@@ -457,7 +458,7 @@ class NotificationsRepo {
         .map((e) => NotificationItem.fromMap(Map<String, dynamic>.from(e)))
         .toList();
 
-    final now = DateTime.now();
+    final now = syriaNow();
     items.sort((a, b) {
       final aDiff = a.createdAt.difference(now).inSeconds.abs();
       final bDiff = b.createdAt.difference(now).inSeconds.abs();
@@ -496,7 +497,7 @@ class DriverRepo {
         )
         .eq('driver_id', id)
         .inFilter('status', ['scheduled', 'active'])
-        .order('departure_datetime');
+        .order('departure_datetime', ascending: true);
     final all = (d as List).map((e) => Trip.fromTable(Map<String, dynamic>.from(e))).toList();
     return all.where(isDriverTripUpcoming).toList()
       ..sort((a, b) => a.departure.compareTo(b.departure));

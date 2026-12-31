@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../app/i18n/l10n.dart';
 import '../../app/settings_cubit.dart';
 import '../../app/theme.dart';
+import '../../demo/demo_accounts.dart';
+import '../../demo/demo_mode.dart';
 import '../../shared/widgets.dart';
 import '../cubits.dart';
 import '../shared/formatters.dart';
@@ -58,6 +60,7 @@ class _LoginState extends State<LoginScreen> {
                     const SizedBox(height: AppSpacing.lg),
                     const _LoginHero(),
                     const SizedBox(height: AppSpacing.xl),
+                    if (isDemoMode) DemoAccounts(onSelect: s.loading ? null : (email) => _signIn(c, email, demoPassword)),
                     GlassCard(
                       padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.lg),
                       child: Column(
@@ -158,8 +161,12 @@ class _LoginState extends State<LoginScreen> {
 
   void _submit(BuildContext c, AuthState s) {
     if (s.loading) return;
+    _signIn(c, e.text, p.text);
+  }
+
+  void _signIn(BuildContext c, String email, String password) {
     setState(() => _loginAttempt = true);
-    c.read<AuthCubit>().login(e.text, p.text);
+    c.read<AuthCubit>().login(email, password);
   }
 }
 

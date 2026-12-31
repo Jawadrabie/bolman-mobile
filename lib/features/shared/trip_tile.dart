@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Badge;
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/datetime_utils.dart';
 import '../../app/i18n/l10n.dart';
 import '../../app/theme.dart';
 import '../../data/models.dart';
@@ -62,7 +63,7 @@ class TripSuggestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final diff = trip.departure.difference(DateTime.now());
+    final diff = trip.departure.difference(syriaNow());
     String? countdown;
     if (showCountdown && !diff.isNegative) {
       if (diff.inHours < 24) {
@@ -378,9 +379,9 @@ class _CompactRoute extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 5, top: 2, bottom: 2),
+            padding: const EdgeInsetsDirectional.only(start: 5, top: 2, bottom: 2),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Container(
                 width: 2,
                 height: 10,
