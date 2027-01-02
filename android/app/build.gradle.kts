@@ -54,6 +54,14 @@ android {
         }
     }
 
+    bundle {
+        // The app language is chosen inside the app and can differ from the
+        // phone's, so an app bundle must ship every language to every device.
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = false
