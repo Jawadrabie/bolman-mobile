@@ -20,7 +20,7 @@ Work happens on the `portfolio-upgrade` branch. An item is ticked only after it 
 - [x] No Supabase or Firebase start-up in demo mode
 - [x] No hard-coded Supabase URL or key in `lib/` and `tool/`, and a clear screen when keys are missing
 - [x] Demo flow checked in Chrome, in Arabic and English
-- [ ] Demo flow checked on an Android emulator
+- [x] Demo flow checked on an Android emulator
 
 ## Phase 2: architecture
 
@@ -33,7 +33,8 @@ Work happens on the `portfolio-upgrade` branch. An item is ticked only after it 
 
 - [x] Written: Pigeon bridge, Room, Compose screen, Glance widget, WorkManager reminder, tests
 - [x] Compiled, 20 Kotlin tests passing
-- [ ] Checked on an emulator: brightness, widget, reminder, TalkBack
+- [x] Checked on an emulator: brightness, widget, reminder and opening the pass from both, Arabic and dark mode
+- [ ] Checked with TalkBack and on a physical phone
 
 ## Phase 4: offline and quality
 
@@ -54,7 +55,8 @@ Work happens on the `portfolio-upgrade` branch. An item is ticked only after it 
 - [x] Unit, cubit and widget tests; strict lints without warnings
 - [x] Integration test written
 - [x] CI workflow file
-- [ ] Integration test run on a device
+- [x] Integration test run on an emulator
+- [x] Android lint: no errors, dependency update warnings only
 - [ ] First CI run on GitHub (needs a push)
 - Skipped: golden tests. Text is drawn differently on Windows and on the Linux CI machines, so they would fail for no reason.
 
