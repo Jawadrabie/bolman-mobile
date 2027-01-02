@@ -122,7 +122,7 @@ booking_passengers(*), booking_seats(*, seat:bus_seats(seat_number)), tickets(*,
         .from('tickets')
         .select('*, passenger:booking_passengers(full_name)')
         .eq('booking_id', bookingId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return (d as List).map((e) => Ticket.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }

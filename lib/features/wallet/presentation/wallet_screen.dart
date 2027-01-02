@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/i18n/l10n.dart';
 import '../../../app/theme.dart';
+import '../../../core/datetime_utils.dart';
 import '../../../shared/cards.dart';
 import '../../../shared/formatters.dart';
 import '../../../shared/state_box.dart';
@@ -102,7 +103,7 @@ class _WalletSummary extends StatelessWidget {
 }
 
 Map<String, List<WalletTx>> _groupTransactions(List<WalletTx> txs) {
-  final now = DateTime.now();
+  final now = syriaNow();
   final today = DateTime(now.year, now.month, now.day);
   final yesterday = today.subtract(const Duration(days: 1));
   final weekStart = today.subtract(Duration(days: today.weekday - 1));
@@ -167,7 +168,7 @@ class _WalletGroupedTransactions extends StatelessWidget {
                           x.type == 'credit' ? Icons.add_circle : Icons.remove_circle,
                           color: x.type == 'credit' ? AppColors.success : Colors.red,
                         ),
-                        title: Text(x.source),
+                        title: Text(context.tr('walletSource.${x.source}')),
                         subtitle: Text(formatDateTime(x.createdAt, context.l10n.languageCode)),
                         trailing: Text(formatMoney(x.amount, context.l10n)),
                       ),

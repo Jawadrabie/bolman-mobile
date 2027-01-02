@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/i18n/l10n.dart';
 import '../../../../app/theme.dart';
+import '../../../../core/datetime_utils.dart';
 import '../../../../shared/formatters.dart';
 import '../../../../shared/widgets.dart';
 import '../../domain/trip.dart';
@@ -23,7 +24,7 @@ class TripSuggestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final diff = trip.departure.difference(DateTime.now());
+    final diff = trip.departure.difference(syriaNow());
     String? countdown;
     if (showCountdown && !diff.isNegative) {
       if (diff.inHours < 24) {

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../core/config.dart';
+import '../../../core/datetime_utils.dart';
 import '../domain/notification_item.dart';
 import '../domain/notification_repository.dart';
 
@@ -13,7 +14,7 @@ class SupabaseNotificationRepository implements NotificationRepository {
     final d = await sb.from('notifications').select().limit(200);
     final items = (d as List).map((e) => NotificationItem.fromMap(Map<String, dynamic>.from(e))).toList();
 
-    final now = DateTime.now();
+    final now = syriaNow();
     items.sort((a, b) {
       final aDiff = a.createdAt.difference(now).inSeconds.abs();
       final bDiff = b.createdAt.difference(now).inSeconds.abs();

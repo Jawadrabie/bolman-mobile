@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/i18n/l10n.dart';
 import '../../../app/theme.dart';
+import '../../../core/datetime_utils.dart';
 import '../../../shared/formatters.dart';
 import '../../../shared/offline_note.dart';
 import '../../../shared/state_box.dart';
@@ -23,7 +24,7 @@ bool _isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.mont
 
 List<BookingSummary> _filterByPeriod(List<BookingSummary> items, BookingsPeriod period) {
   if (period == BookingsPeriod.all) return items;
-  final now = DateTime.now();
+  final now = syriaNow();
   return items.where((e) {
     final departure = e.trip?.departure;
     if (departure == null) return period == BookingsPeriod.current;

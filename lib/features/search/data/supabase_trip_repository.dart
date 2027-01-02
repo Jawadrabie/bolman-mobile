@@ -7,7 +7,7 @@ import '../domain/trip_repository.dart';
 class SupabaseCityRepository implements CityRepository {
   @override
   Future<List<City>> cities() async {
-    final d = await sb.from('cities').select('id,name').eq('is_active', true).order('name');
+    final d = await sb.from('cities').select('id,name').eq('is_active', true).order('name', ascending: true);
     return (d as List).map((e) => City.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }
@@ -32,8 +32,8 @@ class SupabaseTripRepository extends TripRepository {
         )
         .eq('status', 'scheduled')
         .eq('offer_is', true)
-        .gte('departure_datetime', DateTime.now().toIso8601String())
-        .order('departure_datetime')
+        .gte('departure_datetime', DateTime.now().toUtc().toIso8601String())
+        .order('departure_datetime', ascending: true)
         .limit(12);
     return _mapScheduledTrips(d);
   }
@@ -47,8 +47,8 @@ class SupabaseTripRepository extends TripRepository {
           '*,companies(name),buses(number_bus),origin_city:cities!trips_origin_city_id_fkey(name),destination_city:cities!trips_destination_city_id_fkey(name)',
         )
         .eq('status', 'scheduled')
-        .gte('departure_datetime', DateTime.now().toIso8601String())
-        .order('departure_datetime')
+        .gte('departure_datetime', DateTime.now().toUtc().toIso8601String())
+        .order('departure_datetime', ascending: true)
         .limit(limit);
     return _mapScheduledTrips(d);
   }
@@ -68,7 +68,7 @@ class SupabaseTripRepository extends TripRepository {
           'id,trip_id,stop_type,city_id,order_stop,time_arrival,time_departure,is_boarding_allowed,is_dropoff_allowed,cities(name),rest_stops(name)',
         )
         .eq('trip_id', tripId)
-        .order('order_stop');
+        .order('order_stop', ascending: true);
     return (d as List).map((e) => TripStop.fromMap(Map<String, dynamic>.from(e))).toList();
   }
 }

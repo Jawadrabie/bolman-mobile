@@ -181,7 +181,6 @@ const Map<String, String> enMessages = {
   'passenger.statusHint.cancelled': 'This booking was cancelled',
   'passenger.walletIncome': 'Income',
   'passenger.walletExpense': 'Expense',
-  'passenger.amenities': 'Amenities',
   'passenger.companyRating': 'Company rating',
   'passenger.seatSelectionSummary': 'Selected: {count}',
   'passenger.pricePreview': 'Estimated total',
@@ -389,4 +388,10 @@ const Map<String, String> enMessages = {
   'dayPart.afternoon': 'Afternoon',
   'dayPart.evening': 'Evening',
   'dayPart.night': 'Night',
+  'walletSource.booking': 'Booking payment',
+  'walletSource.refund': 'Refund',
+  'walletSource.office_topup': 'Office top-up',
+  'walletSource.office_withdrawal': 'Office withdrawal',
+  'walletSource.mtn_cash': 'MTN Cash',
+  'walletSource.syriatel_cash': 'Syriatel Cash',
 };

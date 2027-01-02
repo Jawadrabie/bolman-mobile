@@ -180,7 +180,6 @@ const Map<String, String> arMessages = {
   'passenger.statusHint.cancelled': 'تم إلغاء هذا الحجز',
   'passenger.walletIncome': 'وارد',
   'passenger.walletExpense': 'صادر',
-  'passenger.amenities': 'الخدمات',
   'passenger.companyRating': 'تقييم الشركة',
   'passenger.seatSelectionSummary': 'المختار: {count}',
   'passenger.pricePreview': 'السعر المتوقع',
@@ -385,4 +384,10 @@ const Map<String, String> arMessages = {
   'dayPart.afternoon': 'بعد الظهر',
   'dayPart.evening': 'مساءً',
   'dayPart.night': 'ليلاً',
+  'walletSource.booking': 'دفع حجز',
+  'walletSource.refund': 'استرداد',
+  'walletSource.office_topup': 'شحن من المكتب',
+  'walletSource.office_withdrawal': 'سحب من المكتب',
+  'walletSource.mtn_cash': 'إم تي إن كاش',
+  'walletSource.syriatel_cash': 'سيرياتيل كاش',
 };

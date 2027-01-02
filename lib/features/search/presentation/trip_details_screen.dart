@@ -92,8 +92,6 @@ class TripDetailsScreen extends StatelessWidget {
                     _TripHero(trip: trip),
                     const SizedBox(height: 14),
                     TripScheduleCard(trip: trip),
-                    const SizedBox(height: 14),
-                    TripAmenitiesCard(trip: trip),
                     if (s.stops.isNotEmpty) ...[
                       const SizedBox(height: 14),
                       TripRouteCard(trip: trip, stops: s.stops),
@@ -169,8 +167,11 @@ class _TripHero extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 9, top: 4, bottom: 4),
-                    child: Container(width: 2, height: 20, color: Colors.white24),
+                    padding: const EdgeInsetsDirectional.only(start: 9, top: 4, bottom: 4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Container(width: 2, height: 20, color: Colors.white24),
+                    ),
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

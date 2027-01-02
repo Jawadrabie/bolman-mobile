@@ -81,7 +81,7 @@ Code is grouped by feature under `lib/features/`, each with `domain`, `data` and
 
 | What | Tests | Run |
 |---|---|---|
-| Dart: booking, offline use, scanning, session, search parser, seat map, and the whole booking flow in both languages at normal and 1.5x text | 109 | `flutter test` |
+| Dart: booking, offline use, scanning, session, search parser, seat map, and the whole booking flow in both languages at normal and 1.5x text | 111 | `flutter test` |
 | Edge function logic | 5 | `node --test supabase/functions/parse-trip-search/logic.test.ts` |
 | Kotlin: view model, database, reminder time, QR code, Compose screen | 20 | `cd android && ./gradlew :boardingpass:testDebugUnitTest` |
 | On a device: booking until the native boarding pass has the ticket | 1, run on an Android 15 emulator, not yet in CI | `flutter test integration_test --dart-define=DEMO_MODE=true -d <device>` |

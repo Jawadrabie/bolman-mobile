@@ -30,7 +30,7 @@ class SupabaseDriverRepository extends DriverRepository {
           '*,companies(name),buses(number_bus),origin_city:cities!trips_origin_city_id_fkey(name),destination_city:cities!trips_destination_city_id_fkey(name)',
         )
         .eq('driver_id', id)
-        .inFilter('status', ['scheduled', 'active']).order('departure_datetime');
+        .inFilter('status', ['scheduled', 'active']).order('departure_datetime', ascending: true);
     final all = (d as List).map((e) => Trip.fromTable(Map<String, dynamic>.from(e))).toList();
     return all.where(isDriverTripUpcoming).toList()..sort((a, b) => a.departure.compareTo(b.departure));
   }

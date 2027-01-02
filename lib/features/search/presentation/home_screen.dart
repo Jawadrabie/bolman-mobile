@@ -45,7 +45,7 @@ class _Home extends StatefulWidget {
 
 class _HomeState extends State<_Home> {
   City? from, to;
-  DateTime date = DateTime.now().add(const Duration(days: 1));
+  DateTime date = syriaToday().add(const Duration(days: 1));
   bool _hydratedFromCubit = false;
 
   City? _cityById(List<City> cities, String? id) {
@@ -103,7 +103,7 @@ class _HomeState extends State<_Home> {
   }
 
   int? _activeQuickDateMode() {
-    final now = DateTime.now();
+    final now = syriaNow();
     final today = DateTime(now.year, now.month, now.day);
     final selected = DateTime(date.year, date.month, date.day);
     if (selected == today) return 0;
@@ -115,7 +115,7 @@ class _HomeState extends State<_Home> {
   }
 
   Future<void> _quickDate(BuildContext context, int mode) async {
-    final now = DateTime.now();
+    final now = syriaNow();
     if (mode == 0) {
       setState(() => date = DateTime(now.year, now.month, now.day));
       return;
@@ -251,8 +251,8 @@ class _HomeState extends State<_Home> {
                                   final d = await showDatePicker(
                                     context: c,
                                     locale: const Locale('en'),
-                                    firstDate: DateTime.now(),
-                                    lastDate: DateTime.now().add(const Duration(days: 90)),
+                                    firstDate: syriaToday(),
+                                    lastDate: syriaToday().add(const Duration(days: 90)),
                                     initialDate: date,
                                   );
                                   if (d != null) setState(() => date = d);
