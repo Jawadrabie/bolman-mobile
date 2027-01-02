@@ -10,6 +10,14 @@ A Flutter app for intercity buses in Syria: passengers book seats and carry QR t
 
 These are the demo app running in Chrome at phone size, taken by [`tool/take_screenshots.mjs`](tool/take_screenshots.mjs).
 
+## The boarding pass is native Android
+
+| Boarding pass, Arabic | Boarding pass, dark | Home screen widget | Reminder |
+|---|---|---|---|
+| ![Compose boarding pass in Arabic with a countdown and a QR code](docs/screenshots/android-boarding-pass-ar.png) | ![The boarding pass in dark mode](docs/screenshots/android-boarding-pass-dark.png) | ![Glance widget showing the next trip](docs/screenshots/android-widget.png) | ![Notification reminding the passenger of the trip](docs/screenshots/android-reminder.png) |
+
+Taken on an Android 15 emulator without Google services. Jetpack Compose, Glance and WorkManager read the tickets from Room, so tapping the widget or the reminder opens the pass without starting Flutter.
+
 ## Run it in one minute
 
 No keys, no account, no backend:
