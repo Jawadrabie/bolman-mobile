@@ -25,6 +25,7 @@ void main() {
     );
     await tester.pumpWidget(buildBolmanApp(deps, SettingsCubit(const SettingsState(locale: 'en'))));
     await bookSeatTen(tester, deps);
-    expect(await boardingPass.savedBookings.first, hasLength(1));
+    // Saved by the native side a moment after the ticket appears.
+    expect(await boardingPass.savedBookings.firstWhere((ids) => ids.isNotEmpty), hasLength(1));
   });
 }

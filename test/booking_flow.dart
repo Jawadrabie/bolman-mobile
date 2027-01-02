@@ -19,41 +19,49 @@ Future<void> advance(WidgetTester tester, [int steps = 12]) async {
   }
 }
 
+/// Waits for [finder] to match, then lets the transition finish. A fixed delay
+/// is enough on the test host and too short on a slow device.
+Future<void> waitFor(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 200 && finder.evaluate().isEmpty; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(finder, findsWidgets);
+  await advance(tester, 8);
+}
+
 /// Logs in, opens a trip, chooses seat 10, pays and checks the ticket.
 ///
 /// Runs on the test host and, through integration_test, on a real device.
 Future<void> bookSeatTen(WidgetTester tester, AppDependencies deps) async {
-  await advance(tester, 50);
+  await waitFor(tester, find.byKey(const Key('demo-login-passenger')));
   await tester.ensureVisible(find.byKey(const Key('demo-login-passenger')));
   await tester.tap(find.byKey(const Key('demo-login-passenger')));
-  await advance(tester, 20);
-  expect(find.byType(HomeScreen), findsOneWidget);
+  await waitFor(tester, find.byType(HomeScreen));
 
   final trip = (await tester.runAsync(deps.trips.upcoming))!.firstWhere((t) => t.id == 'trip-1-0');
   unawaited(GoRouter.of(tester.element(find.byType(HomeScreen))).push('/trip', extra: trip));
-  await advance(tester);
-  await tester.tap(
-    find.descendant(of: find.byType(TripDetailsScreen), matching: find.byType(FilledButton)).last,
-  );
-  await advance(tester);
+  final book = find.descendant(of: find.byType(TripDetailsScreen), matching: find.byType(FilledButton));
+  await waitFor(tester, book);
+  await tester.tap(book.last);
 
-  expect(find.byType(SeatsScreen), findsOneWidget);
-  await tester.tap(find.descendant(of: find.byType(SeatsScreen), matching: find.text('10')).first);
+  final seat = find.descendant(of: find.byType(SeatsScreen), matching: find.text('10'));
+  await waitFor(tester, seat);
+  await tester.tap(seat.first);
   await advance(tester, 3);
   await tester.tap(find.descendant(of: find.byType(SeatsScreen), matching: find.byType(FilledButton)));
-  await advance(tester);
 
   final fields = find.descendant(of: find.byType(PassengersScreen), matching: find.byType(TextFormField));
+  await waitFor(tester, fields);
   await tester.enterText(fields.at(0), 'Sami Test');
   await tester.enterText(fields.at(2), '12345678901');
   await tester.tap(find.descendant(of: find.byType(PassengersScreen), matching: find.byType(FilledButton)));
-  await advance(tester);
 
   final pay = find.descendant(of: find.byType(PaymentScreen), matching: find.byType(FilledButton));
+  await waitFor(tester, pay);
   await tester.ensureVisible(pay);
   await tester.tap(pay);
-  await advance(tester, 20);
 
+  await waitFor(tester, find.byType(QrImageView));
   expect(find.byType(TicketScreen), findsOneWidget);
   expect(find.byType(QrImageView), findsOneWidget);
 }
